@@ -1,0 +1,14 @@
+{
+  "name": "cha-options",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial, bilingual route map of the Year 9 options at La Châtaigneraie: Years 10 to 13. A single HTML file with no build step.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:onlyjsmith/cha-options.git"
+  },
+  "files": [
+    "index.html"
+  ]
+}
