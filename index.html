@@ -875,6 +875,11 @@ const GOALS_FR={
        "États-Unis : certaines universités d'État exigent l'histoire, alors prenez <b>l'histoire</b> comme science humaine.",
        "Le Canada valorise beaucoup les notes IGCSE : passez autant d'IGCSE externes que possible, surtout pour les études scientifiques.",
        "Filière francophone : restez dans le meilleur groupe d'anglais."]},
+ fr:{label:"France",head:"Les deux filières fonctionnent. Les universités françaises regardent les notes à partir de la 10e.",
+  pts:["Le Diplôme IB et la Maturité sont acceptés par toutes les universités françaises. Les IB Courses ne sont pas acceptés par les universités publiques.",
+       "L'admission se fait sur les notes de fin d'année de la 10e à la 13e (surtout 11e–13e) et une lettre de motivation. Les notes IGCSE figurent sur le bulletin, mais les universités françaises ne les privilégient pas.",
+       "La plupart des formations sont en français et demandent le niveau B2, prouvé en général par le DELF. En filière anglophone, restez dans le meilleur groupe de français.",
+       "On choisit sa matière dès le départ. La plupart des formations publiques se demandent via Parcoursup. Certaines formations sont en anglais, par exemple le Bachelor de l'École polytechnique."]},
  eu:{label:"Allemagne, Irlande ou Pays-Bas",head:"Le problème ici, ce sont les résultats tardifs de la Maturité.",
   pts:["Toutes les universités publiques allemandes et irlandaises demandent des résultats plus tôt que la Maturité ne les donne : cela veut dire une année de césure.",
        "L'Allemagne a des règles strictes de matières IB (choisies en 11e). Pour étudier en allemand, prenez l'allemand en 10e–11e et au-delà.",
@@ -913,6 +918,7 @@ const SAMPLE_FR={undecided:"Les sciences doubles et les deux sciences humaines g
  ch:"La Maturité est montrée d'abord. En filière anglophone, une science humaine en français renforce le français pour les universités suisses, et l'allemand garde ouvertes les universités alémaniques (et la médecine vétérinaire en Suisse).",
  uk:"Chaque créneau ici est un cours IGCSE, ce qui donne beaucoup de notes externes pour les candidatures britanniques. En Maturité, le Bilingue renforce l'anglais.",
  na:"L'histoire comme science humaine couvre les universités d'État américaines qui l'exigent. Les IGCSE externes aident au Canada.",
+ fr:"Les deux filières fonctionnent : choisissez selon les intérêts. En filière anglophone, une science humaine en français renforce le français vers le niveau B2 que demandent la plupart des formations en France.",
  eu:"L'allemand dans le créneau libre, pour étudier en Allemagne. Pour la médecine ou les sciences naturelles aux Pays-Bas, la triple science vaut la peine d'y penser.",
  med:"Les sciences doubles suffisent pour la médecine. Passez à la triple seulement s'ils adorent les sciences. Garder les maths en Higher compte davantage.",
  sci:"La triple science prend trois créneaux, dont le créneau libre : il ne reste qu'une science humaine et une matière d'activité et créativité. En Maturité, tous les élèves suivent déjà les trois sciences.",
@@ -995,6 +1001,13 @@ const GOALS=[
        "Canada values IGCSE grades highly: sit as many external IGCSEs as possible, especially for science degrees.",
        "Francophone route: stay in the top English group."],
   src:["faq9","guide"]},
+ {id:"fr",label:"France",lean:0,
+  head:"Both routes work. French universities look at school grades from Year 10 on.",
+  pts:["The IB Diploma and the Maturité are both accepted by every French university. IB Courses are not accepted by public universities.",
+       "Admissions use end-of-year grades from Years 10–13 (mostly 11–13) plus a motivation letter. IGCSE grades show on the transcript, but French universities don't favour them.",
+       "Most degrees are taught in French and need B2, usually proved with the DELF. On the anglophone route, stay in the highest French group.",
+       "Students choose their subject from the start. Most public university degrees are applied for through Parcoursup. Some degrees are taught in English, for example École Polytechnique's Bachelor."],
+  src:["guide"]},
  {id:"eu",label:"Germany, Ireland or Netherlands",lean:-1,
   head:"The late Maturité results are the issue here.",
   pts:["All German and Irish public universities need results earlier than the Maturité provides, so it means a gap year.",
@@ -1059,16 +1072,16 @@ function glideTo(el){
 /* Goals (design E). A place and a subject area, each optional. Goals never change the timetable:
    they mark the stations that suit them (◆) and each gets a card that checks the current choices.
    Every check is drawn from the goal advice, sample reasons and timetable notes already on this page. */
-const WHERE=["ch","uk","na","eu"],WHAT=["med","sci","eng","arts","law","lang","biz","psy"];
+const WHERE=["ch","fr","uk","na","eu"],WHAT=["med","sci","eng","arts","law","lang","biz","psy"];
 let curWhere="none",curWhat="none";
 const curGoals=()=>[curWhere,curWhat].filter(g=>g!=="none");
 const gName=id=>goalOf(GOALS.find(g=>g.id===id)).label;
-const SHORT={ch:["Swiss","Suisse"],uk:["UK","R.-U."],na:["US/CA","US/CA"],eu:["DE/IE/NL","DE/IE/NL"],med:["Med","Méd."],sci:["Science","Sciences"],
+const SHORT={ch:["Swiss","Suisse"],uk:["UK","R.-U."],na:["US/CA","US/CA"],fr:["France","France"],eu:["DE/IE/NL","DE/IE/NL"],med:["Med","Méd."],sci:["Science","Sciences"],
   eng:["Eng","Ingé."],arts:["Arts","Arts"],law:["Law","Droit"],lang:["Lang","Langues"],biz:["Econ","Éco."],psy:["Psy","Psy"]};
 const rainbow=s=>{const a=[...s];return a.map((c,i)=>c===" "?" ":`<tspan class="rb${Math.round(i*5/Math.max(1,a.length-1))}">${escH(c)}</tspan>`).join("")};
 /* which stations each goal marks, as loop:option (see the loop keys in specsA/specsF) */
 const MARKS={ch:{a:["hl:fr","lang:de"],f:["l3:de"]},uk:{a:["hl:en"],f:["mtype:bil"]},na:{a:["hum:hist","free:other-hum"],f:["eng:6"]},
-  eu:{a:["lang:de"],f:["l3:de","mtype:bil"]},med:{a:["sci:double","maths:higher"]},sci:{a:["sci:triple","maths:higher"]},
+  fr:{a:["hl:fr"]},eu:{a:["lang:de"],f:["l3:de","mtype:bil"]},med:{a:["sci:double","maths:higher"]},sci:{a:["sci:triple","maths:higher"]},
   eng:{a:["maths:higher","ac:ddd","free:ddd"]},arts:{a:["ac:art","ac:vap","ac:music","ac:theatre","ac:vid"],f:["art:va","art:mu"]},
   law:{a:["hum:hist","free:other-hum"]},lang:{a:["lang:de","lang:es"]},biz:{a:["free:other-hum","lang:de","lang:es"]},psy:{a:["sci:double","free:pe","free:other-hum"]}};
 function marksFor(r,s){
@@ -1115,6 +1128,11 @@ function goalCheck(id,r,s,x){
         if(hasHist)ok(L("<b>History</b> is in: some US state universities require it.","<b>L'histoire</b> est prise : certaines universités d'État américaines l'exigent."));
         else{ck(L("<b>No History:</b> some US state universities require it.","<b>Pas d'histoire :</b> certaines universités d'État américaines l'exigent."));fix.push([L("Take History","Prendre l'histoire"),{hum:"hist"}])}
         later=L("which IGCSEs to sit externally (Year 11). Canada values IGCSE grades highly: sit as many as possible.","les IGCSE à passer en externe (11e). Le Canada valorise beaucoup les notes d'IGCSE : en passer le plus possible.");break;
+      case "fr":
+        ok(L("The IB Diploma is accepted by every French university.","Le Diplôme IB est accepté par toutes les universités françaises."));
+        if(s.hl==="fr")ok(L("<b>Humanity in French</b> builds French for degrees taught in French.","<b>La science humaine en français</b> renforce le français pour les formations en français."));
+        else{tip(L("A <b>humanity taught in French</b> builds French for degree study. It has no IGCSE, but French universities don't favour IGCSE grades.","Une <b>science humaine en français</b> renforce le français pour les études. Elle n'a pas d'IGCSE, mais les universités françaises ne privilégient pas ces notes."));fix.push([L("Take it in French","La suivre en français"),{humlang:"fr"}])}
+        later=L("the IB subjects (Year 11). Stay in the highest French group and take the DELF: most degrees in France need B2 French, and IGCSE or IB Language A don't usually count. Admissions use end-of-year grades from Year 10 on, mostly Years 11–13.","les matières IB (11e). Rester dans le groupe de français le plus avancé et passer le DELF : la plupart des formations en France demandent le français B2, et l'IGCSE ou le Language A de l'IB ne comptent en général pas. L'admission se fait sur les notes de fin d'année dès la 10e, surtout 11e–13e.");break;
       case "eu":
         ok(L("IB results arrive in time for German and Irish public universities.","Les résultats de l'IB arrivent à temps pour les universités publiques allemandes et irlandaises."));
         german(L("<b>German kept:</b> studying in German stays open.","<b>Allemand poursuivi :</b> étudier en allemand reste possible."));
@@ -1179,6 +1197,10 @@ function goalCheck(id,r,s,x){
         ck(L("Maturité results arrive too late for many US and Canadian universities, which means a gap year.","Les résultats de la Maturité arrivent trop tard pour beaucoup d'universités américaines et canadiennes : cela veut dire une année de césure."));
         if(s.eng==="6")ok(L("<b>Top English group.</b>","<b>Groupe d'anglais le plus avancé.</b>"));else ck(L("Stay in the <b>top English group</b> if possible (placed by the Year 9 grade).","Rester si possible dans le <b>groupe d'anglais le plus avancé</b> (placement selon la note de 9e)."));
         later=Y10;break;
+      case "fr":
+        ok(L("The Maturité is accepted by every French university.","La Maturité est acceptée par toutes les universités françaises."));
+        none();
+        later=L("the Specific Option and the coefficient-3 subject (Year 10). Admissions use end-of-year grades from Years 10–13 (mostly 11–13) plus a motivation letter.","l'option spécifique et la matière à coefficient 3 (10e). L'admission se fait sur les notes de fin d'année de la 10e à la 13e (surtout 11e–13e) et une lettre de motivation.");break;
       case "eu":
         ck(L("German and Irish public universities need results earlier than the Maturité provides, which means a gap year.","Les universités publiques allemandes et irlandaises demandent les résultats plus tôt que la Maturité ne les donne : cela veut dire une année de césure."));
         german(L("<b>German:</b> studying in German stays open.","<b>Allemand :</b> étudier en allemand reste possible."));
@@ -1233,7 +1255,7 @@ function paintGoals(){
 function setGoal(grp,id){if(grp==="where")curWhere=id;else curWhat=id;paintGoals();renderA();renderF();saveURL()}
 /* the suggested timetable: the subject's sample, plus what the place needs where the subject doesn't care */
 const G_NEEDS={med:["sci"],sci:["sci","free"],eng:["free","ac","va"],arts:["ac","va","free"],law:["hum","free"],lang:["free","humlang","ac"],biz:[],psy:["free","ac","va"]};
-const G_PLACE={ch:{humlang:"fr",free:"german"},uk:{humlang:"en"},na:{hum:"hist"},eu:{free:"german"}};
+const G_PLACE={ch:{humlang:"fr",free:"german"},uk:{humlang:"en"},na:{hum:"hist"},fr:{humlang:"fr"},eu:{free:"german"}};
 function suggestion(){
   const w=curWhere!=="none"?curWhere:null,t=curWhat!=="none"?curWhat:null;
   const a={...SAMPLE[t||w||"undecided"].a};
@@ -1659,6 +1681,7 @@ const SAMPLE={
  ch:{a:{sci:"double",hum:"geo",humlang:"fr",ac:"ddd",free:"german"},f:{mtype:"std",l3:"de",art:"va"},why:"The Maturité is shown first. On the anglophone route, a humanity taught in French builds French for Swiss universities, and German keeps German-speaking universities (and Swiss vet med) open."},
  uk:{a:{sci:"double",hum:"hist",humlang:"en",ac:"va",va:"igcse",free:"other-hum"},f:{mtype:"bil",l3:"de",art:"va"},why:"Every slot here is an IGCSE course, giving plenty of external grades for UK applications. On the Maturité, Bilingual builds English."},
  na:{a:{sci:"double",hum:"hist",humlang:"en",ac:"ddd",free:"other-hum"},f:{mtype:"bil",l3:"de",art:"va"},why:"History as the humanity covers US state universities that require it. Sitting external IGCSEs helps in Canada."},
+ fr:{a:{sci:"double",hum:"geo",humlang:"fr",ac:"va",va:"pathway",free:"other-hum"},f:{mtype:"std",l3:"de",art:"va"},why:"Both routes work, so choose by interest. On the anglophone route, a humanity taught in French builds French towards the B2 most degrees in France need."},
  eu:{a:{sci:"double",hum:"geo",humlang:"en",ac:"ddd",free:"german"},f:{mtype:"bil",l3:"de",art:"va"},why:"German in the free slot, for studying in Germany. For Dutch medicine or natural sciences, Triple Science is worth considering."},
  med:{a:{sci:"double",hum:"geo",humlang:"en",ac:"ddd",free:"other-hum"},f:{mtype:"std",l3:"de",art:"va"},why:"Double Science is enough for medicine. Switch to Triple only if they love science. Keeping maths on Higher matters more."},
  sci:{a:{sci:"triple",hum:"geo",humlang:"en",ac:"ddd",free:"other-hum"},f:{mtype:"std",l3:"de",art:"va"},why:"Triple Science takes three slots, including the free one, so the only remaining choices are one humanity and one Activity &amp; Creativity subject. On the Maturité every student already takes all three sciences."},
@@ -1697,11 +1720,13 @@ const CODEC={"1":[
 ]};
 /* version 2 (design E): "goal" becomes two fields, a place and a subject. Frozen from here on too. */
 CODEC["2"]=CODEC["1"].flatMap(([k,o])=>k==="goal"?[["where",["none","ch","uk","na","eu"]],["what",["none","med","sci","eng","arts","law","lang","biz","psy"]]]:[[k,o]]);
+/* version 3: France joins the places (appended, so the other indices keep their meaning). Frozen too. */
+CODEC["3"]=CODEC["2"].map(([k,o])=>k==="where"?[k,[...o,"fr"]]:[k,o]);
 const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",CODE_LEN=5;
 function encodeState(o){
-  let n=0;for(const [k,opts] of CODEC["2"])n=n*opts.length+Math.max(0,opts.indexOf(o[k]));
+  let n=0;for(const [k,opts] of CODEC["3"])n=n*opts.length+Math.max(0,opts.indexOf(o[k]));
   let s="";for(let i=0;i<CODE_LEN;i++){s=B64[n%64]+s;n=Math.floor(n/64)}
-  return "2"+s;
+  return "3"+s;
 }
 function decodeState(str){
   const fields=str&&CODEC[str[0]];
