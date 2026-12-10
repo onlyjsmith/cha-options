@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Châtaigneraie Route Map: Years 10–13</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: a transit-style route map up top, then a goal lens, a timetable builder, and reference blocks. Two "lines": anglophone (blue) and francophone (red). */
 :root{
@@ -14,9 +12,10 @@
   --ang:#1d5fc4; --ang-soft:#e3ecfa; --fr:#cf2f2a; --fr-soft:#fbe6e4;
   --ok:#1d7a4a; --ok-soft:#e2f3ea; --warn:#a35b00; --warn-soft:#fcefd9; --ask:#6b4fc2; --ask-soft:#ece7fa;
   --focus:#1d5fc4;
-  --f-display:"Overpass","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* system fonts only: nothing is downloaded from a font service (see the privacy note in the footer) */
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e;
@@ -513,6 +512,7 @@ img{max-width:100%}
 <footer>
   <p>Unofficial parent summary, compiled 10 December 2026 from the La Châtaigneraie 2026/27 options site and the documents linked from it: the Y10–11 brochures, the Maturité brochure, the Tertiary Guidance Booklet, the Y9 and Y11 guidance FAQs and slides, the IB options brochure, and the subject FAQs. Promotional videos were not reviewed.</p>
   <p>Original site: <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">sites.google.com/ecolint.ch/cha-sec-options</a></p>
+  <p><b>Privacy.</b> This page uses no cookies, no analytics and no tracking, and it stores nothing on your device. It loads nothing from other sites. Your choices exist only in the page address, which changes as you click; nothing is sent anywhere. Copy link just copies that address. Like any website, the host (GitHub Pages) keeps standard server logs.</p>
 </footer>
 </div>
 
