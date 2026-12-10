@@ -106,7 +106,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sharebox input{flex:1;min-width:0;font-family:var(--f-mono);font-size:.78rem;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
 .linknote{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
 .linknote svg{width:15px;height:15px;flex:none;margin-top:3px}
-@media (max-width:600px){
+/* phone and small tablet: the name above the bar, short labels, the link as an icon */
+@media (max-width:760px){
   .viewnav{flex-wrap:nowrap;gap:4px;margin-top:0;min-height:52px}
   .viewnav:has(.sharebox:not([hidden])){flex-wrap:wrap}
   .viewnav .brand{display:none}.brand-sm{display:flex;margin-top:-14px;margin-bottom:-36px}
@@ -114,6 +115,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .viewnav a{padding:10px 7px 22px;font-size:.84rem}
   .viewnav{min-width:0;gap:2px}.viewnav .langsw{margin-left:auto;font-size:.8rem}.viewnav .langsw button{padding-inline:3px}
   .share{padding:6px 8px}.share .idle,.share .ok{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (max-width:600px){
 
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
@@ -312,12 +315,15 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 
 .tm-legend{font-size:.8rem;color:var(--muted)}
 .tm-svg{display:block;width:100%;height:auto}
+.tm-svg.tm-v{max-width:460px;margin-inline:auto}
+@media (max-width:1100px){.steps .l{display:none}.steps .s{display:inline}}
+@media (min-width:601px) and (max-width:900px){.viewnav a{padding-inline:10px}.share{padding:6px 8px}.share .idle,.share .ok{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .tm-svg text{font-family:var(--f-body)}
 .tm-hit{cursor:pointer;outline:none}.tm-hit.tm-still{cursor:default}
 .tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
 .tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
 .tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-16px -18px 4px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0}
-@media (min-width:641px){.tm-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2;box-shadow:0 1px 0 var(--rule)}}
+@media (min-width:641px){.tm-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,58px));z-index:2;box-shadow:0 1px 0 var(--rule)}}
 .tm-sum>div{display:grid;gap:2px;align-content:start}
 .tm-sum .tm-num{display:flex;align-items:baseline;gap:8px}
 .tm-num b{font-size:2rem;line-height:1;font-weight:800}
@@ -1466,7 +1472,7 @@ function specsF(s){
       L("Results come in August–September of Year 13: a gap year for German and Irish public universities and many US and Canadian ones.","Les résultats arrivent en août–septembre de la 13e : une année de césure pour les universités publiques allemandes et irlandaises et beaucoup d'universités américaines et canadiennes.")]};
 }
 function drawMap(specs,V,endTitle,marks){
-  const TX=1090,GAP=28,PG=18,E=30,W=38+E,n=specs.length,out=[],top=[];
+  const TX=1090,GAP=V?28:32,PG=18,E=30,W=38+E,n=specs.length,out=[],top=[];
   // desktop: each junction gets a longer, gentler S-bend at both ends
   if(!V)specs=specs.map(l=>({...l,loops:l.loops.map((lp,k)=>({...lp,x:[lp.x[0]-60+2*E*k,lp.x[1]-60+2*E*(k+1)]}))}));
   const wrap=(txt,w)=>{const ls=[];let c="";txt.split(" ").forEach(wd=>{if((c+" "+wd).trim().length>w&&c){ls.push(c);c=wd}else c=(c+" "+wd).trim()});if(c)ls.push(c);return ls};
@@ -1510,10 +1516,10 @@ function drawMap(specs,V,endTitle,marks){
       const stroke=on?l.color:off?"var(--rule)":pale;
       if(!V){const y=LY[p.i],x0=lp.x[0],x1=lp.x[1],yj=y+offOf(lp,j);
         out.push(`<path d="${`M${x0} ${y}`+dip(x0,x1,y,yj)}" fill="none" style="stroke:${off?"var(--rule)":pale}" stroke-width="3" stroke-linecap="round"/>`);
-        tx=x0+W+18;ty=yj-6;dx=x0+W+6;dy=yj;hx=x0+W-8;hy=yj-20;hw=x1-30-hx;hh=28}
+        tx=x0+W+18;ty=yj-6;dx=x0+W+6;dy=yj;hx=x0+W-8;hy=yj-6-GAP/2;hw=x1-30-hx;hh=GAP}
       else{const yr=p.y0+22+GAP*rowOf(lp,j);
         out.push(`<path d="M118 ${yr} H134" fill="none" style="stroke:${stroke}" stroke-width="${on?6:3}" stroke-linecap="round"/>`);
-        tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-14;hw=240;hh=28}
+        tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-GAP/2;hw=240;hh=GAP}
       top.push(`<circle cx="${dx}" cy="${dy}" r="${on?6:4}" style="fill:var(--surface);stroke:${on?l.color:off?"var(--rule)":tintC(l.color,55)}" stroke-width="${on?3:2}"/>`);
       const tg=!off&&o[4]?`<tspan dx="6" font-size="11" font-weight="600" style="fill:${l.color}">${escH(o[4])}</tspan>`:"";
       const gm=!off&&marks&&lp.key?marks.get(lp.key+":"+o[0]):null;
@@ -1555,9 +1561,10 @@ function drawMap(specs,V,endTitle,marks){
     :(()=>{const b0=30+30*n-(n-1)/2*13;return `<rect x="34" y="${b0-12}" width="8" height="${(n-1)*13+24}" rx="3" style="fill:var(--ink)"/>`+txt(28,b0+(n-1)*13+30,L("Year 9 choices","Choix de 9e"),`font-size="12" font-weight="800" style="fill:var(--ink)" ${halo}`)})();
   const et=V?txt(144,T0-26,endTitle,`font-size="11" font-weight="700" letter-spacing="1" style="fill:var(--muted)"`):txt(TX+20,18,endTitle,`font-size="11" font-weight="700" letter-spacing="1" style="fill:var(--muted)"`);
   const aria=specs.map(l=>l.term+": "+(l.statusText||STAT[l.status].txt)).join(", ");
-  return `<svg class="tm-svg" viewBox="${vb}" role="group" aria-label="${escH(L("Route map of this timetable. ","Plan des lignes de cet horaire. ")+aria)}">${out.join("")}${sb}${et}${top.join("")}</svg>`;
+  return `<svg class="tm-svg${V?" tm-v":""}" viewBox="${vb}" role="group" aria-label="${escH(L("Route map of this timetable. ","Plan des lignes de cet horaire. ")+aria)}">${out.join("")}${sb}${et}${top.join("")}</svg>`;
 }
-const tmNarrow=()=>window.matchMedia("(max-width:640px)").matches;
+// the wide map needs about 990px to keep its tap rows 24px tall; below that the vertical map is clearer
+const tmNarrow=()=>window.matchMedia("(max-width:1090px)").matches;
 function tmCard(id,m,sum){
   return `<div class="tm card">
    <div class="tm-sum">${sum}</div>
