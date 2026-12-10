@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Châtaigneraie Route Map: Years 10–13</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>/* ?theme=light or ?theme=dark overrides the device setting */{const t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}</script>
 <style>
 /* Layout: a transit-style route map up top, then a goal lens, a timetable builder, and reference blocks. Two "lines": anglophone (blue) and francophone (red). */
 :root{
@@ -960,7 +961,7 @@ function formState(){
 function saveURL(){
   if(!urlReady)return;
   const code=encodeState({...formState(),station:curStation,goal:curGoal});
-  try{history.replaceState(history.state,"","?s="+code+location.hash)}catch(_){}
+  try{const th=document.documentElement.dataset.theme;history.replaceState(history.state,"","?s="+code+(th?"&theme="+th:"")+location.hash)}catch(_){}
 }
 function loadURL(){
   const q=new URLSearchParams(location.search);
