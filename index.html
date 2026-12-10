@@ -59,6 +59,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
 .share:hover{border-color:var(--muted)}
 .share svg{width:15px;height:15px;flex:none}
+.langbtn{flex:none;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.share+.langbtn,.langbtn+.share{margin-left:8px}
+#langAsk{border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
+#langAsk::backdrop{background:rgb(0 0 0 / .35)}
+#langAsk h2{font-size:1.1rem;margin:0 0 6px}#langAsk p{margin:0 0 16px;color:var(--muted)}
+#langAsk .row{display:flex;gap:10px;flex-wrap:wrap}
+#langAsk button{cursor:pointer;font:inherit;font-weight:700;border-radius:8px;padding:8px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+#langAsk button.yes{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .share .ok{display:none}
 .share.done{border-color:var(--ok,#2e7d4f);color:var(--ok,#2e7d4f)}
 .share.done .ok{display:inline}.share.done .idle{display:none}
@@ -70,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .viewnav{flex-wrap:wrap;gap:4px;overflow:visible}
   .viewnav a{padding:6px 10px;font-size:.88rem}
   .viewnav a b{display:none}
-  .share{padding:6px 10px;font-size:.85rem}
+  .share,.langbtn{padding:6px 10px;font-size:.85rem}
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
   svg .yr{font-size:14px}
@@ -160,7 +168,7 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .tab[aria-selected="true"].tf{background:var(--fr);color:#fff}
 .ttg{display:grid;gap:8px}
 .ttg h4{margin:0;font-family:var(--f-display);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.builder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+.builder{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media (max-width:820px){.builder{grid-template-columns:1fr}}
 .form{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:16px;align-content:start}
 .fixed{font-size:.9rem;color:var(--muted)}
@@ -218,6 +226,29 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .gtk li{padding-left:12px;border-left:2px solid var(--rule);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
+/* timetable route map */
+:root{--tm-grey:#b8c0ca}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tm-grey:#4b5562}}
+:root[data-theme="dark"]{--tm-grey:#4b5562}
+.tm{gap:10px}
+.tm-head{display:grid;gap:4px}
+.tm-head h3{font-size:1.12rem}
+.tm-legend{font-size:.8rem;color:var(--muted)}
+.tm-svg{display:block;width:100%;height:auto}
+.tm-svg text{font-family:var(--f-body)}
+.tm-hit{cursor:pointer;outline:none}
+.tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
+.tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start}
+.tm-sum>div{display:grid;gap:2px;align-content:start}
+.tm-sum .tm-num{display:flex;align-items:baseline;gap:8px}
+.tm-num b{font-size:2rem;line-height:1;font-weight:800}
+.tm-num span{font-size:.85rem;color:var(--muted)}
+.tm-k{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px}
+.tm-more summary{cursor:pointer;font-family:var(--f-display);font-weight:700}
+.tm-more[open] summary{margin-bottom:10px}
+
 /* reference */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
@@ -246,11 +277,13 @@ img{max-width:100%}
   <p class="disclaimer">This is an unofficial summary made by a parent, not a school publication. It was compiled in December 2026 from the documents on the <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">school's options site</a>. Each section links to the document it draws on. Where this page and the school disagree, the school is right.</p>
 </header>
 
+<dialog id="langAsk" aria-labelledby="langAskT"><h2 id="langAskT"></h2><p id="langAskP"></p><div class="row"><button type="button" class="yes" value="yes"></button><button type="button" class="no" value="no"></button></div></dialog>
 <nav class="viewnav" aria-label="Sections">
   <a href="#overview" data-go="overview"><b>1</b>Overview</a>
   <a href="#map" data-go="map"><b>2</b>Route map</a>
   <a href="#goals" data-go="goals"><b>3</b>Goals &amp; timetables</a>
   <a href="#questions" data-go="questions"><b>4</b>Questions &amp; contacts</a>
+  <button type="button" class="langbtn" id="langBtn" lang="fr">Français</button>
   <button type="button" class="share" id="shareBtn" title="Copies a link that opens this page on the same tab, with the same station, goal and timetable choices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="idle">Copy link</span><span class="ok">Link copied</span></button>
   <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
@@ -372,7 +405,7 @@ img{max-width:100%}
     <span class="eyebrow" id="sampleFor">Sample timetable</span>
     <h2 id="b-h">A sample Year 10–11 timetable for this goal</h2>
     <p id="sampleWhy"></p>
-    <p class="muted">Slots not mentioned above are placeholders: choose what your child enjoys. Change any choice in the form to see what it keeps open or closes.</p>
+    <p class="muted">Slots not mentioned above are placeholders: choose what your child enjoys. Tap any track on the map to see what it keeps open or closes.</p>
     <p class="linknote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>The page link keeps every choice you make here. Use <b>Copy link</b> in the tab bar to send someone this exact timetable.</span></p>
   </div>
   <div class="tabs" role="tablist">
@@ -381,8 +414,8 @@ img{max-width:100%}
   </div>
 
   <div class="builder" id="bA" role="tabpanel" aria-labelledby="tabA">
-    <form class="form" id="formA" onsubmit="return false">
-      <p class="fixed"><b>Everyone takes:</b> English (language + literature), French, Maths, Global Issues, core PE (1.5 h/week). Then fill four blocks:</p>
+    <p class="fixed"><b>Everyone takes:</b> English (language + literature), French, Maths, Global Issues, core PE (1.5 h/week).</p>
+    <form class="form" id="formA" onsubmit="return false" hidden>
       <fieldset><legend>Science <small>counts as 2 slots, or 3 for Triple</small></legend>
         <div class="opts">
           <label class="opt"><input type="radio" name="sci" id="sci-d" value="double" checked><span>Double award</span></label>
@@ -419,8 +452,8 @@ img{max-width:100%}
   </div>
 
   <div class="builder" id="bF" role="tabpanel" aria-labelledby="tabF" hidden>
-    <form class="form fr-form" id="formF" onsubmit="return false">
-      <p class="fixed"><b>Everyone takes (Year 10):</b> French, English (IGCSE), Maths, Biology, Chemistry, Physics, History, Geography, PE, an introduction to Economics, IT. Average class size is about 17.</p>
+    <p class="fixed"><b>Everyone takes (Year 10):</b> French, English (IGCSE), Maths, Biology, Chemistry, Physics, History, Geography, PE, an introduction to Economics, IT. Average class size is about 17.</p>
+    <form class="form fr-form" id="formF" onsubmit="return false" hidden>
       <fieldset><legend>Type of Maturité</legend>
         <div class="opts">
           <label class="opt"><input type="radio" name="mtype" id="mt-s" value="std" checked><span>Standard (all in French)</span></label>
@@ -526,6 +559,7 @@ img{max-width:100%}
 </div>
 
 <script>
+let LANG="en";const L=(en,fr)=>LANG==="fr"?fr:en;
 const SRC={
   ybro:["Anglophone Y10–11 brochure","https://drive.google.com/file/d/1EUA5d7Po4HxaBKdVKZkTeCVtOwu5-JlU/view"],
   matu:["Maturité brochure (EN)","https://drive.google.com/file/d/1a6Slw3el1lcKFjOtmyTLNdUmUFtyVAdY/view"],
@@ -545,7 +579,7 @@ const SRC={
   hist:["History FAQ","https://docs.google.com/document/d/13-sQtQtHbXuG5qtb-H9oKbw3CmtooF-WAWU3DFHe1OA/preview"],
   geo:["Geography FAQ","https://docs.google.com/document/d/1RW7O-V-BI-5Ci-eNss8KsA-IHVaQXh9wq6PpPABR2P8/preview"]
 };
-const srcLine=keys=>keys&&keys.length?`<p class="src">From: ${keys.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(" · ")}</p>`:"";
+const srcLine=keys=>keys&&keys.length?`<p class="src">${L("From:","Sources :")} ${keys.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(" · ")}</p>`:"";
 const list=(cls,title,items)=>items&&items.length?`<div class="col ${cls}"><h3>${title}</h3><ul class="items">${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:"";
 
 const ST={
@@ -613,14 +647,224 @@ const ST={
   src:["ibbro","geo"]}
 };
 
+/* French. The page is written in English; LANG switches it. Static text is matched by its English wording
+   (FRS below), JavaScript content uses L(en,fr) or the *_FR objects. ?lang=fr opens the page in French;
+   otherwise it follows the browser language. Nothing is stored. */
+LANG=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="fr"||q==="en")return q;return /^fr\b/i.test(navigator.language||"")?"fr":"en"})();
+const FRS=[
+ ["La Châtaigneraie · options chosen in Year 9","La Châtaigneraie · options choisies en 9e · 10e–11e, puis 12e–13e · dès septembre 2027"],
+ ["Route map: Years 10 to 13","Plan des filières : de la 10e à la 13e"],
+ ["The school's options site spreads this across 55 pages","Le site des options de l'école répartit tout cela sur 55 pages et une soixantaine de documents. Cette page le réunit sur un seul plan : ce qui se décide quand, qui le décide, et ce qui reste ouvert ensuite."],
+ ["This is an unofficial summary made by a parent","Ceci est un résumé non officiel fait par un parent, pas une publication de l'école. Il a été rédigé en décembre 2026 à partir des documents du <a href=\"https://sites.google.com/ecolint.ch/cha-sec-options/home\" target=\"_blank\" rel=\"noopener\">site des options de l'école</a> (en anglais pour la plupart). Chaque section renvoie au document dont elle s'inspire. En cas de désaccord entre cette page et l'école, c'est l'école qui a raison."],
+ ["1Overview","<b>1</b>Vue d'ensemble"],["2Route map","<b>2</b>Plan des filières"],["3Goals & timetables","<b>3</b>Objectifs et horaires"],["4Questions & contacts","<b>4</b>Questions et contacts"],
+ ["Copy link","Copier le lien"],["Link copied","Lien copié"],
+ ["One big decision in Year 9","<b>Une grande décision en 9e</b><span>Quelle filière : <span style=\"color:var(--ang);font-weight:600\">anglophone</span> (IGCSE puis IB) ou <span style=\"color:var(--fr);font-weight:600\">francophone</span> (Maturité suisse). Elle fixe la langue principale d'enseignement et le diplôme de la 10e à la 13e.</span>"],
+ ["A few small choices","<b>Quelques petits choix</b><span>Anglophone : la charge de sciences, une science humaine, un créneau arts/technologie, un créneau libre. Francophone : Standard ou Bilingue, allemand ou italien, arts visuels ou musique.</span>"],
+ ["Most doors stay open","<b>La plupart des portes restent ouvertes</b><span>Selon l'école elle-même, « les choix faits en 9e n'influencent pas de manière significative les choix ultérieurs ». Les choix qui comptent vraiment arrivent en 10e et 11e.</span>"],
+ ["Route map","Plan des filières"],["Tap any station to see what is decided there","Touchez une station pour voir ce qui s'y décide"],
+ ["ANGLOPHONE","ANGLOPHONE"],["FRANCOPHONE","FRANCOPHONE"],["YEAR 9","9e"],["YEAR 10","10e"],["YEAR 11","11e"],["YEAR 12","12e"],["YEAR 13","13e"],
+ ["switch routes?","changer de filière ?"],["You are here","Vous êtes ici"],["choose route","choix de la filière"],
+ ["IGCSE year 1","IGCSE, 1re année"],["IGCSE exams","Examens IGCSE"],["+ choose IB subjects","+ choix des matières IB"],["IB year 1","IB, 1re année"],["IB exams","Examens IB"],["May","mai"],
+ ["Matu 10","Matu 10e"],["+ choose OS, coef-3","+ choix OS, coef. 3"],["Matu 11","Matu 11e"],["+ essay topic","+ sujet du travail"],["First exams","1ers examens"],["Aug–Sep","août–sept."],["Final Matu","Matu finale"],
+ ["AFTER SCHOOL","APRÈS L'ÉCOLE"],["University or apprenticeship","Université ou apprentissage"],
+ ["IGCSE → IB Swiss Maturité Ask the school","<span><i class=\"sw\" style=\"background:var(--ang)\"></i>IGCSE → IB</span> <span><i class=\"sw\" style=\"background:var(--fr)\"></i>Maturité suisse</span> <span><i class=\"sw\" style=\"background:repeating-linear-gradient(90deg,var(--ask) 0 5px,transparent 5px 9px)\"></i>À demander à l'école</span>"],
+ ["What to optimise for","Ce qui compte pour vous"],["Pick what matters most to your family","Choisissez ce qui compte le plus pour votre famille"],
+ ["The school's guidance says to choose by interest and strength first","Selon l'orientation de l'école, il faut d'abord choisir selon les intérêts et les points forts. Quand une destination ou un domaine d'études change le conseil, c'est indiqué ici. Le plan des filières met en avant la filière qui convient."],
+ ["A sample Year 10–11 timetable for this goal","Un exemple d'horaire de 10e–11e pour cet objectif"],
+ ["Slots not mentioned above are placeholders","Les créneaux non mentionnés ci-dessus sont des exemples : choisissez ce que votre enfant aime. Touchez une voie sur le plan pour voir ce qu'elle garde ouvert ou ferme."],
+ ["The page link keeps every choice you make here","Le lien de la page garde tous vos choix. Utilisez <b>Copier le lien</b> dans la barre d'onglets pour envoyer cet horaire exact à quelqu'un."],
+ ["Anglophone","Anglophone"],["Francophone","Francophone"],
+ ["Everyone takes: English (language + literature)","<b>Tout le monde suit :</b> anglais (langue + littérature), français, maths, Global Issues, sport (1 h 30 par semaine)."],
+ ["Everyone takes (Year 10): French, English (IGCSE)","<b>Tout le monde suit (10e) :</b> français, anglais (IGCSE), maths, biologie, chimie, physique, histoire, géographie, sport, une introduction à l'économie, informatique. Environ 17 élèves par classe."],
+ ["The two routes side by side","Les deux filières côte à côte"],["The two routes compared","Les deux filières comparées"],
+ ["Main language","<b>Langue principale</b>"],["English, plus French class and optionally a humanity in French","Anglais, plus un cours de français et, au choix, une science humaine en français"],
+ ["French (70/30 French/English if Bilingual), plus English class","Français (70/30 français/anglais en Bilingue), plus un cours d'anglais"],
+ ["Years 10–11","<b>10e–11e</b>"],["IGCSE courses, most with optional external exams","Cours IGCSE, la plupart avec examens externes facultatifs (en général 7–8 matières)"],["Maturité curriculum; IGCSE exams possible in English, German or Italian","Programme de Maturité ; examens IGCSE possibles en anglais, allemand ou italien"],
+ ["Years 12–13","<b>12e–13e</b>"],["IB Diploma (6 subjects, 3 HL + 3 SL","Diplôme IB (6 matières, 3 HL + 3 SL, plus TdC/mémoire/CAS) ou cours IB ; IBCP sur le campus des Nations"],
+ ["Swiss Maturité, exams in two parts","Maturité suisse, examens en deux parties (fin de 12e et fin de 13e, août–septembre à Lausanne)"],
+ ["Swiss universities","<b>Universités suisses</b>"],["Accepted only if IB subject/level/points rules are met","Accepté seulement si les règles de matières, niveaux et points IB sont respectées (elles peuvent changer chaque janvier). Les arts et la musique IB ne sont pas acceptés."],
+ ["Guaranteed access to all Swiss universities, EPFL/ETH included","Accès garanti à toutes les universités suisses, EPFL et ETH comprises (la médecine a des règles de résidence et de permis en plus)"],
+ ["Elsewhere","<b>Ailleurs</b>"],["Accepted everywhere. IGCSE grades help","Accepté partout. Les notes IGCSE aident pour les candidatures au Royaume-Uni, au Canada et aux États-Unis."],
+ ["Accepted everywhere, but late results mean a gap year","Accepté partout, mais les résultats tardifs imposent une année de césure dans certains systèmes (toutes les universités publiques allemandes et irlandaises ; beaucoup aux États-Unis et au Canada ; peut-être aux Pays-Bas et au Royaume-Uni). Les offres britanniques sont un peu plus élevées que pour l'IB."],
+ ["Class size","<b>Taille des classes</b>"],["Max 24, min 10 for a course to run","Max. 24, min. 10 pour qu'un cours ait lieu"],["Average about 17","Environ 17 en moyenne"],
+ ["From: Tertiary Guidance Booklet pp. 5, 9, 27","Sources : <a href=\"https://drive.google.com/file/d/1147f-ZtrLFxKKBiKTP1qgObOTJuXQ-3j/view\" target=\"_blank\" rel=\"noopener\">Tertiary Guidance Booklet</a> p. 5, 9, 27 ; <a href=\"https://docs.google.com/document/d/1qjHEEIjBmkMyLd3Oetkn3edq-5u9VhTh7l_KG5vA4Io/preview\" target=\"_blank\" rel=\"noopener\">FAQ d'orientation 9e</a> ; <a href=\"https://drive.google.com/file/d/1a6Slw3el1lcKFjOtmyTLNdUmUFtyVAdY/view\" target=\"_blank\" rel=\"noopener\">brochure de la Maturité</a> ; <a href=\"https://drive.google.com/file/d/1EUA5d7Po4HxaBKdVKZkTeCVtOwu5-JlU/view\" target=\"_blank\" rel=\"noopener\">brochure anglophone</a>."],
+ ["Open the route map →","Ouvrir le plan des filières →"],["Questions & contacts","Questions et contacts"],
+ ["What the site doesn't answer, and who to ask","Ce que le site ne dit pas, et à qui demander"],["Not answered anywhere on the site","Sans réponse sur le site"],["Questions to ask the school","Questions à poser à l'école"],
+ ["When is the Year 9 options form due?","<b>Quand faut-il rendre le formulaire d'options de 9e ?</b> Le processus de 11e a une date (3 février 2027). Aucune date n'est publiée pour la 9e."],
+ ["Can a student switch routes later?","<b>Peut-on changer de filière plus tard ?</b> Par exemple de la Maturité à l'IB en 12e, ou de l'IB à la Maturité. Le site ne dit ni oui ni non. C'est ce qui rendrait le choix de 9e réversible."],
+ ["Who can take the Bilingual Maturité?","<b>Qui peut suivre la Maturité bilingue ?</b> Faut-il un certain niveau d'anglais ?"],
+ ["Can a beginner start German or Italian on the Maturité route?","<b>Un débutant peut-il commencer l'allemand ou l'italien en Maturité ?</b>"],
+ ["Which combinations block a humanity taught in French?","<b>Quelles combinaisons empêchent une science humaine en français ?</b> La brochure dit que cette option n'est « pas toujours disponible », selon les autres choix."],
+ ["When is the Further Maths test at the end of Year 9?","<b>Quand a lieu le test de Further Maths en fin de 9e ?</b>"],
+ ["Who to contact","Qui contacter"],
+ ["Thomas HetheringtonAsst. Principal","<b>Thomas Hetherington</b><br><span class=\"muted\">Directeur adjoint 10e–11e : options, changements, dispenses d'arts</span>"],
+ ["Aurélie DarréMaturité coordinator","<b>Aurélie Darré</b><br><span class=\"muted\">Coordinatrice de la Maturité</span>"],
+ ["Ben ColliardGuidance coordinator","<b>Ben Colliard</b><br><span class=\"muted\">Coordinateur de l'orientation ; Royaume-Uni, Irlande, Pays-Bas, Allemagne, Espagne, Asie, Australie</span>"],
+ ["Krista JacobsonUS, Canada","<b>Krista Jacobson</b><br><span class=\"muted\">États-Unis, Canada, Royaume-Uni, Pays-Bas, Allemagne, Italie, pays nordiques</span>"],
+ ["Thaïs RueggSwitzerland","<b>Thaïs Ruegg</b><br><span class=\"muted\">Suisse, France, Belgique, Italie, Espagne</span>"],
+ ["David Wynne-JonesUK, Ireland","<b>David Wynne-Jones</b><br><span class=\"muted\">Royaume-Uni, Irlande, médecine (Royaume-Uni et Europe), Danemark</span>"],
+ ["Heads of departmentScience","<b>Responsables de département</b><br><span class=\"muted\">Sciences · Maths · Langues · Sciences humaines</span>"],
+ ["Counsellors keep office hours at break and lunch","Les conseillers reçoivent pendant la récréation et à midi (Alp 1.17–1.21). La brochure de la Maturité donne pour Mme Jacobson l'adresse krista.despotovic-jacobson@ecolint.ch."],
+ ["Why the original site is hard to use","Pourquoi le site d'origine est difficile à utiliser"],
+ ["Each subject has its own page holding one embedded document","Chaque matière a sa propre page avec un seul document intégré : 55 pages et une soixantaine de fichiers. Les deux documents les plus importants, le guide d'orientation et les brochures, ne sont pas sur la page d'accueil de 9e."],
+ ["The site uses one name for two different things","Le site utilise un même nom pour deux choses. La page anglophone « Computer Science » décrit en fait <b>Digital Design &amp; Development</b> et <b>Video (Film) &amp; Animation</b>. Aucun des deux n'a d'examen IGCSE. L'informatique IB est une matière distincte de 12e."],
+ ["Some documents are out of date or contradict each other","Certains documents sont périmés ou se contredisent. La brochure anglophone indique « Issued December 2026 » en couverture et « December 2025 » dans le sommaire. La FAQ d'anglais date de 2023 et la brochure de sport de 2023/24. La brochure IB en français s'adresse encore à la volée 2028. La section IBCP de la brochure IB parle d'élèves « entrant en 12e en septembre 2025 »."],
+ ["The Theatre page is only a video","La page Théâtre n'est qu'une vidéo, sans description écrite du cours."],
+ ["Unofficial parent summary, compiled 10 December 2026","Résumé non officiel d'un parent, rédigé le 10 décembre 2026 à partir du site des options 2026/27 de La Châtaigneraie et des documents liés : les brochures 10e–11e, la brochure de la Maturité, le Tertiary Guidance Booklet, les FAQ et présentations d'orientation de 9e et 11e, la brochure des options IB et les FAQ des matières. Les vidéos promotionnelles n'ont pas été examinées."],
+ ["Original site:","Site d'origine : <a href=\"https://sites.google.com/ecolint.ch/cha-sec-options/home\" target=\"_blank\" rel=\"noopener\">sites.google.com/ecolint.ch/cha-sec-options</a>"],
+ ["Privacy. This page uses no cookies","<b>Confidentialité.</b> Cette page n'utilise ni cookies, ni statistiques, ni suivi, et n'enregistre rien sur votre appareil. Elle ne charge rien depuis d'autres sites. Vos choix n'existent que dans l'adresse de la page, qui change quand vous cliquez ; rien n'est envoyé. « Copier le lien » copie simplement cette adresse. Comme tout site web, l'hébergeur garde des journaux de serveur standard."]
+];
+const FRA={"Sections":"Sections","Copies a link that opens this page on the same tab, with the same station, goal and timetable choices":"Copie un lien qui ouvre cette page sur le même onglet, avec la même station, le même objectif et les mêmes choix d'horaire",
+ "Overview":"Vue d'ensemble","Route map from Year 9 to after school":"Plan des filières de la 9e à l'après-école","Switching routes later: not documented":"Changer de filière plus tard : non documenté","Year 9: choose route":"9e : choix de la filière",
+ "Anglophone Year 10":"Anglophone 10e","Anglophone Year 11":"Anglophone 11e","Anglophone Year 12":"Anglophone 12e","Anglophone Year 13":"Anglophone 13e",
+ "Francophone Year 10":"Francophone 10e","Francophone Year 11":"Francophone 11e","Francophone Year 12":"Francophone 12e","Francophone Year 13":"Francophone 13e","After school":"Après l'école"};
+const ST_FR={
+ y9:{title:"9e : choisir la filière",when:"Janvier–février 2027 (date exacte du formulaire non publiée)",
+  you:["<b>La filière :</b> anglophone (IGCSE → IB) ou francophone (Maturité suisse). C'est la seule décision qui façonne les quatre années suivantes.",
+       "<b>Anglophone :</b> sciences doubles ou triples · géographie ou histoire, en anglais ou en français · une matière d'activité et créativité · une matière au choix libre.",
+       "<b>Francophone :</b> Standard ou Bilingue · allemand ou italien · arts visuels ou musique."],
+  school:["<b>Niveau de maths</b> (Foundation / Higher / Further). Les enseignants le recommandent en janvier. Further Maths demande un test en fin de 9e et un dossier de préparation pour l'été.",
+          "<b>Classe de français</b> (langue A ou B) et <b>classe d'anglais</b> (langue première ou seconde).",
+          "<b>Les sciences simples avec soutien</b> se font uniquement sur invitation du département de sciences.",
+          "Vos choix sont provisoires. Un cours de moins de 10 élèves n'a pas lieu, et quelques combinaisons peuvent ne pas entrer dans l'horaire."],
+  open:["Toutes les matières et tous les niveaux IB, et toutes les options de la Maturité. Les deux filières mènent à des universités dans tous les pays.",
+        "Les cours IB de niveau moyen (SL) ne demandent aucune étude préalable de la matière."]},
+ a10:{title:"Anglophone 10e",when:"Septembre 2027 – juin 2028",
+  you:["Les options peuvent encore changer <b>jusqu'aux vacances d'octobre de 10e</b>, s'il y a de la place et que l'horaire le permet."],
+  school:["Les élèves de Further Maths sont évalués à des points d'étape et peuvent passer en Higher. Rien n'est perdu : la même IGCSE et tous les niveaux de maths IB restent ouverts.",
+          "Examen du module 1 de maths en mai/juin. Les élèves de Further Maths passent les deux modules Higher cette année."],
+  open:["Les choix de matières IB sont dans 18 mois.","Examens externes ou internes pour chaque IGCSE : décidés en 11e."],
+  note:["Dès la 10e, les notes de fin d'année figurent sur le relevé que certaines universités lisent."]},
+ a11:{title:"Anglophone 11e : le vrai moment de décision",when:"Septembre 2028 – juin 2029",
+  you:["<b>Quelles IGCSE passer en externe</b> (en général 7–8). Les conseillers recommandent les examens externes partout où c'est possible, car ils aident pour le Royaume-Uni, le Canada et les États-Unis.",
+       "<b>Diplôme IB, cours IB ou IBCP</b> (l'IBCP comprend un BTEC en Business ou en Art &amp; Design, au campus des Nations seulement).",
+       "<b>Six matières IB, trois en HL et trois en SL.</b> Le processus va de décembre à début février. C'est là que les exigences des pays et des études s'appliquent vraiment.",
+       "Profil d'orientation Morrisby facultatif en novembre (140 £)."],
+  school:["Le placement en langue (A, B ou ab initio) est annoncé avant les vacances d'hiver.","Le cours et le niveau de maths IB sont recommandés après les vacances d'hiver."],
+  open:["Aucune matière ne peut être abandonnée pendant la 11e.","Les changements de cours IB sont possibles jusqu'aux vacances d'octobre de 12e."]},
+ a12:{title:"Anglophone 12e : IB, 1re année",when:"2029–30",
+  you:["Changements de cours IB jusqu'aux vacances d'octobre.","L'allemand ou l'espagnol SL peut être terminé plus tôt, avec l'examen en fin de 12e (examen anticipé)."],
+  open:["Les candidatures universitaires commencent au milieu de la 12e dans la plupart des systèmes."]},
+ a13:{title:"Anglophone 13e : examens IB",when:"Examens en mai 2031",
+  you:["Candidatures universitaires, ou report pour une année de césure (10–15 % des élèves)."],
+  open:["Le diplôme IB, les cours IB et le High School Diploma de l'école n'ouvrent pas les mêmes portes (voir les règles suisses ci-dessous)."]},
+ f10:{title:"Francophone 10e",when:"Septembre 2027 – juin 2028",
+  you:["<b>Au milieu de la 10e : choisir l'option spécifique (OS).</b> Économie et droit, arts visuels (tous deux dès la 11e) ou biochimie (dès la 12e). Choisissez celle qui correspond au domaine d'études probable.",
+       "<b>Choisir une matière en coefficient 3 :</b> maths, anglais ou allemand/italien. Les maths renforcées préparent aux études de maths, de sciences physiques et d'informatique. L'Allemagne exige les maths en coefficient 3 et l'OS biochimie pour les sciences, l'ingénierie et la médecine."],
+  open:["Le professeur d'économie et droit signale que beaucoup d'élèves ont ensuite fait de l'ingénierie ou de la médecine sans difficulté."]},
+ f11:{title:"Francophone 11e",when:"2028–29",
+  you:["Choisir la matière et le sujet du <b>travail de Maturité</b>.","Examens IGCSE facultatifs en anglais, allemand ou italien (mai/juin)."],
+  open:["Programme de vie scolaire commun avec les élèves IGCSE/IB en 10e–11e."]},
+ f12:{title:"Francophone 12e : premiers examens",when:"Examens de mi-août à début septembre 2030, à Lausanne",
+  you:["Choisir l'option complémentaire (OC) pour la 13e."],
+  note:["Première partie des examens de Maturité : histoire, géographie, biologie, chimie, physique, et arts visuels ou musique. Ces notes jouent le rôle des IGCSE pour les candidatures au Royaume-Uni."]},
+ f13:{title:"Francophone 13e : Maturité finale",when:"Examens en août–septembre 2031",
+  note:["Pour réussir, il faut 84 points sur 126, au plus quatre notes sous 4, et un déficit global limité.",
+        "Les résultats arrivent après beaucoup de délais universitaires. Une année de césure est nécessaire pour les universités publiques allemandes et irlandaises, beaucoup d'universités américaines et canadiennes, et peut-être néerlandaises et britanniques."],
+  open:["Accès garanti à toutes les universités et écoles polytechniques suisses (la médecine a des règles de permis en plus). Les diplômés partent aussi à l'étranger, par exemple à Imperial, McGill et Humanitas."]},
+ after:{title:"Après l'école",when:"Dès 2031",
+  note:["Environ 90 % des élèves commencent des études universitaires, 9 % des études professionnelles ou artistiques, et moins de 1 % un apprentissage.",
+        "Le niveau de langue compte plus que la filière : la plupart des universités demandent un B2 dans la langue d'enseignement. Les élèves anglophones visant une université francophone devraient rester dans le meilleur groupe de français, et les francophones visant l'étranger dans le meilleur groupe d'anglais.",
+        "<b>Les cours IB</b> (sans le diplôme complet) <b>ne sont pas acceptés</b> par les universités publiques suisses, et seulement pour les années préparatoires en Australie."]},
+ switch:{title:"Peut-on changer de filière plus tard ?",when:"Non documenté",
+  ask:["Le site ne dit jamais si un élève peut passer de la Maturité à l'IB en 12e, ou l'inverse. Demandez à l'école avant de considérer le choix de 9e comme réversible.",
+       "La brochure IB mentionne le placement d'élèves « venant d'autres écoles ou programmes vers le diplôme IB », ce qui laisse penser que c'est possible, mais sans conditions précises."],
+  open:["Dans la filière anglophone, une science humaine en français permet quand même la géographie ou l'histoire IB plus tard, et on peut passer de l'une à l'autre à l'IB."]}
+};
+const GOALS_FR={
+ undecided:{label:"Aucune idée encore",head:"La plupart des élèves de 9e ne savent pas encore. L'école dit que c'est normal.",
+  pts:["Choisissez la filière selon <b>l'aisance dans la langue et la façon d'apprendre de votre enfant</b>. Les deux filières mènent à des universités partout.",
+       "Prenez <b>les sciences doubles</b>. Elles gardent toutes les sciences IB ouvertes en HL et libèrent un créneau.",
+       "Utilisez le créneau libre pour la matière qu'il ou elle préfère. Plaisir et résultats vont ensemble."]},
+ ch:{label:"Université suisse",head:"La Maturité est la voie la plus simple vers les universités publiques suisses.",
+  pts:["La Maturité garantit une place dans toute université ou école polytechnique suisse (la médecine a des règles de résidence et de permis en plus).",
+       "L'IB fonctionne aussi, mais seulement avec la bonne combinaison de matières, de niveaux et de points. Ces règles peuvent changer chaque janvier. Les arts et la musique IB ne comptent pas.",
+       "L'EPFL classe les titulaires de l'IB non suisses et non résidents selon leurs notes finales, ce qui la rend très sélective.",
+       "En filière anglophone, restez dans le meilleur groupe de français et passez le DELF. Pour étudier la médecine vétérinaire en Suisse, prenez l'allemand en 10e–11e."]},
+ uk:{label:"Royaume-Uni",head:"Les deux filières fonctionnent. L'IB est un peu plus simple.",
+  pts:["Les offres britanniques pour la Maturité sont un peu plus élevées que pour l'IB.",
+       "Les universités britanniques utilisent activement les notes IGCSE : prévoyez des IGCSE externes (décidées en 11e). Les élèves de Maturité ont le même avantage avec leurs examens de 12e.",
+       "Médecine, ingénierie et sciences : les sciences doubles suffisent. La triple n'aide que s'ils adorent les sciences."]},
+ na:{label:"États-Unis ou Canada",head:"L'IB s'accorde mieux avec les calendriers américains et canadiens.",
+  pts:["Les résultats de la Maturité arrivent trop tard pour beaucoup d'universités américaines et canadiennes, d'où une année de césure.",
+       "États-Unis : certaines universités d'État exigent l'histoire, alors prenez <b>l'histoire</b> comme science humaine.",
+       "Le Canada valorise beaucoup les notes IGCSE : passez autant d'IGCSE externes que possible, surtout pour les études scientifiques.",
+       "Filière francophone : restez dans le meilleur groupe d'anglais."]},
+ eu:{label:"Allemagne, Irlande ou Pays-Bas",head:"Le problème ici, ce sont les résultats tardifs de la Maturité.",
+  pts:["Toutes les universités publiques allemandes et irlandaises demandent des résultats plus tôt que la Maturité ne les donne : cela veut dire une année de césure.",
+       "L'Allemagne a des règles strictes de matières IB (choisies en 11e). Pour étudier en allemand, prenez l'allemand en 10e–11e et au-delà.",
+       "Aux Pays-Bas, la médecine et les sciences naturelles demandent trois sciences IB. La triple donne une bonne base, mais la double convient."]},
+ med:{label:"Médecine ou sciences",head:"La 9e compte peu ici. La 11e compte beaucoup.",
+  pts:["Les sciences doubles préparent à toutes les sciences HL et aux tests UCAT, ESAT et HPAT. La triple est pour ceux qui adorent les sciences ; les universités n'y voient pas un atout particulier.",
+       "Restez en maths Higher si possible. Le niveau Foundation mène en général seulement aux maths AI SL.",
+       "Plus tard, à l'IB : biologie HL + chimie HL + maths AA SL. Maturité : l'Allemagne demande les maths en coefficient 3 + l'OS biochimie."]},
+ sci:{label:"Passionné de sciences",head:"La triple science a du sens quand l'intérêt est réel.",
+  pts:["<b>La triple science</b> représente 9 heures par semaine et trois IGCSE distinctes (biologie, chimie, physique). Elle prend le créneau libre.",
+       "C'est une bonne base pour les sciences HL à l'IB et pour la médecine ou les sciences naturelles aux Pays-Bas, qui demandent trois sciences IB. Elle n'est <b>exigée</b> pour aucune matière IB ni aucunes études, et les universités n'y voient pas un atout particulier.",
+       "Gardez les maths en Higher si possible. Maturité : les prochains choix en 10e sont l'OS biochimie et les maths en coefficient 3."]},
+ eng:{label:"Ingénierie ou informatique",head:"Gardez des maths solides, et utilisez le créneau libre pour le code.",
+  pts:["Pour l'informatique, prenez <b>Digital Design &amp; Development</b> (sauf s'ils codent déjà en dehors de l'école).",
+       "Further Maths <b>n'est pas</b> nécessaire pour les maths HL à l'IB. Le niveau Higher garde tout ouvert.",
+       "Plus tard, à l'IB : maths HL + physique HL. Maturité : maths en coefficient 3."]},
+ arts:{label:"Art, musique, théâtre ou cinéma",head:"Choisissez la matière créative qui correspond à l'objectif, et commencez un portfolio.",
+  pts:["Architecture, art ou design → arts visuels. Musique → musique. Jeu d'acteur → théâtre. Cinéma → vidéo et animation. Ils sont nécessaires, sauf pratique sérieuse en dehors de l'école.",
+       "Les universités suisses n'acceptent pas les matières artistiques IB. Les écoles d'art suisses demandent un portfolio et souvent une expérience professionnelle.",
+       "Maturité : choisissez les arts visuels pour l'histoire de l'art et la musique pour des études de musique. La musique demande un instrument et des cours privés."]},
+ law:{label:"Droit, politique ou relations internationales",head:"Prenez les deux sciences humaines, ou ajoutez une langue.",
+  pts:["Prenez l'histoire et la géographie (le créneau libre pour la deuxième), ou une langue de plus.",
+       "Le département d'histoire juge l'histoire « essentielle » pour le droit. Plus tard, à l'IB : histoire HL et/ou langue A HL dans la langue des études de droit."]},
+ lang:{label:"Langues ou communication",head:"Continuez la troisième langue dès maintenant.",
+  pts:["Prenez l'allemand ou l'espagnol dans le créneau libre.",
+       "S'ils <b>arrêtent</b> l'allemand ou l'espagnol maintenant, ils ne pourront pas le reprendre en débutant (ab initio) à l'IB. Ils rejoindraient des classes de langue B avec des élèves qui l'étudient depuis cinq ans.",
+       "La garder permet un examen SL anticipé en fin de 12e, ce qui fait une matière de moins en 13e."]},
+ biz:{label:"Commerce ou économie",head:"Rien de particulier n'est nécessaire en 9e.",
+  pts:["Les conseillers suggèrent l'histoire et la géographie ou une langue de plus pour l'économie. Le commerce et l'économie ne commencent qu'en 12e à l'IB.",
+       "Maturité : OS économie et droit, choisie en 10e.",
+       "Le niveau de maths compte plus tard : les meilleures formations britanniques en économie demandent les maths HL."]},
+ psy:{label:"Psychologie ou sciences du sport",head:"Les sciences doubles, puis une deuxième science humaine ou le sport en option.",
+  pts:["Les sciences doubles préparent bien.","Une deuxième science humaine ou le sport en option (qui devient une IGCSE complète) conviennent au créneau libre."]}
+};
+const SAMPLE_FR={undecided:"Les sciences doubles et les deux sciences humaines gardent le plus de portes ouvertes.",
+ ch:"La Maturité est montrée d'abord. En filière anglophone, une science humaine en français renforce le français pour les universités suisses, et l'allemand garde ouvertes les universités alémaniques (et la médecine vétérinaire en Suisse).",
+ uk:"Chaque créneau ici est un cours IGCSE, ce qui donne beaucoup de notes externes pour les candidatures britanniques. En Maturité, le Bilingue renforce l'anglais.",
+ na:"L'histoire comme science humaine couvre les universités d'État américaines qui l'exigent. Les IGCSE externes aident au Canada.",
+ eu:"L'allemand dans le créneau libre, pour étudier en Allemagne. Pour la médecine ou les sciences naturelles aux Pays-Bas, la triple science vaut la peine d'y penser.",
+ med:"Les sciences doubles suffisent pour la médecine. Passez à la triple seulement s'ils adorent les sciences. Garder les maths en Higher compte davantage.",
+ sci:"La triple science prend trois créneaux, dont le créneau libre : il ne reste qu'une science humaine et une matière d'activité et créativité. En Maturité, tous les élèves suivent déjà les trois sciences.",
+ eng:"Digital Design &amp; Development dans le créneau libre est la suggestion des conseillers pour l'informatique. Le niveau de maths compte plus que toute option.",
+ arts:"Les arts visuels plus une deuxième matière créative construisent un portfolio. Remplacez par la musique ou le théâtre selon l'objectif. En Maturité, choisissez la musique pour des études de musique.",
+ law:"L'histoire plus la géographie est la première suggestion des conseillers. Une langue de plus dans le créneau libre est l'alternative.",
+ lang:"Continuez la troisième langue (allemand ou espagnol), et prenez une science humaine en français pour plus de pratique.",
+ biz:"Rien de particulier pour l'instant. Les deux sciences humaines, ou une langue de plus, conviennent à l'économie. Le commerce commence en 12e.",
+ psy:"Les sciences doubles plus le sport en option (une IGCSE complète). La deuxième science humaine est un choix libre tout aussi bon."};
+const stOf=id=>LANG==="fr"?{...ST[id],...ST_FR[id]}:ST[id];
+const goalOf=g=>LANG==="fr"?{...g,...GOALS_FR[g.id]}:g;
+/* static text: each text block is looked up by its English wording, without spaces */
+const nospace=s=>s.replace(/\s+/g,"");
+const FRMAP=new Map(FRS.map(([k,v])=>[nospace(k),v]));
+const I18N_SKIP="script,style,form,#panel,#goalPanel,#resA,#resF,#goals,#sampleWhy,#sampleFor,#shareBox,#langAsk";
+const I18N_INLINE=new Set(["B","I","A","SPAN","SMALL","BR","EM","STRONG","CODE"]);
+const i18nBlocks=(()=>{const isB=el=>!el.closest(I18N_SKIP)&&el.textContent.trim()&&!["svg","g"].includes(el.tagName)&&[...el.children].every(c=>I18N_INLINE.has(c.tagName)&&!c.querySelector("svg"));
+  return [...document.querySelectorAll("body *")].filter(el=>{if(!isB(el))return false;for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement)if(isB(p))return false;return true})})();
+i18nBlocks.forEach(el=>{el._en=el.innerHTML;const k=nospace(el.textContent);let fr=FRMAP.get(k);if(fr==null)for(const [kk,v] of FRMAP)if(kk.length>=12&&k.startsWith(kk)){fr=v;break}el._fr=fr});
+const i18nAttrs=[...document.querySelectorAll("[aria-label],[title]")].filter(e=>!e.closest(I18N_SKIP)).map(e=>({e,a:e.getAttribute("aria-label"),t:e.getAttribute("title")}));
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  document.title=L("La Châtaigneraie Route Map: Years 10–13","Plan des filières de La Châtaigneraie : 10e–13e");
+  i18nBlocks.forEach(el=>{el.innerHTML=LANG==="fr"&&el._fr!=null?el._fr:el._en});
+  i18nAttrs.forEach(({e,a,t})=>{if(a)e.setAttribute("aria-label",LANG==="fr"&&FRA[a]?FRA[a]:a);if(t)e.setAttribute("title",LANG==="fr"&&FRA[t]?FRA[t]:t)});
+  const lb=document.getElementById("langBtn");if(lb){lb.textContent=LANG==="fr"?"English":"Français";lb.lang=LANG==="fr"?"en":"fr";lb.title=LANG==="fr"?"Show this page in English":"Afficher cette page en français"}
+}
+applyStatic();
+
 const panel=document.getElementById("panel");
-function chipFor(r){return r==="a"?'<span class="chip a">Anglophone</span>':r==="f"?'<span class="chip f">Francophone</span>':r==="q"?'<span class="chip q">Ask the school</span>':'<span class="chip n">Both routes</span>'}
+function chipFor(r){return r==="a"?'<span class="chip a">Anglophone</span>':r==="f"?'<span class="chip f">Francophone</span>':r==="q"?`<span class="chip q">${L("Ask the school","À demander à l'école")}</span>`:`<span class="chip n">${L("Both routes","Les deux filières")}</span>`}
 function showStation(id,fromClick){
-  const s=ST[id];
+  const s=stOf(id);
   document.querySelectorAll(".st").forEach(g=>{g.classList.toggle("sel",g.dataset.id===id);g.setAttribute("aria-pressed",g.dataset.id===id)});
   panel.style.setProperty("--pc",{a:"var(--ang)",f:"var(--fr)",q:"var(--ask)",n:"var(--ink)"}[s.route]);
-  panel.innerHTML=`<div class="panel-bar"><span class="eyebrow picked"><i></i>Selected station</span><button type="button" class="tomap">↑ Back to map</button></div><div class="panel-top">${chipFor(s.route)}<h2>${s.title}</h2><span class="muted">${s.when}</span></div>
-   <div class="cols">${list("you","You decide",s.you)}${list("school","School decides",s.school)}${list("open","Still open / good to know",[...(s.open||[]),...(s.note||[])])}${list("ask","Ask the school",s.ask)}</div>${srcLine(s.src)}`;
+  panel.innerHTML=`<div class="panel-bar"><span class="eyebrow picked"><i></i>${L("Selected station","Station choisie")}</span><button type="button" class="tomap">${L("↑ Back to map","↑ Retour au plan")}</button></div><div class="panel-top">${chipFor(s.route)}<h2>${s.title}</h2><span class="muted">${s.when}</span></div>
+   <div class="cols">${list("you",L("You decide","Vous décidez"),s.you)}${list("school",L("School decides","L'école décide"),s.school)}${list("open",L("Still open / good to know","Encore ouvert / bon à savoir"),[...(s.open||[]),...(s.note||[])])}${list("ask",L("Ask the school","À demander à l'école"),s.ask)}</div>${srcLine(s.src)}`;
   if(fromClick){
     const nb=document.querySelector(".viewnav").getBoundingClientRect().bottom;
     const narrow=window.matchMedia("(max-width:820px)").matches;
@@ -720,19 +964,20 @@ const GOALS=[
   src:["pres9"]}
 ];
 const gWrap=document.getElementById("goals"),gPanel=document.getElementById("goalPanel");
-gWrap.innerHTML=GOALS.map(g=>`<button class="goal" id="g-${g.id}" data-id="${g.id}" aria-pressed="false">${g.label}</button>`).join("");
-function showGoal(id){
-  const g=GOALS.find(x=>x.id===id);
+const paintGoals=()=>{gWrap.innerHTML=GOALS.map(g=>`<button class="goal" id="g-${g.id}" data-id="${g.id}" aria-pressed="false">${goalOf(g).label}</button>`).join("")};
+paintGoals();
+function showGoal(id){paintGoal(id);curGoal=id;loadSample(id);saveURL()}
+function paintGoal(id){
+  const g=goalOf(GOALS.find(x=>x.id===id));
   gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
-  const leanTxt=g.lean===-1?"Leans anglophone":g.lean===1?"Leans francophone":"Either route works";
+  const leanTxt=g.lean===-1?L("Leans anglophone","Plutôt anglophone"):g.lean===1?L("Leans francophone","Plutôt francophone"):L("Either route works","Les deux filières conviennent");
   gPanel.innerHTML=`<div class="panel-top"><h2>${g.head}</h2></div>
-   <div class="leanrow"><span class="muted">Which route suits this goal?</span>
+   <div class="leanrow"><span class="muted">${L("Which route suits this goal?","Quelle filière pour cet objectif ?")}</span>
     <div class="leanseg" role="img" aria-label="${leanTxt}"><span class="ls a${g.lean!==1?" on":""}">Anglophone</span><span class="ls f${g.lean!==-1?" on":""}">Francophone</span></div>
-    <span class="muted">${g.lean?"a preference, not a requirement":"either works"}</span></div>
+    <span class="muted">${g.lean?L("a preference, not a requirement","une préférence, pas une obligation"):L("either works","les deux conviennent")}</span></div>
    <ul class="items">${g.pts.map(p=>`<li>${p}</li>`).join("")}</ul>${srcLine(g.src)}`;
   document.querySelectorAll(".lineA").forEach(el=>el.classList.toggle("dim",g.lean===1));
   document.querySelectorAll(".lineF").forEach(el=>el.classList.toggle("dim",g.lean===-1));
-  curGoal=id;loadSample(id);saveURL();
 }
 gWrap.addEventListener("click",e=>{const b=e.target.closest(".goal");if(b)showGoal(b.dataset.id)});
 
@@ -753,7 +998,7 @@ function renderA(){
   if(sci!=="triple" && (free===null||free===ac)){const first=[...fA.querySelectorAll('input[name="free"]')].find(i=>!i.disabled);if(first){first.checked=true;free=first.value}}
   if(sci==="triple") free=null;
   document.getElementById("vaSub").hidden=!(ac==="va"||free==="va");
-  const humName=hum==="geo"?"Geography":"History",other=hum==="geo"?"History":"Geography";
+  const humName=hum==="geo"?L("Geography","Géographie"):L("History","Histoire"),other=hum==="geo"?"History":"Geography";
   const vaName=v=>v==="va"?(va==="igcse"?"IGCSE Art & Design":"Visual Arts Pathway"):NAMES[v];
   const core=[["English lang + lit","IGCSE ×2"],["French","IGCSE"],["Maths · "+{higher:"Higher",further:"Further",foundation:"Foundation"}[maths],maths==="further"?"IGCSE ×2":"IGCSE"],["Global Issues","No IGCSE"],["Core PE","No IGCSE"]];
   const picks=[["Science",{double:"Double Science",triple:"Triple Science",single:"Single Science + support"}[sci],{double:"IGCSE ×2",triple:"IGCSE ×3",single:"IGCSE"}[sci]],
@@ -763,29 +1008,26 @@ function renderA(){
   else{const ig=(free==="other-hum"||free==="german"||free==="spanish"||free==="pe"||(free==="va"&&va==="igcse"));picks.push(["Free choice",free==="other-hum"?other:vaName(free),ig?"IGCSE":(free==="mt"?"Varies":"No IGCSE")])}
   let n=0;[...core,...picks].forEach(r=>{const m=r[r.length-1]&&r[r.length-1].match(/^IGCSE(?: ×(\d))?$/);if(m)n+=m[1]?+m[1]:1});
   const N=[],H="IB Geography or History",US="US universities that want History",SCI="IB sciences at Higher Level",MA="IB Maths at any level";
-  if(sci==="double")N.push(["ok","<b>Double Science</b> keeps every IB science open at HL, and is the route most students take, including future medics and engineers.",row(SCI,"OPEN","Double Science")]);
-  if(sci==="triple")N.push(["info","<b>Triple Science</b> takes 9 hours a week and uses up the free slot. It is a strong base if they love science, but it is not required for any IB subject or degree.",row(SCI,"OPEN","Triple Science")]);
-  if(sci==="single")N.push(["warn","<b>Single Science</b> leads to IB <b>SL</b> sciences only. HL science is closed. It is offered only on the Science department's recommendation.",row(SCI,"CLOSED","Single Science leads to SL only")]);
-  if(hl==="fr")N.push(["info",`<b>${humName} in French</b> is taught with a Maturité class for 2 hours a week, with no IGCSE. IB ${humName} is still open, but the English course is better practice for IB essays and source work. It builds French for French-speaking universities. It may not be available with every combination.`,row(`IB ${humName}`,"OPEN",`${humName} in French, no IGCSE`)]);
-  else N.push(["ok",`<b>${humName} in English</b> is an IGCSE course, 3 hours a week. IB Geography or History both stay open, and you can switch between them at IB.`,row(H,"OPEN",`${humName} in English`)]);
-  if(hum==="hist")N.push(["ok","<b>History</b> is the humanity the counsellors suggest for US state universities that require it.",row(US,"OPEN","History taken")]);
-  if(free==="other-hum")N.push(["ok","<b>Both humanities</b> are a strong combination for law, politics, IR and US applications (some US state universities require History).",row(US,"OPEN","both humanities taken")]);
-  if(hum==="geo"&&free!=="other-hum")N.push(["info","For US state universities that require History, the counsellors suggest History as the humanity.",row(US,"CHECK","no History in this timetable")]);
-  if((free==="german"||free==="spanish"))N.push(["ok",`<b>${NAMES[free]}</b> keeps Language B open at IB, possibly with an early SL exam at the end of Year 12. These are continuation courses (3+ years of study), not for beginners.`,row(`IB ${NAMES[free]} (Language B)`,"OPEN",`${NAMES[free]} continued`)]);
-  if(prior&&free!=="german"&&free!=="spanish")N.push(["warn","<b>Dropping German or Spanish:</b> they won't be allowed to restart it as an IB beginner (ab initio). They could rejoin later in a Language B class with students who have studied it for five years.",row("IB German or Spanish as a beginner","CLOSED","already studied, then dropped")]);
-  if(free==="mt")N.push(["info","<b>Mother tongue</b> lessons can sit in the timetable, but they are private and paid. Contact the Head of Languages."]);
-  if(ac==="ddd"||free==="ddd")N.push(["info","<b>Digital Design &amp; Development</b> is the counsellors' pick for future computer science. It is project-based with no exam, and no coding experience is needed."]);
-  if(ac==="pe"||free==="pe")N.push(["info","<b>Extra PE</b> turns PE into a full IGCSE course (theory exam + practical coursework)."]);
-  if(ac==="music"||free==="music")N.push(["info","<b>Music</b>: no prior theory needed. It is good preparation for IB Music, but IB Music is not accepted by Swiss universities."]);
-  if(ac==="va"||free==="va")N.push(["info",va==="igcse"?"<b>IGCSE Art &amp; Design</b> is externally assessed and recognised internationally.":"<b>Visual Arts Pathway</b> is a school-designed course with exhibitions and a portfolio, assessed internally with no external exam. It leads directly into IB Visual Arts."]);
-  if(maths==="foundation")N.push(["warn","<b>Foundation maths</b> caps the IGCSE grade at 5 and normally leads to IB SL Maths AI only. Teachers recommend this tier.",row(MA,"LIMITED","Foundation normally leads to SL Maths AI")]);
-  if(maths==="further")N.push(["info","<b>Further Maths</b> needs a teacher recommendation and an end-of-Year-9 test. It adds an IGCSE and workload. It is not needed for IB HL Maths, and students can drop back to Higher with nothing lost.",row(MA,"OPEN","Further maths")]);
-  if(maths==="higher")N.push(["ok","<b>Higher maths</b> keeps every IB maths course and level open.",row(MA,"OPEN","Higher maths")]);
-  N.push(["info","Swiss universities accept the IB Diploma only if their IB subject, level and points rules are met, and the rules can change each January. IB Arts and Music are not accepted.",row("Swiss universities","CHECK","depends on IB subjects and points")]);
-  document.getElementById("resA").innerHTML=boardBlock("resA",{route:"Anglophone · Years 10–11",count:n,countLbl:"IGCSEs",
-   countNote:`${n} IGCSEs available to sit externally. You choose which in Year 11; most students sit 7–8.`,
-   picks,core,N,foot:"<b>Last changes:</b> until the October half-term of Year 10. After that, subjects are fixed for two years."})
-   +srcLine(["ybro","faq9","pres9","sci","maths","lang","cs","guide"]);
+  if(sci==="double")N.push(["ok",L("<b>Double Science</b> keeps every IB science open at HL, and is the route most students take, including future medics and engineers.","<b>Les sciences doubles</b> gardent toutes les sciences IB ouvertes en HL. C'est le choix de la plupart des élèves, y compris les futurs médecins et ingénieurs."),row(SCI,"OPEN","Double Science")]);
+  if(sci==="triple")N.push(["info",L("<b>Triple Science</b> takes 9 hours a week and uses up the free slot. It is a strong base if they love science, but it is not required for any IB subject or degree.","<b>La triple science</b> prend 9 heures par semaine et utilise le créneau libre. C'est une bonne base si votre enfant adore les sciences, mais elle n'est exigée pour aucune matière IB ni aucunes études."),row(SCI,"OPEN","Triple Science")]);
+  if(sci==="single")N.push(["warn",L("<b>Single Science</b> leads to IB <b>SL</b> sciences only. HL science is closed. It is offered only on the Science department's recommendation.","<b>Les sciences simples</b> mènent seulement aux sciences IB en <b>SL</b>. Les sciences HL sont fermées. Elles ne sont proposées que sur recommandation du département de sciences."),row(SCI,"CLOSED","Single Science leads to SL only")]);
+  if(hl==="fr")N.push(["info",L(`<b>${humName} in French</b> is taught with a Maturité class for 2 hours a week, with no IGCSE. IB ${humName} is still open, but the English course is better practice for IB essays and source work. It builds French for French-speaking universities. It may not be available with every combination.`,`<b>${humName} en français</b> se suit avec une classe de Maturité, 2 heures par semaine, sans IGCSE. ${humName} IB reste ouverte, mais le cours en anglais prépare mieux aux dissertations et au travail sur documents de l'IB. Il renforce le français pour les universités francophones. Il n'est pas forcément possible avec toutes les combinaisons.`),row(`IB ${humName}`,"OPEN",`${humName} in French, no IGCSE`)]);
+  else N.push(["ok",L(`<b>${humName} in English</b> is an IGCSE course, 3 hours a week. IB Geography or History both stay open, and you can switch between them at IB.`,`<b>${humName} en anglais</b> est un cours IGCSE, 3 heures par semaine. La géographie et l'histoire IB restent ouvertes, et on peut passer de l'une à l'autre à l'IB.`),row(H,"OPEN",`${humName} in English`)]);
+  if(hum==="hist")N.push(["ok",L("<b>History</b> is the humanity the counsellors suggest for US state universities that require it.","<b>L'histoire</b> est la science humaine que conseillent les conseillers pour les universités d'État américaines qui l'exigent."),row(US,"OPEN","History taken")]);
+  if(free==="other-hum")N.push(["ok",L("<b>Both humanities</b> are a strong combination for law, politics, IR and US applications (some US state universities require History).","<b>Les deux sciences humaines</b> forment une bonne combinaison pour le droit, la politique, les relations internationales et les candidatures aux États-Unis (certaines universités d'État exigent l'histoire)."),row(US,"OPEN","both humanities taken")]);
+  if(hum==="geo"&&free!=="other-hum")N.push(["info",L("For US state universities that require History, the counsellors suggest History as the humanity.","Pour les universités d'État américaines qui exigent l'histoire, les conseillers suggèrent l'histoire comme science humaine."),row(US,"CHECK","no History in this timetable")]);
+  if((free==="german"||free==="spanish"))N.push(["ok",L(`<b>${NAMES[free]}</b> keeps Language B open at IB, possibly with an early SL exam at the end of Year 12. These are continuation courses (3+ years of study), not for beginners.`,`<b>${free==="german"?"L'allemand":"L'espagnol"}</b> garde la langue B ouverte à l'IB, avec peut-être un examen SL anticipé en fin de 12e. Ce sont des cours de continuation (3 ans d'étude ou plus), pas pour débutants.`),row(`IB ${NAMES[free]} (Language B)`,"OPEN",`${NAMES[free]} continued`)]);
+  if(prior&&free!=="german"&&free!=="spanish")N.push(["warn",L("<b>Dropping German or Spanish:</b> they won't be allowed to restart it as an IB beginner (ab initio). They could rejoin later in a Language B class with students who have studied it for five years.","<b>Arrêter l'allemand ou l'espagnol :</b> impossible de le reprendre en débutant (ab initio) à l'IB. Il faudrait rejoindre plus tard une classe de langue B avec des élèves qui l'étudient depuis cinq ans."),row("IB German or Spanish as a beginner","CLOSED","already studied, then dropped")]);
+  if(free==="mt")N.push(["info",L("<b>Mother tongue</b> lessons can sit in the timetable, but they are private and paid. Contact the Head of Languages.","<b>Les cours de langue maternelle</b> peuvent entrer dans l'horaire, mais ils sont privés et payants. Contactez le responsable des langues.")]);
+  if(ac==="ddd"||free==="ddd")N.push(["info",L("<b>Digital Design &amp; Development</b> is the counsellors' pick for future computer science. It is project-based with no exam, and no coding experience is needed.","<b>Digital Design &amp; Development</b> est le choix des conseillers pour l'informatique. Le cours fonctionne par projets, sans examen, et aucune expérience de code n'est nécessaire.")]);
+  if(ac==="pe"||free==="pe")N.push(["info",L("<b>Extra PE</b> turns PE into a full IGCSE course (theory exam + practical coursework).","<b>Le sport en option</b> fait du sport une IGCSE complète (examen théorique + travaux pratiques).")]);
+  if(ac==="music"||free==="music")N.push(["info",L("<b>Music</b>: no prior theory needed. It is good preparation for IB Music, but IB Music is not accepted by Swiss universities.","<b>Musique</b> : aucune théorie préalable n'est nécessaire. Elle prépare bien à la musique IB, mais la musique IB n'est pas acceptée par les universités suisses.")]);
+  if(ac==="va"||free==="va")N.push(["info",va==="igcse"?L("<b>IGCSE Art &amp; Design</b> is externally assessed and recognised internationally.","<b>IGCSE Art &amp; Design</b> est évalué en externe et reconnu à l'international."):L("<b>Visual Arts Pathway</b> is a school-designed course with exhibitions and a portfolio, assessed internally with no external exam. It leads directly into IB Visual Arts.","<b>Visual Arts Pathway</b> est un cours conçu par l'école, avec expositions et portfolio, évalué en interne sans examen externe. Il mène directement aux arts visuels IB.")]);
+  if(maths==="foundation")N.push(["warn",L("<b>Foundation maths</b> caps the IGCSE grade at 5 and normally leads to IB SL Maths AI only. Teachers recommend this tier.","<b>Les maths Foundation</b> limitent la note IGCSE à 5 et mènent en général seulement aux maths AI SL à l'IB. Ce niveau est recommandé par les enseignants."),row(MA,"LIMITED","Foundation normally leads to SL Maths AI")]);
+  if(maths==="further")N.push(["info",L("<b>Further Maths</b> needs a teacher recommendation and an end-of-Year-9 test. It adds an IGCSE and workload. It is not needed for IB HL Maths, and students can drop back to Higher with nothing lost.","<b>Further Maths</b> demande une recommandation de l'enseignant et un test en fin de 9e. Une IGCSE et du travail en plus. Ce n'est pas nécessaire pour les maths HL à l'IB, et on peut revenir en Higher sans rien perdre."),row(MA,"OPEN","Further maths")]);
+  if(maths==="higher")N.push(["ok",L("<b>Higher maths</b> keeps every IB maths course and level open.","<b>Les maths Higher</b> gardent ouverts tous les cours et niveaux de maths IB."),row(MA,"OPEN","Higher maths")]);
+  N.push(["info",L("Swiss universities accept the IB Diploma only if their IB subject, level and points rules are met, and the rules can change each January. IB Arts and Music are not accepted.","Les universités suisses acceptent le diplôme IB seulement si leurs règles de matières, niveaux et points sont respectées, et ces règles peuvent changer chaque janvier. Les arts et la musique IB ne sont pas acceptés."),row("Swiss universities","CHECK","depends on IB subjects and points")]);
+  viewA({sci,hum,hl,ac,va,free,maths,prior},n,N,srcLine(["ybro","faq9","pres9","sci","maths","lang","cs","guide"]));
 }
 fA.addEventListener("change",()=>{renderA();saveURL()});
 
@@ -799,16 +1041,13 @@ function renderF(){
     ["English class (placed)",e==="6"?"English First Language":e==="55"?"English First or Second Language":"English as a Second Language","IGCSE option in Y11"]];
   const core=[["French",null],["Maths",null],["Biology",null],["Chemistry",null],["Physics",null],["Economics intro",null],["IT",null],["PE",null]];
   const N=[],EN="English-speaking universities",DE="German-speaking Swiss universities";
-  N.push(["ok","The Maturité gives guaranteed access to all Swiss universities, EPFL and ETH included. Medicine has extra residency and permit rules.",row("Swiss universities, EPFL & ETH","OPEN","guaranteed access")]);
-  N.push(t==="bil"?["ok","<b>Bilingual</b> means History and Geography in English, and the final Philosophy oral in English. Students earn a bilingual certificate and stronger English for English-speaking universities.",row(EN,"OPEN","Bilingual Maturité")]:["info","<b>Standard</b> means everything except English and the third language is taught in French."]);
-  N.push(l==="de"?["ok","<b>German</b> is spoken in 65% of Switzerland. It is needed for German-speaking Swiss universities and Swiss veterinary medicine, and useful for Germany.",row(DE,"OPEN","German")]:["info","<b>Italian</b> is useful for Ticino and Italian universities. Check German isn't needed for any likely destination.",row(DE,"CHECK","Italian, not German")]);
-  N.push(a==="va"?["info","<b>Visual Arts</b> is the one to choose for a History of Art degree. It also leads to the Visual Arts OS later."]:["info","<b>Music</b> is the one to choose for a Music degree. Plan to rent or buy an instrument and pay for private lessons."]);
-  if(e==="5")N.push(["warn","At an English average of 5 or below, the class is English as a Second Language. Anyone aiming for an English-speaking university will need B2 English, so keep it a priority.",row(EN,"CHECK","needs B2 English")]);
-  N.push(["warn","Final results come in August–September of Year 13. That means a gap year for German and Irish public universities and many US and Canadian ones.",row("German & Irish public universities","DELAYED","results come too late: gap year")]);
-  document.getElementById("resF").innerHTML=boardBlock("resF",{route:"Francophone · Years 10–13",count:4,countLbl:"years",
-   countNote:"4 years on one Maturité programme (Years 10–13), with exams in two parts.",
-   picks,core,coreLbl:"Everyone also takes (in French)",N,foot:"<b>Next decision, middle of Year 10:</b> the Specific Option (Biochemistry / Economics &amp; Law / Visual Arts) and which subject to take at coefficient 3 (Maths, English, or German/Italian)."})
-   +srcLine(["matu","anglais","guide","faq9"]);
+  N.push(["ok",L("The Maturité gives guaranteed access to all Swiss universities, EPFL and ETH included. Medicine has extra residency and permit rules.","La Maturité donne un accès garanti à toutes les universités suisses, EPFL et ETH comprises. La médecine a des règles de résidence et de permis en plus."),row("Swiss universities, EPFL & ETH","OPEN","guaranteed access")]);
+  N.push(t==="bil"?["ok",L("<b>Bilingual</b> means History and Geography in English, and the final Philosophy oral in English. Students earn a bilingual certificate and stronger English for English-speaking universities.","<b>Bilingue</b> veut dire histoire et géographie en anglais, et l'oral final de philosophie en anglais. Les élèves obtiennent une mention bilingue et un meilleur anglais pour les universités anglophones."),row(EN,"OPEN","Bilingual Maturité")]:["info",L("<b>Standard</b> means everything except English and the third language is taught in French.","<b>Standard</b> veut dire que tout, sauf l'anglais et la troisième langue, est enseigné en français.")]);
+  N.push(l==="de"?["ok",L("<b>German</b> is spoken in 65% of Switzerland. It is needed for German-speaking Swiss universities and Swiss veterinary medicine, and useful for Germany.","<b>L'allemand</b> est parlé par 65 % de la Suisse. Il est nécessaire pour les universités alémaniques et la médecine vétérinaire en Suisse, et utile pour l'Allemagne."),row(DE,"OPEN","German")]:["info",L("<b>Italian</b> is useful for Ticino and Italian universities. Check German isn't needed for any likely destination.","<b>L'italien</b> est utile pour le Tessin et les universités italiennes. Vérifiez que l'allemand n'est nécessaire pour aucune destination probable."),row(DE,"CHECK","Italian, not German")]);
+  N.push(a==="va"?["info",L("<b>Visual Arts</b> is the one to choose for a History of Art degree. It also leads to the Visual Arts OS later.","<b>Les arts visuels</b> sont le choix pour des études d'histoire de l'art. Ils mènent aussi plus tard à l'OS arts visuels.")]:["info",L("<b>Music</b> is the one to choose for a Music degree. Plan to rent or buy an instrument and pay for private lessons.","<b>La musique</b> est le choix pour des études de musique. Prévoyez de louer ou d'acheter un instrument et de payer des cours privés.")]);
+  if(e==="5")N.push(["warn",L("At an English average of 5 or below, the class is English as a Second Language. Anyone aiming for an English-speaking university will need B2 English, so keep it a priority.","Avec une moyenne d'anglais de 5 ou moins, la classe est anglais langue seconde. Pour une université anglophone, il faudra un anglais B2 : gardez-en la priorité."),row(EN,"CHECK","needs B2 English")]);
+  N.push(["warn",L("Final results come in August–September of Year 13. That means a gap year for German and Irish public universities and many US and Canadian ones.","Les résultats finaux arrivent en août–septembre de 13e. Cela veut dire une année de césure pour les universités publiques allemandes et irlandaises, et beaucoup d'universités américaines et canadiennes."),row("German & Irish public universities","DELAYED","results come too late: gap year")]);
+  viewF({mtype:t,l3:l,art:a,eng:e},N,srcLine(["matu","anglais","guide","faq9"]));
 }
 /* Departure board. A note with a row() becomes a destination on the board; notes for the same
    destination merge and the worst status wins. Notes without a row go under "Good to know". */
@@ -841,13 +1080,240 @@ function boardBlock(id,{route,count,countLbl,countNote,picks,core,coreLbl,N,foot
   </div>
   ${gtk.length?`<div class="ttg gtkw"><h4>Good to know</h4><ul class="gtk">${gtk.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""}`;
 }
+/* Timetable as a route map. The hidden forms above stay the source of truth: goal samples and share links
+   set them, and tapping a track on the map sets them too, then re-renders. Each choice that can close a door
+   has its own coloured line; taste choices sit on the blue and pink lines as side tracks that always rejoin. */
+const LC={sci:"#0f8b8d",maths:"#6b4fc2",lang:"#d9822b",hum:"#2f6fb0",art:"#c2337a",later:"#8a94a3"};
+const tintC=(c,p)=>`color-mix(in srgb,${c} ${p}%,var(--surface))`;
+const escH=s=>String(s).replace(/&(?!amp;|#)/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let wantLang=null;
+function specsA(s){
+  const lName=v=>v==="es"?L("Spanish","Espagnol"):L("German","Allemand");
+  const acK=s.ac==="va"?(s.va==="igcse"?"art":"vap"):s.ac;
+  const frK=s.free==="va"?(s.va==="igcse"?"art":"vap"):s.free;
+  const lang=!s.prior?"none":s.free==="german"?"de":s.free==="spanish"?"es":(s.sci==="triple"&&wantLang)?wantLang:"drop";
+  const carry=lang==="de"||lang==="es",noRoom=carry&&s.sci==="triple";
+  const SH=[["ddd",L("Digital Design","Design numérique"),L("→ computer science","→ informatique")],
+    ["art",L("IGCSE Art & Design","Art & Design IGCSE"),"IGCSE"],["vap",L("Visual Arts Pathway","Parcours arts visuels"),L("→ IB Visual Arts","→ IB Arts")],
+    ["music",L("Music","Musique"),L("→ IB Music","→ IB Musique")],["theatre",L("Theatre","Théâtre"),""],
+    ["vid",L("Video & Animation","Vidéo et animation"),""],["pe",L("Extra PE","Sport en option"),"IGCSE"]];
+  const setAC=k=>k==="art"?{ac:"va",va:"igcse"}:k==="vap"?{ac:"va",va:"pathway"}:{ac:k};
+  const setFree=k=>k==="art"?{free:"va",va:"igcse"}:k==="vap"?{free:"va",va:"pathway"}:{free:k};
+  const vaTaken=k=>s.ac==="va"&&(k==="art"||k==="vap");
+  const freeLock=s.sci==="triple"?L("Used by Triple Science","Pris par la triple science"):carry?L(`${lName(lang)}, kept (see the orange line)`,`${lName(lang)}, poursuivi (voir la ligne orange)`):"";
+  const other=s.hum==="geo"?L("History","Histoire"):L("Geography","Géographie");
+  const sciC={double:["ok",L("HL sciences stay open. The route most students take.","Les sciences en niveau supérieur (HL) restent ouvertes. Le choix de la plupart des élèves.")],
+    triple:["ok",L("HL sciences open. It uses up the free slot.","Sciences HL ouvertes. Elle prend le créneau libre.")],
+    single:["warn",L("HL sciences closed: IB SL sciences only.","Sciences HL fermées : seulement les sciences SL à l'IB.")]}[s.sci];
+  const mC={higher:["ok",L("Every IB maths course and level stays open.","Tous les cours et niveaux de maths IB restent ouverts.")],
+    further:["ok",L("Every level open. Adds an IGCSE and workload; not needed for HL.","Tous les niveaux ouverts. Une IGCSE et du travail en plus ; pas nécessaire pour le HL.")],
+    foundation:["warn",L("Normally IB SL Maths AI only. Caps the IGCSE at grade 5.","En général seulement Maths AI SL à l'IB. L'IGCSE est plafonnée à la note 5.")]}[s.maths];
+  const lC=noRoom?["warn",L("No room: Triple Science uses the free slot this language needs.","Pas de place : la triple science prend le créneau libre dont cette langue a besoin.")]
+    :carry?["ok",L(`${lName(lang)} fills the free slot and keeps IB Language B open.`,`L'${lName(lang).toLowerCase()} prend le créneau libre et garde la Langue B IB ouverte.`)]
+    :lang==="drop"?["warn",L("They can't restart it as an IB beginner. Language B later means joining students with five years of it.","Impossible de la reprendre en débutant à l'IB. La Langue B plus tard veut dire rejoindre des élèves qui l'étudient depuis cinq ans.")]
+    :["info",L("Nothing to decide here.","Rien à décider ici.")];
+  const specs=[
+    {color:LC.sci,status:s.sci==="single"?"closed":"open",term:L("HL sciences","Sciences HL"),cons:sciC,loops:[
+      {name:L("Science","Sciences"),cur:s.sci,x:[300,500],opts:[["double",L("Double award","Double (2 IGCSE)"),{sci:"double"}],["triple",L("Triple award","Triple (3 IGCSE)"),{sci:"triple"}],["single",L("Single + support","Simple + soutien"),{sci:"single"}]]}]},
+    {color:LC.maths,status:s.maths==="foundation"?"closed":"open",term:s.maths==="foundation"?L("HL Maths","Maths HL"):L("Every IB maths level","Tous les niveaux de maths IB"),cons:mC,loops:[
+      {name:L("Maths tier · teachers place","Niveau de maths · choix des profs"),cur:s.maths,x:[300,500],opts:[["higher",L("Higher","Higher"),{maths:"higher"}],["further",L("Further","Further"),{maths:"further"}],["foundation",L("Foundation","Foundation"),{maths:"foundation"}]]}]},
+    {color:LC.lang,status:lang==="none"?"none":carry&&!noRoom?"open":"closed",term:lang==="drop"?L("Restart as IB beginner","Reprendre en débutant à l'IB"):L("IB Language B","Langue B IB"),statusText:noRoom?L("Closed: no room","Fermé : pas de place"):"",cons:lC,loops:[
+      {name:L("German or Spanish since Year 7?","Allemand ou espagnol depuis la 7e ?"),cur:lang,x:[300,500],opts:[["none",L("Neither","Ni l'un ni l'autre"),{lang:"none"}],["de",L("Keep German","Garder l'allemand"),{lang:"de"}],["es",L("Keep Spanish","Garder l'espagnol"),{lang:"es"}],["drop",L("Drop it","L'arrêter"),{lang:"drop"}]]}]},
+    {color:LC.hum,status:"open",term:L("IB Geography and History","Géographie et histoire IB"),taste:true,loops:[
+      {name:L("Humanity","Sciences humaines"),cur:s.hum,x:[300,530],opts:[["geo",L("Geography","Géographie"),{hum:"geo"}],["hist",L("History","Histoire"),{hum:"hist"},false,L("→ US state unis","→ univ. d'État US")]]},
+      {name:L("Taught in","Enseignée en"),cur:s.hl,x:[560,740],opts:[["en",L("English","anglais"),{humlang:"en"},false,"IGCSE"],["fr",L("French","français"),{humlang:"fr"},false,L("no IGCSE","sans IGCSE")]]}]},
+    {color:LC.art,status:"open",term:L("Every other IB subject","Toutes les autres matières IB"),taste:true,loops:[
+      {name:L("Activity & Creativity","Activité et créativité"),cur:acK,x:[300,620],opts:SH.map(([k,l,t])=>[k,l,setAC(k),false,t])},
+      {name:L("Free slot","Créneau libre"),cur:frK,x:[650,1000],lock:freeLock,opts:[["other-hum",`${other} ${L("(2nd humanity)","(2e science humaine)")}`,{free:"other-hum"}],["mt",L("Mother tongue","Langue maternelle"),{free:"mt"},false,L("private, paid","privé, payant")]]
+        .concat(SH.map(([k,l,t])=>{const off=k===acK||vaTaken(k);return[k,k===acK?`${l} ${L("(in the arts slot)","(déjà en arts)")}`:l,setFree(k),off,t]}))}]}
+  ];
+  const closed=[];if(s.sci==="single")closed.push(L("IB HL sciences","sciences HL à l'IB"));if(s.maths==="foundation")closed.push(L("IB HL Maths","maths HL à l'IB"));
+  if(lang==="drop")closed.push(L("restarting the language as an IB beginner","reprendre la langue en débutant à l'IB"));if(noRoom)closed.push(L("IB Language B","Langue B IB"));
+  const check=[L("Swiss universities: IB subject rules, decided at IB","Universités suisses : règles de matières IB, décidées à l'IB")];
+  if(s.hum!=="hist"&&s.free!=="other-hum")check.push(L("no History, for US state universities that want it","pas d'histoire, pour les universités d'État US qui l'exigent"));
+  return {specs,title:L("Three choices that keep doors open","Trois choix qui gardent des portes ouvertes"),closed,check,end:L("AT IB, YEARS 12–13","À L'IB, 12e–13e"),
+    hints:[L("History is the humanity counsellors suggest for US state universities that require it.","L'histoire est la science humaine conseillée pour les universités d'État américaines qui l'exigent."),
+      L("Digital Design & Development is the counsellors' pick for computer science.","Le design et développement numérique est le choix des conseillers pour l'informatique."),
+      L("Music is fine now, but IB Music (chosen later) isn't accepted by Swiss universities.","La musique convient maintenant, mais la musique IB (choisie plus tard) n'est pas acceptée par les universités suisses.")]};
+}
+function specsF(s){
+  const ig=L(" IGCSE option in Year 11."," Option IGCSE en 11e.");
+  const lC=s.l3==="de"?["ok",L("German-speaking Swiss universities and Swiss vet medicine stay open.","Les universités suisses alémaniques et la médecine vétérinaire en Suisse restent ouvertes.")+ig]
+    :["warn",L("Check German isn't needed: it is for German-speaking Swiss universities and Swiss vet medicine.","Vérifier que l'allemand n'est pas nécessaire : il l'est pour les universités alémaniques et la médecine vétérinaire en Suisse.")+ig];
+  const eC={"6":["ok",L("English First Language class.","Classe d'anglais langue première.")+ig],"55":["info",L("First or Second Language class, decided by the school.","Classe d'anglais langue première ou seconde, décidée par l'école.")+ig],
+    "5":["warn",L("English as a Second Language. English-speaking universities will need B2 English.","Anglais langue seconde. Les universités anglophones demanderont un niveau B2.")]}[s.eng];
+  const specs=[
+    {color:LC.sci,status:s.l3==="de"?"open":"check",term:L("German-speaking Swiss unis","Universités alémaniques"),cons:lC,loops:[
+      {name:L("2nd national language","2e langue nationale"),cur:s.l3,x:[300,560],opts:[["de",L("German","Allemand"),{l3:"de"}],["it",L("Italian","Italien"),{l3:"it"},false,L("→ Ticino, Italian unis","→ Tessin, universités italiennes")]]}]},
+    {color:LC.maths,status:s.eng==="5"?"check":"open",term:L("English-speaking unis","Universités anglophones"),cons:eC,loops:[
+      {name:L("English class · set by Year 9 grade","Classe d'anglais · selon la note de 9e"),cur:s.eng,x:[300,580],opts:[["6",L("First Language (6 or above)","Langue première (6 ou plus)"),{eng:"6"}],["55",L("First or Second (5.5)","Première ou seconde (5,5)"),{eng:"55"}],["5",L("Second Language (5 or below)","Langue seconde (5 ou moins)"),{eng:"5"}]]}]},
+    {color:LC.hum,status:"open",term:s.mtype==="bil"?L("History & Geography in English","Histoire et géographie en anglais"):L("All in French","Tout en français"),taste:true,loops:[
+      {name:L("Type of Maturité","Type de Maturité"),cur:s.mtype,x:[300,640],opts:[["std",L("Standard (all in French)","Standard (tout en français)"),{mtype:"std"}],["bil",L("Bilingual","Bilingue"),{mtype:"bil"},false,L("ask who can take it","conditions : demander")]]}]},
+    {color:LC.art,status:"open",term:L("Part 1 Maturité exams","Examens de Maturité, partie 1"),statusText:L("End of Year 12","Fin de la 12e"),stc:"var(--muted)",taste:true,loops:[
+      {name:L("Arts","Arts"),cur:s.art,x:[300,560],opts:[["va",L("Visual Arts","Arts visuels"),{art:"va"},false,L("→ History of Art","→ histoire de l'art")],["mu",L("Music","Musique"),{art:"mu"},false,L("→ Music degree","→ études de musique")]]}]},
+    {color:LC.later,status:"later",term:L("Chosen in Year 10","Choisis en 10e"),statusText:L("Not yet","Pas encore"),stc:"var(--muted)",later:true,loops:[
+      {name:L("Specific Option (OS)","Option spécifique (OS)"),x:[300,620],opts:[["bio",L("Biochemistry","Biochimie"),null,false,L("→ science, medicine","→ sciences, médecine")],["eco",L("Economics & Law","Économie et droit"),null,false,L("→ economics, law","→ économie, droit")],["vis",L("Visual Arts","Arts visuels"),null,false,L("→ arts","→ arts")]]},
+      {name:L("Coefficient 3","Coefficient 3"),x:[650,930],opts:[["m",L("Maths","Maths"),null,false,L("→ maths, sciences, CS","→ maths, sciences, info")],["e",L("English","Anglais"),null],["l",L("German or Italian","Allemand ou italien"),null]]}]}
+  ];
+  const check=[];if(s.l3==="it")check.push(L("German-speaking Swiss universities","universités alémaniques"));if(s.eng==="5")check.push(L("B2 English for English-speaking universities","anglais B2 pour les universités anglophones"));
+  return {specs,title:L("Two choices that keep doors open","Deux choix qui gardent des portes ouvertes"),closed:[],check,end:L("AFTER THE MATURITÉ","APRÈS LA MATURITÉ"),
+    hints:[L("Germany requires coefficient-3 Maths plus OS Biochemistry for science, engineering and medicine.","L'Allemagne exige les maths en coefficient 3 et l'OS biochimie pour les sciences, l'ingénierie et la médecine."),
+      L("Bilingual means History and Geography in English. Who can take it isn't published: ask the school.","Bilingue veut dire histoire et géographie en anglais. Les conditions d'accès ne sont pas publiées : demandez à l'école."),
+      L("Results come in August–September of Year 13: a gap year for German and Irish public universities and many US and Canadian ones.","Les résultats arrivent en août–septembre de la 13e : une année de césure pour les universités publiques allemandes et irlandaises et beaucoup d'universités américaines et canadiennes.")]};
+}
+function drawMap(specs,V,endTitle){
+  const TX=1050,GAP=28,PG=18,n=specs.length,out=[],top=[];
+  const wrap=(txt,w)=>{const ls=[];let c="";txt.split(" ").forEach(wd=>{if((c+" "+wd).trim().length>w&&c){ls.push(c);c=wd}else c=(c+" "+wd).trim()});if(c)ls.push(c);return ls};
+  const optsOf=lp=>lp.lock?[["__lock",lp.lock,null,false]].concat(lp.opts.map(o=>[o[0],o[1],null,true])):lp.opts;
+  const curOf=(l,lp)=>l.later?-1:lp.lock?0:Math.max(0,lp.opts.findIndex(o=>o[0]===lp.cur));
+  const CC={ok:"var(--ok)",warn:"var(--warn)",info:"var(--muted)"};
+  const consW=l=>Math.floor((TX-30-(l.loops[0].x[1]+22))/6.6);
+  const consD=l=>l.cons?wrap(l.cons[1],consW(l)):[];
+  const LY=[62+16*Math.max(0,consD(specs[0]).length-1)];
+  for(let i=1;i<n;i++){const rows=Math.max(...specs[i-1].loops.map(lp=>optsOf(lp).length));LY.push(LY[i-1]+Math.max(80,GAP*(rows-1)+66,16*consD(specs[i]).length+34))}
+  const dip=(x0,x1,y,yj)=>` C${x0+26} ${y} ${x0+12} ${yj} ${x0+38} ${yj} H${x1-38} C${x1-12} ${yj} ${x1-26} ${y} ${x1} ${y}`;
+  const laneX=i=>30+PG*i;
+  let yc=66;const placed=[];
+  specs.forEach((l,i)=>l.loops.forEach(lp=>{const cl=(V&&l.cons)?wrap(l.cons[1],34).length:0;placed.push({i,lp,y0:yc});yc+=22+GAP*optsOf(lp).length+16+(cl?16*cl+8:0)}));
+  const T0=yc+30;
+  const maxRows=Math.max(...specs[n-1].loops.map(lp=>optsOf(lp).length));
+  const vb=V?`0 0 358 ${T0+(n-1)*40+30}`:`0 0 1290 ${LY[n-1]+GAP*(maxRows-1)+30}`;
+  const txt=(x,y,s,a="")=>`<text x="${x}" y="${y}" ${a}>${escH(s)}</text>`;
+  const halo='stroke="var(--surface)" stroke-width="4" paint-order="stroke"';
+  // side tracks, stations and labels for each junction
+  placed.forEach(p=>{
+    const lp=p.lp,l=specs[p.i],opts=optsOf(lp),cur=curOf(l,lp),pale=tintC(l.color,30);
+    let nx,ny;
+    if(!V){const y=LY[p.i];nx=lp.x[0]+36;ny=y-26}else{nx=126;ny=p.y0+4}
+    top.push(txt(nx,ny,lp.name,`font-size="12.5" font-weight="700" style="fill:var(--ink)" ${halo}`));
+    if(V){const y0=p.y0,last=y0+22+GAP*(opts.length-1),LX=laneX(p.i);
+      const d=(l.taste||l.later)?`M${LX} ${y0-6} C${LX} ${y0+6} 118 ${y0+2} 118 ${y0+14} V${last+6} C118 ${last+18} ${LX} ${last+14} ${LX} ${last+26}`:`M118 ${y0+12} V${last+6}`;
+      out.push(`<path d="${d}" fill="none" style="stroke:${pale}" stroke-width="3"/>`)}
+    opts.forEach((o,j)=>{
+      const on=j===cur,off=!!o[3],dead=!!lp.lock||off||on||!o[2];
+      let tx,ty,dx,dy,hx,hy,hw,hh;
+      const stroke=on?l.color:off?"var(--rule)":pale;
+      if(!V){const y=LY[p.i],x0=lp.x[0],x1=lp.x[1],yj=y+GAP*j;
+        out.push(`<path d="${j?`M${x0} ${y}`+dip(x0,x1,y,yj):`M${x0} ${y} H${x1}`}" fill="none" style="stroke:${off?"var(--rule)":pale}" stroke-width="3" stroke-linecap="round"/>`);
+        tx=x0+56;ty=yj-6;dx=x0+44;dy=yj;hx=x0+30;hy=yj-18;hw=x1-x0-60;hh=24}
+      else{const yr=p.y0+22+GAP*j;
+        out.push(`<path d="M118 ${yr} H134" fill="none" style="stroke:${stroke}" stroke-width="${on?6:3}" stroke-linecap="round"/>`);
+        tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-12;hw=240;hh=24}
+      top.push(`<circle cx="${dx}" cy="${dy}" r="${on?6:4}" style="fill:var(--surface);stroke:${on?l.color:off?"var(--rule)":tintC(l.color,55)}" stroke-width="${on?3:2}"/>`);
+      const tg=!off&&o[4]?`<tspan dx="6" font-size="11" font-weight="600" style="fill:${l.color}">${escH(o[4])}</tspan>`:"";
+      top.push(`<text x="${tx}" y="${ty}" font-size="11.5" font-weight="${on?800:500}" style="fill:${on?"var(--ink)":"var(--muted)"}${off?";opacity:.55":""}" ${halo}>${escH(o[1])}${tg}</text>`);
+      if(!dead)top.push(`<rect class="tm-hit" x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" tabindex="0" role="button" aria-label="${escH(lp.name+": "+o[1])}" data-set="${escH(JSON.stringify(o[2]))}"/>`);
+    });
+  });
+  // the lines themselves, drawn over the side tracks
+  const STAT={open:{dash:"",txt:L("Open","Ouvert"),tc:"var(--ok)"},check:{dash:"9 7",txt:L("Worth checking","À vérifier"),tc:"var(--warn)"},closed:{grey:1,dash:"3 8",txt:L("Closed","Fermé"),tc:"var(--warn)"},none:{grey:1,dash:"2 7",txt:L("Not needed","Pas concerné"),tc:"var(--muted)"},later:{grey:1,dash:"6 7",txt:"",tc:"var(--muted)"}};
+  specs.forEach((l,i)=>{
+    const st=STAT[l.status],col=st.grey?"var(--tm-grey)":l.color;
+    let pre,post="",t,s0="";
+    if(!V){const y=LY[i],b=(30+30*n)+(i-(n-1)/2)*13;
+      pre=`M40 ${b} H160 C230 ${b} 230 ${y} 300 ${y}`;
+      l.loops.forEach(lp=>{const j=curOf(l,lp);pre+=` H${lp.x[0]}`+(j>0?dip(lp.x[0],lp.x[1],y,y+GAP*j):` H${lp.x[1]}`)});
+      const xe=l.loops[l.loops.length-1].x[1];
+      if(l.taste)pre+=` H${TX}`;else if(l.later){pre=`M40 ${b} H160 C230 ${b} 230 ${y} 300 ${y}`;post=`M300 ${y} H${TX}`}else post=`M${xe} ${y} H${TX}`;
+      t={cx:TX,cy:y,lx:TX+20,ly1:y-2,ly2:y+14}}
+    else{const x=laneX(i),ty=T0+(n-1-i)*40,tail=` V${ty-16} Q${x} ${ty} ${x+16} ${ty} H126`;
+      if(l.taste)pre=`M${x} 20`+tail;
+      else{const gy=placed.find(p=>p.i===i).y0;
+        if(l.later){pre=`M${x} 20 V${gy}`;post=`M${x} ${gy}`+tail}
+        else{pre=`M${x} 20 V${gy}`;post=`M${x} ${gy}`+tail;
+          s0=`<path d="M${x+10} ${gy} H116" fill="none" style="stroke:var(--rule)" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="${x}" cy="${gy}" r="8" style="fill:var(--surface);stroke:${l.color}" stroke-width="4"/>`}}
+      t={cx:126,cy:ty,lx:144,ly1:ty-2,ly2:ty+13}}
+    out.push(`<path d="${pre}" fill="none" style="stroke:${l.later?"var(--tm-grey)":l.color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"${l.later?' stroke-dasharray="6 7"':""}/>`);
+    if(post)out.push(`<path d="${post}" fill="none" style="stroke:${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"${st.dash?` stroke-dasharray="${st.dash}"`:""}/>`);
+    out.push(s0);
+    out.push(`<circle cx="${t.cx}" cy="${t.cy}" r="10" style="fill:${l.status==="open"?l.color:"var(--surface)"};stroke:${col}" stroke-width="4"/>`);
+    out.push(txt(t.lx,t.ly1,l.term,`font-size="13" font-weight="800" style="fill:var(--ink)"`));
+    out.push(txt(t.lx,t.ly2,l.statusText||st.txt,`font-size="12" font-weight="700" style="fill:${l.stc||st.tc}"`));
+    if(l.cons){const fill=CC[l.cons[0]];
+      if(!V){const cl=consD(l),xe=l.loops[0].x[1];cl.forEach((s,k)=>out.push(txt(xe+22,LY[i]-11-16*(cl.length-1-k),s,`font-size="12.5" font-weight="600" style="fill:${fill}" ${halo}`)))}
+      else{const p=placed.find(pp=>pp.i===i),last=p.y0+22+GAP*(optsOf(p.lp).length-1);wrap(l.cons[1],34).forEach((s,k)=>out.push(txt(126,last+24+16*k,s,`font-size="12.5" font-weight="600" style="fill:${fill}"`)))}}
+  });
+  const sb=V?`<rect x="20" y="14" width="${laneX(n-1)-12}" height="8" rx="3" style="fill:var(--ink)"/>`+txt(126,23,L("Year 9 choices","Choix de 9e"),`font-size="12" font-weight="800" style="fill:var(--ink)"`)
+    :(()=>{const b0=30+30*n-(n-1)/2*13;return `<rect x="34" y="${b0-12}" width="8" height="${(n-1)*13+24}" rx="3" style="fill:var(--ink)"/>`+txt(28,b0+(n-1)*13+30,L("Year 9 choices","Choix de 9e"),`font-size="12" font-weight="800" style="fill:var(--ink)" ${halo}`)})();
+  const et=V?txt(144,T0-26,endTitle,`font-size="11" font-weight="700" letter-spacing="1" style="fill:var(--muted)"`):txt(TX+20,18,endTitle,`font-size="11" font-weight="700" letter-spacing="1" style="fill:var(--muted)"`);
+  const aria=specs.map(l=>l.term+": "+(l.statusText||STAT[l.status].txt)).join(", ");
+  return `<svg class="tm-svg" viewBox="${vb}" role="group" aria-label="${escH(L("Route map of this timetable. ","Plan des lignes de cet horaire. ")+aria)}">${out.join("")}${sb}${et}${top.join("")}</svg>`;
+}
+const tmNarrow=()=>window.matchMedia("(max-width:640px)").matches;
+function tmCard(id,m,sum){
+  return `<div class="tm card">
+   <div class="tm-head"><h3>${m.title}</h3><p class="muted">${L("They sit on the first coloured lines. The blue and pink lines are taste: every side track rejoins. Tap any track to switch.","Ils sont sur les premières lignes de couleur. Les lignes bleue et rose sont affaire de goût : chaque voie latérale rejoint la ligne. Touchez une voie pour changer.")}</p>
+   <p class="tm-legend">${L("Solid line: open · Dashed: worth checking or decided later · Grey: closed","Trait plein : ouvert · Pointillé : à vérifier ou décidé plus tard · Gris : fermé")}</p></div>
+   ${drawMap(m.specs,tmNarrow(),m.end)}
+   <ul class="tm-hints">${m.hints.map(h=>`<li>${h}</li>`).join("")}</ul></div>
+  <div class="tm-sum card">${sum}</div>`;
+}
+function tmSum(first,firstLbl,m){
+  return `<div class="tm-num"><b>${first}</b><span>${firstLbl}</span></div>
+   <div><span class="tm-k">${L("Doors still open","Portes encore ouvertes")}</span><b style="color:var(${m.closed.length?"--warn":"--ok"})">${m.closed.length?L("All except ","Toutes sauf ")+m.closed.join(", "):L("All of them","Toutes")}</b></div>
+   <div><span class="tm-k">${L("Worth checking","À vérifier")}</span><span>${m.check.length?m.check.join(" · "):L("Nothing at this stage","Rien à ce stade")}</span></div>`;
+}
+function tmDetails(N,src){
+  return `<details class="tm-more"><summary>${L("Every note on this timetable","Toutes les notes sur cet horaire")} (${N.length})</summary><ul class="gtk">${N.map(([,t])=>`<li>${t}</li>`).join("")}</ul>${src}</details>`;
+}
+function viewA(s,n,N,src){
+  const m=specsA(s);
+  document.getElementById("resA").innerHTML=tmCard("resA",m,tmSum(n,L("IGCSEs available","IGCSE possibles"),m))+tmDetails(N,src);
+}
+function viewF(s,N,src){
+  const m=specsF(s);
+  const cls={"6":L("English First Language","Anglais langue première"),"55":L("English First or Second Language","Anglais langue première ou seconde"),"5":L("English as a Second Language","Anglais langue seconde")}[s.eng];
+  document.getElementById("resF").innerHTML=tmCard("resF",m,tmSum(4,L("years, one programme","ans, un seul programme"),m)+`<div><span class="tm-k">${L("English class","Classe d'anglais")}</span><span>${cls}</span></div>`)+tmDetails(N,src);
+}
+/* taps on the map set the hidden form */
+function tmApply(id,o){
+  const f=id==="resA"?fA:fF;
+  const set=(n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${v}"]`);if(el){el.disabled=false;el.checked=true}};
+  const pl=document.getElementById("priorLang"),freeNow=()=>val(fA,"free");
+  if(id==="resA"){
+    if("lang" in o){const v=o.lang;
+      if(v==="none"){pl.checked=false;wantLang=null;if(/german|spanish/.test(freeNow()||""))set("free","other-hum")}
+      else if(v==="drop"){pl.checked=true;wantLang=null;if(/german|spanish/.test(freeNow()||""))set("free","other-hum")}
+      else{pl.checked=true;wantLang=v;if(val(fA,"sci")!=="triple")set("free",v==="de"?"german":"spanish")}}
+    else Object.entries(o).forEach(([k,v])=>set(k,v));
+    if(o.sci&&o.sci!=="triple"&&pl.checked&&wantLang){renderA();set("free",wantLang==="de"?"german":"spanish")}
+    if(o.free)wantLang=o.free==="german"?"de":o.free==="spanish"?"es":null;
+    renderA();
+  }else{Object.entries(o).forEach(([k,v])=>set(k,v));renderF()}
+  saveURL();
+}
+["resA","resF"].forEach(id=>{const el=document.getElementById(id);
+  const fire=t=>{const r=t.closest(".tm-hit");if(!r)return;tmApply(id,JSON.parse(r.dataset.set));
+    const again=el.querySelector(`.tm-hit[aria-label="${CSS.escape(r.getAttribute("aria-label"))}"]`);if(again)again.focus({preventScroll:true})};
+  el.addEventListener("click",e=>fire(e.target));
+  el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".tm-hit")){e.preventDefault();fire(e.target)}});
+});
+let tmWasNarrow=tmNarrow();
+window.addEventListener("resize",()=>{if(tmNarrow()!==tmWasNarrow){tmWasNarrow=tmNarrow();renderA();renderF()}});
 renderA();
 fF.addEventListener("change",()=>{renderF();saveURL()});renderF();
 
 /* tabs */
 const tabA=document.getElementById("tabA"),tabF=document.getElementById("tabF");
 function setTab(which){const a=which==="a";tabA.setAttribute("aria-selected",a);tabF.setAttribute("aria-selected",!a);document.getElementById("bA").hidden=!a;document.getElementById("bF").hidden=a;saveURL()}
-tabA.onclick=()=>setTab("a");tabF.onclick=()=>setTab("f");
+const langAsk=document.getElementById("langAsk"),langDeclined=new Set();
+function askLang(want){
+  if(LANG===want||langDeclined.has(want)||!langAsk.showModal)return;
+  const fr=want==="fr";
+  document.getElementById("langAskT").textContent=fr?"Show the whole site in French? · Afficher tout le site en français ?":"Show the whole site in English? · Afficher tout le site en anglais ?";
+  document.getElementById("langAskP").textContent=fr?"The route and the site language are separate: you can change the language any time with the button at the top.":"La filière et la langue du site sont indépendantes : vous pouvez changer de langue à tout moment avec le bouton en haut.";
+  langAsk.querySelector(".yes").textContent=fr?"Oui, en français":"Yes, in English";
+  langAsk.querySelector(".no").textContent=fr?"No, keep English":"Non, garder le français";
+  langAsk.onclick=e=>{const b=e.target.closest("button");if(e.target===langAsk||b){langAsk.close();if(b&&b.value==="yes")setLang(want);else langDeclined.add(want)}};
+  langAsk.oncancel=()=>langDeclined.add(want);
+  langAsk.showModal();langAsk.querySelector(".yes").focus();
+}
+tabA.onclick=()=>{setTab("a");askLang("en")};tabF.onclick=()=>{setTab("f");askLang("fr")};
+function setLang(l){
+  LANG=l;applyStatic();paintGoals();paintGoal(curGoal);gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===curGoal));
+  paintSample(curGoal);showStation(curStation,false);renderA();renderF();saveURL();setNavH();
+}
+document.getElementById("langBtn").addEventListener("click",()=>setLang(LANG==="fr"?"en":"fr"));
 
 /* page views */
 const VIEWS=["overview","map","goals","questions"];
@@ -916,8 +1382,12 @@ function loadSample(id){
   set(fA,"free",s.a.free);renderA();
   set(fF,"mtype",s.f.mtype);set(fF,"l3",s.f.l3);set(fF,"art",s.f.art);renderF();
   setTab(g.lean===1?"f":"a");
-  document.getElementById("sampleFor").textContent="Sample timetable · "+g.label;
-  document.getElementById("sampleWhy").innerHTML=s.why;
+  paintSample(id);
+}
+function paintSample(id){
+  const s=SAMPLE[id],g=goalOf(GOALS.find(x=>x.id===id));if(!s)return;
+  document.getElementById("sampleFor").textContent=L("Sample timetable · ","Exemple d'horaire · ")+g.label;
+  document.getElementById("sampleWhy").innerHTML=L(s.why,SAMPLE_FR[id]);
 }
 
 /* shareable links: the tab is the #hash; the station, goal and every timetable choice are packed into ?s=.
@@ -961,7 +1431,7 @@ function formState(){
 function saveURL(){
   if(!urlReady)return;
   const code=encodeState({...formState(),station:curStation,goal:curGoal});
-  try{const th=document.documentElement.dataset.theme;history.replaceState(history.state,"","?s="+code+(th?"&theme="+th:"")+location.hash)}catch(_){}
+  try{const th=document.documentElement.dataset.theme;history.replaceState(history.state,"","?s="+code+"&lang="+LANG+(th?"&theme="+th:"")+location.hash)}catch(_){}
 }
 function loadURL(){
   const q=new URLSearchParams(location.search);
