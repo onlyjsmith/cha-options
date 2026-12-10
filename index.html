@@ -56,14 +56,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .viewnav a b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;opacity:.7}
 .viewnav a:hover{color:var(--ink);background:var(--surface);border-color:var(--rule)}
 .viewnav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
-.share{flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
 .share:hover{border-color:var(--muted)}
 .share svg{width:15px;height:15px;flex:none}
 .langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--muted)}
 .langsw button{cursor:pointer;font:inherit;color:var(--muted);background:none;border:0;padding:6px 6px;border-radius:6px}
 .langsw button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .langsw button:hover{color:var(--ink)}
-.langsw+.share{margin-left:10px}
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.toprow .langsw{margin:-6px -6px 0 0}
 #langAsk{border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
 #langAsk::backdrop{background:rgb(0 0 0 / .35)}
 #langAsk h2{font-size:1.1rem;margin:0 0 6px}#langAsk p{margin:0 0 16px;color:var(--muted)}
@@ -274,7 +275,8 @@ img{max-width:100%}
 <div class="wrap">
 
 <header>
-  <span class="eyebrow">La Châtaigneraie · options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027</span>
+  <div class="toprow"><span class="eyebrow">La Châtaigneraie · options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027</span>
+<div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">|</span><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div></div>
   <h1>Route map: Years 10 to 13</h1>
   <p class="lede">The school's options site spreads this across 55 pages and around 60 documents. This page puts it on one map. It shows what gets decided when, who decides it, and what stays open afterwards.</p>
   <p class="disclaimer">This is an unofficial summary made by a parent, not a school publication. It was compiled in December 2026 from the documents on the <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">school's options site</a>. Each section links to the document it draws on. Where this page and the school disagree, the school is right.</p>
@@ -286,7 +288,6 @@ img{max-width:100%}
   <a href="#map" data-go="map"><b>2</b>Route map</a>
   <a href="#goals" data-go="goals"><b>3</b>Goals &amp; timetables</a>
   <a href="#questions" data-go="questions"><b>4</b>Questions &amp; contacts</a>
-  <div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">|</span><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div>
   <button type="button" class="share" id="shareBtn" title="Copies a link that opens this page on the same tab, with the same station, goal and timetable choices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="idle">Copy link</span><span class="ok">Link copied</span></button>
   <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
@@ -1304,7 +1305,7 @@ function askLang(want){
   if(LANG===want||langDeclined.has(want)||!langAsk.showModal)return;
   const fr=want==="fr";
   document.getElementById("langAskT").textContent=fr?"Show the whole site in French? · Afficher tout le site en français ?":"Show the whole site in English? · Afficher tout le site en anglais ?";
-  document.getElementById("langAskP").textContent=fr?"The route and the site language are separate: you can change the language any time with the button at the top.":"La filière et la langue du site sont indépendantes : vous pouvez changer de langue à tout moment avec le bouton en haut.";
+  document.getElementById("langAskP").textContent=fr?"The route and the site language are separate: you can change the language any time with EN | FR at the top of the page.":"La filière et la langue du site sont indépendantes : vous pouvez changer de langue à tout moment avec EN | FR en haut de la page.";
   langAsk.querySelector(".yes").textContent=fr?"Oui, en français":"Yes, in English";
   langAsk.querySelector(".no").textContent=fr?"No, keep English":"Non, garder le français";
   langAsk.onclick=e=>{const b=e.target.closest("button");if(e.target===langAsk||b){langAsk.close();if(b&&b.value==="yes")setLang(want);else langDeclined.add(want)}};
