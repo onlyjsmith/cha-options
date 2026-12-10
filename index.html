@@ -250,8 +250,8 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .tm-num span{font-size:.85rem;color:var(--muted)}
 .tm-k{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px}
-.tm-more summary{cursor:pointer;font-family:var(--f-display);font-weight:700}
-.tm-more[open] summary{margin-bottom:10px}
+.tm-more h3{font-size:1rem;margin:0 0 10px}
+.tm-more .src{margin-top:12px}
 
 /* reference */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
@@ -1258,7 +1258,7 @@ function tmSum(first,firstLbl,m){
    <div><span class="tm-k">${L("Worth checking","À vérifier")}</span><span>${m.check.length?m.check.join(" · "):L("Nothing at this stage","Rien à ce stade")}</span></div>`;
 }
 function tmDetails(N,src){
-  return `<details class="tm-more"><summary>${L("Every note on this timetable","Toutes les notes sur cet horaire")} (${N.length})</summary><ul class="gtk">${N.map(([,t])=>`<li>${t}</li>`).join("")}</ul>${src}</details>`;
+  return `<div class="tm-more"><h3>${L("Every note on this timetable","Toutes les notes sur cet horaire")} (${N.length})</h3><ul class="gtk">${N.map(([,t])=>`<li>${t}</li>`).join("")}</ul>${src}</div>`;
 }
 function viewA(s,n,N,src){
   const m=specsA(s);
