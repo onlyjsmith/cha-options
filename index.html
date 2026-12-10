@@ -56,11 +56,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .viewnav a b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;opacity:.7}
 .viewnav a:hover{color:var(--ink);background:var(--surface);border-color:var(--rule)}
 .viewnav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
-.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.share{flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
 .share:hover{border-color:var(--muted)}
 .share svg{width:15px;height:15px;flex:none}
-.langbtn{flex:none;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
-.share+.langbtn,.langbtn+.share{margin-left:8px}
+.langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--muted)}
+.langsw button{cursor:pointer;font:inherit;color:var(--muted);background:none;border:0;padding:6px 6px;border-radius:6px}
+.langsw button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.langsw button:hover{color:var(--ink)}
+.langsw+.share{margin-left:10px}
 #langAsk{border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
 #langAsk::backdrop{background:rgb(0 0 0 / .35)}
 #langAsk h2{font-size:1.1rem;margin:0 0 6px}#langAsk p{margin:0 0 16px;color:var(--muted)}
@@ -78,7 +81,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .viewnav{flex-wrap:wrap;gap:4px;overflow:visible}
   .viewnav a{padding:6px 10px;font-size:.88rem}
   .viewnav a b{display:none}
-  .share,.langbtn{padding:6px 10px;font-size:.85rem}
+  .share{padding:6px 10px;font-size:.85rem}
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
   svg .yr{font-size:14px}
@@ -283,7 +286,7 @@ img{max-width:100%}
   <a href="#map" data-go="map"><b>2</b>Route map</a>
   <a href="#goals" data-go="goals"><b>3</b>Goals &amp; timetables</a>
   <a href="#questions" data-go="questions"><b>4</b>Questions &amp; contacts</a>
-  <button type="button" class="langbtn" id="langBtn" lang="fr">Français</button>
+  <div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">|</span><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div>
   <button type="button" class="share" id="shareBtn" title="Copies a link that opens this page on the same tab, with the same station, goal and timetable choices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="idle">Copy link</span><span class="ok">Link copied</span></button>
   <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
@@ -853,7 +856,7 @@ function applyStatic(){
   document.title=L("La Châtaigneraie Route Map: Years 10–13","Plan des filières de La Châtaigneraie : 10e–13e");
   i18nBlocks.forEach(el=>{el.innerHTML=LANG==="fr"&&el._fr!=null?el._fr:el._en});
   i18nAttrs.forEach(({e,a,t})=>{if(a)e.setAttribute("aria-label",LANG==="fr"&&FRA[a]?FRA[a]:a);if(t)e.setAttribute("title",LANG==="fr"&&FRA[t]?FRA[t]:t)});
-  const lb=document.getElementById("langBtn");if(lb){lb.textContent=LANG==="fr"?"English":"Français";lb.lang=LANG==="fr"?"en":"fr";lb.title=LANG==="fr"?"Show this page in English":"Afficher cette page en français"}
+  document.querySelectorAll("#langSw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LANG))
 }
 applyStatic();
 
@@ -1313,7 +1316,7 @@ function setLang(l){
   LANG=l;applyStatic();paintGoals();paintGoal(curGoal);gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===curGoal));
   paintSample(curGoal);showStation(curStation,false);renderA();renderF();saveURL();setNavH();
 }
-document.getElementById("langBtn").addEventListener("click",()=>setLang(LANG==="fr"?"en":"fr"));
+document.getElementById("langSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});
 
 /* page views */
 const VIEWS=["overview","map","goals","questions"];
