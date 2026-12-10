@@ -933,6 +933,13 @@ shareBtn.addEventListener("click",async()=>{
 });
 shareUrl.addEventListener("blur",()=>{shareBox.hidden=true;setNavH()});
 go(location.hash.slice(1),false);
+// a link that names a tab opens like picking that tab: bar pinned to the top, tab content from its start
+// (without this the browser jumps to the element whose id matches the hash, e.g. the goal buttons for #goals)
+if(location.hash.length>1)window.addEventListener("load",()=>{
+  const stick=navStick();
+  document.body.style.minHeight=(stick+window.innerHeight)+"px";
+  window.scrollTo({top:stick,behavior:"instant"});
+});
 </script>
 </body>
 </html>

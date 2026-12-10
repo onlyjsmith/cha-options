@@ -2,7 +2,7 @@
 
 An unofficial, parent-made guide to the Year 9 options choice at La Châtaigneraie (Ecolint). It replaces the school's [options site](https://sites.google.com/ecolint.ch/cha-sec-options/home), which spreads the same information across 55 pages and about 60 documents, with one interactive page.
 
-Live page: https://claude.ai/artifact/SNRofg7Q6mnr9pL8bMfzGH (private until shared)
+Live page: https://onlyjsmith.github.io/cha-options/
 
 ## What's on the page
 
