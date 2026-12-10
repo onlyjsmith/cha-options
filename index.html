@@ -9,7 +9,7 @@
 <style>
 /* Layout: a transit-style route map up top, then a goal lens, a timetable builder, and reference blocks. Two "lines": anglophone (blue) and francophone (red). */
 :root{
-  --bg:#f4f6f8; --surface:#ffffff; --ink:#141a22; --muted:#5a6573; --rule:#d9dfe6;
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#26303d; --muted:#5a6573; --rule:#d9dfe6; --acc:#52657f; --acc-soft:#e6ebf2;
   --ang:#1d5fc4; --ang-soft:#e3ecfa; --fr:#cf2f2a; --fr-soft:#fbe6e4;
   --rb0:#c92a4a; --rb1:#c2410c; --rb2:#9a6a00; --rb3:#2b8a3e; --rb4:#1864ab; --rb5:#6741d9;
   --ok:#1d7a4a; --ok-soft:#e2f3ea; --warn:#a35b00; --warn-soft:#fcefd9; --ask:#6b4fc2; --ask-soft:#ece7fa; --closed:#b3261e;
@@ -20,54 +20,77 @@
   --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e;
+  --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e; --acc:#9fb2cc; --acc-soft:#243042;
   --ang:#6a9ff0; --ang-soft:#1a2a42; --fr:#f0726c; --fr-soft:#3a1d1c;
   --rb0:#ff6b81; --rb1:#ff9f40; --rb2:#ffd43b; --rb3:#51cf66; --rb4:#4dabf7; --rb5:#9775fa;
   --ok:#5cc28d; --ok-soft:#14301f; --warn:#e6a54a; --warn-soft:#352612; --ask:#a993f0; --ask-soft:#261f3d; --closed:#ff8a7f;
   --focus:#6a9ff0; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e;
+  --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e; --acc:#9fb2cc; --acc-soft:#243042;
   --ang:#6a9ff0; --ang-soft:#1a2a42; --fr:#f0726c; --fr-soft:#3a1d1c;
   --rb0:#ff6b81; --rb1:#ff9f40; --rb2:#ffd43b; --rb3:#51cf66; --rb4:#4dabf7; --rb5:#9775fa;
   --ok:#5cc28d; --ok-soft:#14301f; --warn:#e6a54a; --warn-soft:#352612; --ask:#a993f0; --ask-soft:#261f3d; --closed:#ff8a7f;
   --focus:#6a9ff0; color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(1.9rem,4.2vw,2.8rem);font-weight:800;letter-spacing:-.01em}
-h2{font-size:1.45rem;font-weight:800}
-h3{font-size:1.05rem;font-weight:700}
+h1{font-size:clamp(1.6rem,3.2vw,1.95rem);font-weight:800;letter-spacing:-.015em}
+h2{font-size:1.35rem;font-weight:800}
+h3{font-size:1.02rem;font-weight:700}
 p{margin:0}
 a{color:var(--ang)}
 .eyebrow{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.74rem;color:var(--muted)}
-.lede{max-width:66ch;font-size:1.06rem}
+.lede{max-width:66ch;font-size:1.03rem}
 .muted{color:var(--muted)}
 .mono{font-family:var(--f-mono);font-size:.82em}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
 
-header{display:grid;gap:14px}
+.hero{gap:10px;max-width:800px}
 .disclaimer{font-size:.86rem;color:var(--muted);max-width:75ch}
-.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
-.thesis div{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
-.thesis b{font-family:var(--f-display);font-size:1.02rem}
+.routes{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:14px;align-items:stretch}
+.route{background:var(--surface);border:1px solid var(--rule);border-top:5px solid var(--rc);border-radius:6px;display:flex;flex-direction:column;min-width:0}
+.route.a{--rc:var(--ang)}.route.f{--rc:var(--fr)}
+.route-top{padding:14px 18px 10px;display:grid;gap:3px}.route-top .eyebrow,.route-top h2{color:var(--rc)}
+.route-top h2{font-size:1.2rem}.route-top p{color:var(--muted);font-size:.93rem}
+.route dl{margin:0;padding:0 18px 6px;display:grid;grid-template-columns:128px minmax(0,1fr);font-size:.93rem;line-height:1.45}
+.route dt,.route dd{margin:0;padding:8px 0;border-top:1px solid var(--rule)}
+.route dt{font-weight:700;color:var(--muted);font-size:.86rem;padding-right:10px}.route dt b{font-weight:700}
+.route-go{margin-top:auto;padding:11px 18px;border-top:1px solid var(--rule);font-weight:800;color:var(--rc);text-decoration:none;font-size:.93rem}
+.route-go:hover{text-decoration:underline}
+.or{align-self:center;justify-self:center;font-size:.8rem;font-weight:800;color:var(--muted);background:var(--surface);border:1px solid var(--rule);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+@media (max-width:760px){.routes{grid-template-columns:minmax(0,1fr)}.route dl{grid-template-columns:104px minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.quote{border-left:3px solid var(--ok);padding-left:12px}
+.nexts{display:flex;flex-wrap:wrap;gap:10px}
 
 section{display:grid;gap:16px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.viewnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-block:-30px -26px;border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.viewnav a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:4px;border:1px solid transparent;display:inline-flex;gap:8px;align-items:center}
-.viewnav a b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;opacity:.7}
+.viewnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);min-height:58px;margin-block:-28px -14px;border-bottom:1px solid var(--rule);display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;scrollbar-width:none}
+.brand{display:flex;flex-direction:column;justify-content:center;line-height:1.2;margin-right:12px;flex:none}
+.brand b{font-family:var(--f-display);font-size:.98rem;font-weight:800;letter-spacing:-.01em}.brand span{font-size:.76rem;color:var(--muted)}
+.brand-sm{display:none}
+.steps{display:flex;align-self:stretch;flex:none}
+.steps .s{display:none}
+/* the four sections as stations on one thin line: slate up to where you are */
+.viewnav a{position:relative;flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:.93rem;padding:11px 14px 24px;white-space:nowrap}
+.viewnav a::before{content:"";position:absolute;left:0;right:0;bottom:13px;height:2px;background:var(--rule)}
+.viewnav a:first-child::before{left:50%}.viewnav a:last-child::before{right:50%}
+.viewnav a::after{content:"";position:absolute;left:50%;bottom:9px;width:6px;height:6px;margin-left:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
+.viewnav a.done::before{background:var(--acc)}.viewnav a.done::after{border-color:var(--acc);background:var(--acc)}
+.viewnav a[aria-current="page"]::before{background:linear-gradient(90deg,var(--acc) 50%,var(--rule) 50%)}
+.viewnav a[aria-current="page"]:first-child::before{background:var(--rule)}.viewnav a[aria-current="page"]:last-child::before{background:var(--acc)}
+.viewnav a[aria-current="page"]{color:var(--ink);font-weight:750}
+.viewnav a[aria-current="page"]::after{width:8px;height:8px;bottom:8px;margin-left:-6px;background:var(--surface);border:3px solid var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .viewnav a:hover{color:var(--ink)}
-.viewnav a[aria-current="page"]{color:var(--ink);border-radius:0;box-shadow:inset 0 -2px 0 var(--ink)}
-.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:7px 12px}
+.share{align-self:center;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:7px 12px}
 .share:hover{border-color:var(--muted)}
 .share svg{width:15px;height:15px;flex:none}
-.langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--muted)}
+.langsw{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--muted)}
 .langsw button{cursor:pointer;font:inherit;color:var(--muted);background:none;border:0;padding:6px 6px;border-radius:6px}
-.langsw button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.langsw button[aria-pressed="true"]{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .langsw button:hover{color:var(--ink)}
-.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.toprow .langsw{margin:-6px -6px 0 0}
+
 #langAsk{border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
 #langAsk::backdrop{background:rgb(0 0 0 / .35)}
 #langAsk h2{font-size:1.1rem;margin:0 0 6px}#langAsk p{margin:0 0 16px;color:var(--muted)}
@@ -82,12 +105,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .linknote{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
 .linknote svg{width:15px;height:15px;flex:none;margin-top:3px}
 @media (max-width:600px){
-  .viewnav{flex-wrap:nowrap;gap:2px;overflow-x:auto}
+  .viewnav{flex-wrap:nowrap;gap:4px;margin-top:0;min-height:52px}
   .viewnav:has(.sharebox:not([hidden])){flex-wrap:wrap}
+  .viewnav .brand{display:none}.brand-sm{display:flex;margin-top:-14px;margin-bottom:-36px}
+  .steps .l{display:none}.steps .s{display:inline}
+  .viewnav a{padding:10px 7px 22px;font-size:.84rem}
+  .viewnav{min-width:0;gap:2px}.viewnav .langsw{margin-left:auto;font-size:.8rem}.viewnav .langsw button{padding-inline:3px}
   .share{padding:6px 8px}.share .idle,.share .ok{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .share{position:sticky;right:0;z-index:1;box-shadow:-12px 0 10px var(--bg)}
-  .viewnav a{padding:6px 10px;font-size:.88rem}
-  .viewnav a b{display:none}
+
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
   svg .yr{font-size:14px}
@@ -95,7 +120,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .goal{padding:4px 9px;font-size:.84rem}
 }
 .nextlink{justify-self:start;font-family:var(--f-display);font-weight:700;text-decoration:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:4px}
-.nextlink:hover{border-color:var(--ink)}
+.nextlink:hover{border-color:var(--acc)}
+.nextlink.pri{border-color:var(--acc);color:var(--acc)}
 .sec-head{display:grid;gap:6px;max-width:72ch}
 
 /* route map */
@@ -131,7 +157,8 @@ svg .sub{font-size:11.5px;font-weight:500;fill:var(--muted)}
 .dim{opacity:.22;transition:opacity .25s}
 .lineA,.lineF{transition:opacity .25s}
 
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;display:grid;gap:16px;align-content:start}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:16px;align-content:start}
+.panel h2{font-size:1.2rem}
 .panel-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
 .chip.a{background:var(--ang-soft);color:var(--ang)}
@@ -152,7 +179,7 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .src a{color:var(--muted)}
 
 /* goal lens */
-.goalpick{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;display:grid;gap:9px}
+.goalpick{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 18px;display:grid;gap:9px}
 .goals{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gp-lab{width:56px;flex:none;font-family:var(--f-display);font-size:.85rem;font-weight:700;color:var(--muted)}
 .goal{border:1px solid var(--rule);background:var(--surface);padding:5px 10px;border-radius:4px;cursor:pointer;font-weight:600;font-size:.86rem;color:var(--ink)}
@@ -174,7 +201,7 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 .gcard{border:1px solid var(--rule);border-radius:6px;padding:15px 16px 12px;display:grid;gap:8px;align-content:start;
   background:linear-gradient(90deg,var(--rb0),var(--rb1),var(--rb2),var(--rb3),var(--rb4),var(--rb5)) top/100% 4px no-repeat,var(--surface)}
-.gcard h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gcard h3{margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .gst{font-family:var(--f-display);font-size:.74rem;font-weight:800;border-radius:3px;padding:2px 7px;white-space:nowrap}
 .gst.ok{background:var(--ok-soft);color:var(--ok)}.gst.ck{background:var(--warn-soft);color:var(--warn)}.gst.gap{background:var(--fr-soft);color:var(--closed)}
 .gcard ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9rem;line-height:1.45}
@@ -208,12 +235,12 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* builder */
-.tabs{display:inline-flex;justify-self:start;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
+.tabs{display:inline-flex;justify-self:start;border:0;padding:3px;gap:2px;border-radius:6px;background:var(--acc-soft) !important;overflow:hidden;background:var(--surface)}
 .tab{border:0;border-radius:0;background:transparent;color:var(--muted);padding:5px 13px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.92rem}
-.tab+.tab{border-left:1px solid var(--rule)}
+.tab{border-radius:4px}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected="true"].ta{background:var(--ang);color:#fff}
-.tab[aria-selected="true"].tf{background:var(--fr);color:#fff}
+.tab[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(38,48,61,.14)}
+.tab[aria-selected="true"].ta{color:var(--ang)}.tab[aria-selected="true"].tf{color:var(--fr)}
 .ttg{display:grid;gap:8px}
 .ttg h4{margin:0;font-family:var(--f-display);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .builder{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -280,27 +307,27 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 :root[data-theme="dark"]{--tm-grey:#4b5562}
 .tm{gap:10px}
 .tm-head{display:grid;gap:4px}
-.tm-head h3{font-size:1.12rem}
+
 .tm-legend{font-size:.8rem;color:var(--muted)}
 .tm-svg{display:block;width:100%;height:auto}
 .tm-svg text{font-family:var(--f-body)}
 .tm-hit{cursor:pointer;outline:none}
 .tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
 .tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
-.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-18px -20px 4px;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0}
+.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-16px -18px 4px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0}
 @media (min-width:641px){.tm-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2;box-shadow:0 1px 0 var(--rule)}}
 .tm-sum>div{display:grid;gap:2px;align-content:start}
 .tm-sum .tm-num{display:flex;align-items:baseline;gap:8px}
 .tm-num b{font-size:2rem;line-height:1;font-weight:800}
 .tm-num span{font-size:.85rem;color:var(--muted)}
 .tm-k{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 18px}
-.tm-more h3{font-size:1rem;margin:0 0 10px}
+.tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.tm-more h3{margin:0 0 10px}
 .tm-more .src{margin-top:12px}
 
 /* reference */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -319,36 +346,50 @@ img{max-width:100%}
 
 <div class="wrap">
 
-<header>
-  <div class="toprow"><span class="eyebrow">La Châtaigneraie · options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027</span>
-<div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">|</span><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div></div>
-  <h1>Route map: Years 10 to 13</h1>
-  <p class="lede">The school's options site spreads this across 55 pages and around 60 documents. This page puts it on one map. It shows what gets decided when, who decides it, and what stays open afterwards.</p>
-  <p class="disclaimer">This is an unofficial summary made by a parent, not a school publication. It was compiled in December 2026 from the documents on the <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">school's options site</a>. Each section links to the document it draws on. Where this page and the school disagree, the school is right.</p>
-</header>
+<div class="brand brand-sm"><b>Route map · Years 10–13</b><span>La Châtaigneraie · unofficial</span></div>
 
 <dialog id="langAsk" aria-labelledby="langAskT"><h2 id="langAskT"></h2><p id="langAskP"></p><div class="row"><button type="button" class="yes" value="yes"></button><button type="button" class="no" value="no"></button></div></dialog>
 <nav class="viewnav" aria-label="Sections">
-  <a href="#overview" data-go="overview"><b>1</b>Overview</a>
-  <a href="#map" data-go="map"><b>2</b>Route map</a>
-  <a href="#goals" data-go="goals"><b>3</b>Goals &amp; timetables</a>
-  <a href="#questions" data-go="questions"><b>4</b>Questions &amp; contacts</a>
+  <div class="brand"><b>Route map · Years 10–13</b><span>La Châtaigneraie · unofficial</span></div>
+  <div class="steps">
+  <a href="#overview" data-go="overview"><span class="l">The choice</span><span class="s">Choice</span></a>
+  <a href="#map" data-go="map"><span class="l">The years ahead</span><span class="s">Years</span></a>
+  <a href="#goals" data-go="goals"><span class="l">Your timetable</span><span class="s">Timetable</span></a>
+  <a href="#questions" data-go="questions"><span class="l">Ask the school</span><span class="s">Ask</span></a>
+  </div>
+  <div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><span aria-hidden="true">|</span><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div>
   <button type="button" class="share" id="shareBtn" title="Copies a link that opens this page on the same tab, with the same station, goal and timetable choices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="idle">Copy link</span><span class="ok">Link copied</span></button>
   <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
 
-<section data-view="overview" aria-label="Overview">
-  <div class="thesis">
-    <div><b>One big decision in Year 9</b><span>Which route: <span style="color:var(--ang);font-weight:600">anglophone</span> (IGCSE then IB) or <span style="color:var(--fr);font-weight:600">francophone</span> (Swiss Maturité). It sets the main teaching language and the qualification for Years 10 to 13.</span></div>
-    <div><b>A few small choices</b><span>Anglophone: science load, one humanity, one arts/tech slot, one free slot. Francophone: Standard or Bilingual, German or Italian, Art or Music.</span></div>
-    <div><b>Most doors stay open</b><span>The school's own guidance: "the curriculum choices made in Year 9 do not significantly affect choices made later". The choices that really shape things come in Years 10 and 11.</span></div>
+<section data-view="overview" aria-labelledby="ov-h">
+  <div class="sec-head hero">
+    <span class="eyebrow">Options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027</span>
+    <h1 id="ov-h">One big decision in Year 9: which route</h1>
+    <p class="lede">The school's options site spreads this across 55 pages and around 60 documents. This page puts it on one map. It shows what gets decided when, who decides it, and what stays open afterwards.</p>
+    <p class="disclaimer">This is an unofficial summary made by a parent, not a school publication. It was compiled in December 2026 from the documents on the <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">school's options site</a>. Each section links to the document it draws on. Where this page and the school disagree, the school is right.</p>
   </div>
+  <div class="routes">
+   <div class="route a"><div class="route-top"><span class="eyebrow">Anglophone</span><h2>IGCSE, then the IB</h2><p>English, plus French class and optionally a humanity in French</p></div>
+   <dl><dt>Years 10–11</dt><dd>IGCSE courses, most with optional external exams (typically 7–8 subjects)</dd><dt>Years 12–13</dt><dd>IB Diploma (6 subjects, 3 HL + 3 SL, plus TOK/EE/CAS) or IB Courses; IBCP at Nations campus</dd><dt>Swiss universities</dt><dd>Accepted only if IB subject/level/points rules are met (rules can change each January). IB Arts and Music are not accepted.</dd><dt>Elsewhere</dt><dd>Accepted everywhere. IGCSE grades help in UK, Canada and US applications.</dd><dt>Class size</dt><dd>Max 24, min 10 for a course to run</dd><dt>Choices in Year 9</dt><dd>Science load, one humanity, one arts/tech slot, one free slot.</dd></dl>
+   <a class="route-go" href="#map" data-st="a10">See the anglophone years →</a></div>
+   <div class="or" aria-hidden="true">or</div>
+   <div class="route f"><div class="route-top"><span class="eyebrow">Francophone</span><h2>The Swiss Maturité</h2><p>French (70/30 French/English if Bilingual), plus English class</p></div>
+   <dl><dt>Years 10–11</dt><dd>Maturité curriculum; IGCSE exams possible in English, German or Italian</dd><dt>Years 12–13</dt><dd>Swiss Maturité, exams in two parts (end of Y12 and end of Y13, August–September in Lausanne)</dd><dt>Swiss universities</dt><dd>Guaranteed access to all Swiss universities, EPFL/ETH included (medicine has extra residency/permit rules)</dd><dt>Elsewhere</dt><dd>Accepted everywhere, but late results mean a gap year for some systems (all German and Irish public universities; many in the US and Canada; possibly NL and UK). UK offers are a little higher than for IB.</dd><dt>Class size</dt><dd>Average about 17</dd><dt>Choices in Year 9</dt><dd>Standard or Bilingual, German or Italian, Art or Music.</dd></dl>
+   <a class="route-go" href="#map" data-st="f10">See the francophone years →</a></div>
+  </div>
+  <p class="src">From: <a href="https://drive.google.com/file/d/1147f-ZtrLFxKKBiKTP1qgObOTJuXQ-3j/view" target="_blank" rel="noopener">Tertiary Guidance Booklet</a> pp. 5, 9, 27; <a href="https://docs.google.com/document/d/1qjHEEIjBmkMyLd3Oetkn3edq-5u9VhTh7l_KG5vA4Io/preview" target="_blank" rel="noopener">Y9 Guidance FAQ</a>; <a href="https://drive.google.com/file/d/1a6Slw3el1lcKFjOtmyTLNdUmUFtyVAdY/view" target="_blank" rel="noopener">Maturité brochure</a>; <a href="https://drive.google.com/file/d/1EUA5d7Po4HxaBKdVKZkTeCVtOwu5-JlU/view" target="_blank" rel="noopener">Anglophone brochure</a>.</p>
+  <div class="duo">
+    <div class="card"><h3>Year 9 barely closes anything</h3><p class="quote">The school's own guidance: "the curriculum choices made in Year 9 do not significantly affect choices made later".</p><p class="muted">The choices that really shape things come in Years 10 and 11. Your timetable shows the few that can close a door.</p></div>
+    <div class="card"><h3>What the site doesn't say</h3><p class="muted">Can a student switch routes later? When is the Year 9 form due? Six questions to ask, and who to ask, are under Ask the school.</p></div>
+  </div>
+  <div class="nexts"><a class="nextlink pri" href="#map">Next: the years ahead →</a><a class="nextlink" href="#goals">Skip to your timetable</a></div>
 </section>
 
 <!-- ROUTE MAP -->
 <section data-view="map" aria-labelledby="map-h">
   <div class="sec-head">
-    <span class="eyebrow">Route map</span>
+    <span class="eyebrow">2 · The years ahead</span>
     <h2 id="map-h">Tap any station to see what is decided there</h2>
   </div>
   <div class="mapgrid">
@@ -435,12 +476,13 @@ img{max-width:100%}
   </div>
   <div class="panel" id="panel" aria-live="polite"></div>
   </div>
+  <div class="nexts"><a class="nextlink pri" href="#goals">Next: your timetable →</a></div>
 </section>
 
 <!-- GOALS (step 1) -->
 <section data-view="goals" aria-labelledby="goal-h">
   <div class="sec-head">
-    <span class="eyebrow">Step 1</span>
+    <span class="eyebrow">3 · Your timetable</span>
     <h2 id="goal-h">What are you aiming for?</h2>
     <p class="muted">Pick a place and a subject area, or neither. Goals never change the timetable: they mark the tracks that suit them and check where the lines lead.</p>
   </div>
@@ -453,7 +495,6 @@ img{max-width:100%}
 <!-- BUILDER -->
 <section data-view="goals" aria-labelledby="b-h">
   <div class="sec-head">
-    <span class="eyebrow">Step 2</span>
     <h2 id="b-h">Your timetable, and whether it gets there</h2>
     <p class="muted">Tap any track on the map to switch it. The goal cards under the map check every change.</p>
     <p class="linknote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>The page link keeps every choice you make here. Use <b>Copy link</b> in the tab bar to send someone this exact timetable.</span></p>
@@ -532,36 +573,12 @@ img{max-width:100%}
     </form>
     <div class="result fr-res" id="resF" aria-live="polite"></div>
   </div>
-</section>
-
-<!-- REFERENCE -->
-<section data-view="overview" aria-labelledby="ref-h">
-  <div class="sec-head">
-    <h2 id="ref-h">The two routes side by side</h2>
-  </div>
-
-  <div class="card">
-    <h3>The two routes compared</h3>
-    <div class="tbl"><table>
-      <thead><tr><th></th><th style="color:var(--ang)">Anglophone</th><th style="color:var(--fr)">Francophone</th></tr></thead>
-      <tbody>
-        <tr><td><b>Main language</b></td><td>English, plus French class and optionally a humanity in French</td><td>French (70/30 French/English if Bilingual), plus English class</td></tr>
-        <tr><td><b>Years 10–11</b></td><td>IGCSE courses, most with optional external exams (typically 7–8 subjects)</td><td>Maturité curriculum; IGCSE exams possible in English, German or Italian</td></tr>
-        <tr><td><b>Years 12–13</b></td><td>IB Diploma (6 subjects, 3 HL + 3 SL, plus TOK/EE/CAS) or IB Courses; IBCP at Nations campus</td><td>Swiss Maturité, exams in two parts (end of Y12 and end of Y13, August–September in Lausanne)</td></tr>
-        <tr><td><b>Swiss universities</b></td><td>Accepted only if IB subject/level/points rules are met (rules can change each January). IB Arts and Music are not accepted.</td><td>Guaranteed access to all Swiss universities, EPFL/ETH included (medicine has extra residency/permit rules)</td></tr>
-        <tr><td><b>Elsewhere</b></td><td>Accepted everywhere. IGCSE grades help in UK, Canada and US applications.</td><td>Accepted everywhere, but late results mean a gap year for some systems (all German and Irish public universities; many in the US and Canada; possibly NL and UK). UK offers are a little higher than for IB.</td></tr>
-        <tr><td><b>Class size</b></td><td>Max 24, min 10 for a course to run</td><td>Average about 17</td></tr>
-      </tbody>
-    </table></div>
-    <p class="src">From: <a href="https://drive.google.com/file/d/1147f-ZtrLFxKKBiKTP1qgObOTJuXQ-3j/view" target="_blank" rel="noopener">Tertiary Guidance Booklet</a> pp. 5, 9, 27; <a href="https://docs.google.com/document/d/1qjHEEIjBmkMyLd3Oetkn3edq-5u9VhTh7l_KG5vA4Io/preview" target="_blank" rel="noopener">Y9 Guidance FAQ</a>; <a href="https://drive.google.com/file/d/1a6Slw3el1lcKFjOtmyTLNdUmUFtyVAdY/view" target="_blank" rel="noopener">Maturité brochure</a>; <a href="https://drive.google.com/file/d/1EUA5d7Po4HxaBKdVKZkTeCVtOwu5-JlU/view" target="_blank" rel="noopener">Anglophone brochure</a>.</p>
-  </div>
-
-  <a class="nextlink" href="#map">Open the route map →</a>
+  <div class="nexts"><a class="nextlink pri" href="#questions">Next: ask the school →</a></div>
 </section>
 
 <section data-view="questions" aria-labelledby="q-h">
   <div class="sec-head">
-    <span class="eyebrow">Questions &amp; contacts</span>
+    <span class="eyebrow">4 · Ask the school</span>
     <h2 id="q-h">What the site doesn't answer, and who to ask</h2>
   </div>
   <div class="grid2">
@@ -710,11 +727,22 @@ const FRS=[
  ["Route map: Years 10 to 13","Plan des filières : de la 10e à la 13e"],
  ["The school's options site spreads this across 55 pages","Le site des options de l'école répartit tout cela sur 55 pages et une soixantaine de documents. Cette page le réunit sur un seul plan : ce qui se décide quand, qui le décide, et ce qui reste ouvert ensuite."],
  ["This is an unofficial summary made by a parent","Ceci est un résumé non officiel fait par un parent, pas une publication de l'école. Il a été rédigé en décembre 2026 à partir des documents du <a href=\"https://sites.google.com/ecolint.ch/cha-sec-options/home\" target=\"_blank\" rel=\"noopener\">site des options de l'école</a> (en anglais pour la plupart). Chaque section renvoie au document dont elle s'inspire. En cas de désaccord entre cette page et l'école, c'est l'école qui a raison."],
- ["1Overview","<b>1</b>Vue d'ensemble"],["2Route map","<b>2</b>Plan des filières"],["3Goals & timetables","<b>3</b>Objectifs et horaires"],["4Questions & contacts","<b>4</b>Questions et contacts"],
+ ["The choiceChoiceThe years aheadYearsYour timetableTimetableAsk the schoolAsk","<a href=\"#overview\" data-go=\"overview\"><span class=\"l\">Le choix</span><span class=\"s\">Choix</span></a><a href=\"#map\" data-go=\"map\"><span class=\"l\">Les années à venir</span><span class=\"s\">Années</span></a><a href=\"#goals\" data-go=\"goals\"><span class=\"l\">Votre horaire</span><span class=\"s\">Horaire</span></a><a href=\"#questions\" data-go=\"questions\"><span class=\"l\">Demander à l'école</span><span class=\"s\">Demander</span></a>"],
+ ["Route map · Years 10–13 La Châtaigneraie · unofficial","<b>Plan des filières · 10e–13e</b><span>La Châtaigneraie · non officiel</span>"],
+ ["Options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027","Options choisies en 9e · 10e–11e, puis 12e–13e · dès septembre 2027"],
+ ["One big decision in Year 9: which route","Une grande décision en 9e : quelle filière"],
+ ["Anglophone","Anglophone"],["IGCSE, then the IB","IGCSE, puis l'IB"],["Francophone","Francophone"],["The Swiss Maturité","La Maturité suisse"],["or","ou"],
+ ["Choices in Year 9","<b>Choix en 9e</b>"],["Science load, one humanity, one arts/tech slot, one free slot.","La charge de sciences, une science humaine, un créneau arts/tech, un créneau libre."],
+ ["Standard or Bilingual, German or Italian, Art or Music.","Standard ou Bilingue, allemand ou italien, arts ou musique."],
+ ["See the anglophone years →","Voir les années anglophones →"],["See the francophone years →","Voir les années francophones →"],
+ ["Year 9 barely closes anything","La 9e ne ferme presque rien"],
+ ["The school's own guidance: \"the curriculum choices made in Year 9","Selon l'école elle-même, « les choix faits en 9e n'influencent pas de façon significative les choix faits plus tard »."],
+ ["The choices that really shape things come in Years 10 and 11","Les choix qui comptent vraiment arrivent en 10e et 11e. Votre horaire montre les quelques-uns qui peuvent fermer une porte."],
+ ["What the site doesn't say","Ce que le site ne dit pas"],
+ ["Can a student switch routes later? When is the Year 9 form due?","Peut-on changer de filière plus tard ? Quand faut-il rendre le formulaire de 9e ? Six questions à poser, et à qui, sous Demander à l'école."],
+ ["Next: the years ahead →","Suite : les années à venir →"],["Skip to your timetable","Aller à votre horaire"],["Next: your timetable →","Suite : votre horaire →"],["Next: ask the school →","Suite : demander à l'école →"],
+ ["2 · The years ahead","2 · Les années à venir"],["3 · Your timetable","3 · Votre horaire"],["4 · Ask the school","4 · Demander à l'école"],
  ["Copy link","Copier le lien"],["Link copied","Lien copié"],
- ["One big decision in Year 9","<b>Une grande décision en 9e</b><span>Quelle filière : <span style=\"color:var(--ang);font-weight:600\">anglophone</span> (IGCSE puis IB) ou <span style=\"color:var(--fr);font-weight:600\">francophone</span> (Maturité suisse). Elle fixe la langue principale d'enseignement et le diplôme de la 10e à la 13e.</span>"],
- ["A few small choices","<b>Quelques petits choix</b><span>Anglophone : la charge de sciences, une science humaine, un créneau arts/technologie, un créneau libre. Francophone : Standard ou Bilingue, allemand ou italien, arts visuels ou musique.</span>"],
- ["Most doors stay open","<b>La plupart des portes restent ouvertes</b><span>Selon l'école elle-même, « les choix faits en 9e n'influencent pas de manière significative les choix ultérieurs ». Les choix qui comptent vraiment arrivent en 10e et 11e.</span>"],
  ["Route map","Plan des filières"],["Tap any station to see what is decided there","Touchez une station pour voir ce qui s'y décide"],
  ["ANGLOPHONE","ANGLOPHONE"],["FRANCOPHONE","FRANCOPHONE"],["YEAR 9","9e"],["YEAR 10","10e"],["YEAR 11","11e"],["YEAR 12","12e"],["YEAR 13","13e"],
  ["switch routes?","changer de filière ?"],["You are here","Vous êtes ici"],["choose route","choix de la filière"],
@@ -1575,7 +1603,7 @@ function askLang(want){
 }
 tabA.onclick=()=>{setTab("a");askLang("en")};tabF.onclick=()=>{setTab("f");askLang("fr")};
 function setLang(l){
-  LANG=l;applyStatic();paintGoals();showStation(curStation,false);renderA();renderF();saveURL();setNavH();
+  LANG=l;applyStatic();markNav(curView);paintGoals();showStation(curStation,false);renderA();renderF();saveURL();setNavH();
 }
 document.getElementById("langSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});
 
@@ -1590,6 +1618,8 @@ function navStick(){
   nav.style.position=p;
   return Math.max(0,Math.round(natural-(parseFloat(getComputedStyle(nav).top)||0)));
 }
+// the bar: the current section, and the ones before it drawn as done (re-run after a language switch rebuilds the links)
+function markNav(v){const vi=VIEWS.indexOf(v);document.querySelectorAll(".viewnav a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");a.classList.toggle("done",VIEWS.indexOf(a.dataset.go)<vi)})}
 function go(v,scroll){
   if(v==="timetable")v="goals";
   if(!VIEWS.includes(v))v="overview";
@@ -1598,7 +1628,7 @@ function go(v,scroll){
   // each tab remembers how far its content is scrolled below the tab bar (never above it)
   if(curView)viewPos[curView]={y:Math.max(0,window.scrollY-navStick()),map:mb.scrollTop};
   document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
-  nav.querySelectorAll("a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  markNav(v);
   if(scroll){
     // selecting a tab pins the tab bar to the top; the tab's content returns to where it was left (or its top on first visit)
     const saved=viewPos[v],stick=navStick();
@@ -1617,6 +1647,7 @@ document.addEventListener("click",e=>{
   if(!v||!(VIEWS.includes(v)||v==="timetable")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
   try{if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}catch(_){}
+  if(a.dataset.st)showStation(a.dataset.st,false);
   go(v,true);
 });
 window.addEventListener("popstate",()=>go(location.hash.slice(1),true));
