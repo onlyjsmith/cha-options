@@ -150,6 +150,11 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .goals{display:flex;flex-wrap:wrap;gap:8px}
 .goal{border:1px solid var(--rule);background:var(--surface);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.92rem}
 .goal[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.goalbar{display:flex;align-items:baseline;gap:12px}
+.chg{font:inherit;font-family:var(--f-display);font-weight:700;font-size:.82rem;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
+.chg:hover{color:var(--ink);text-decoration:underline}
+@media (min-width:641px){.goalbar .chg{display:none}}
+@media (max-width:640px){.goals{gap:6px}.goal{padding:6px 11px;font-size:.86rem}}
 .lean{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
 .lean-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;max-width:520px;font-size:.85rem}
 .lean-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ang),var(--rule) 50%,var(--fr));position:relative}
@@ -975,7 +980,7 @@ function paintGoal(id){
   const g=goalOf(GOALS.find(x=>x.id===id));
   gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
   const leanTxt=g.lean===-1?L("Leans anglophone","Plutôt anglophone"):g.lean===1?L("Leans francophone","Plutôt francophone"):L("Either route works","Les deux filières conviennent");
-  gPanel.innerHTML=`<div class="panel-top"><h2>${g.head}</h2></div>
+  gPanel.innerHTML=`<div class="panel-top"><div class="goalbar"><span class="eyebrow">${g.label}</span><button type="button" class="chg">${L("↑ Change","↑ Changer")}</button></div><h2>${g.head}</h2></div>
    <div class="leanrow"><span class="muted">${L("Which route suits this goal?","Quelle filière pour cet objectif ?")}</span>
     <div class="leanseg" role="img" aria-label="${leanTxt}"><span class="ls a${g.lean!==1?" on":""}">Anglophone</span><span class="ls f${g.lean!==-1?" on":""}">Francophone</span></div>
     <span class="muted">${g.lean?L("a preference, not a requirement","une préférence, pas une obligation"):L("either works","les deux conviennent")}</span></div>
@@ -983,7 +988,17 @@ function paintGoal(id){
   document.querySelectorAll(".lineA").forEach(el=>el.classList.toggle("dim",g.lean===1));
   document.querySelectorAll(".lineF").forEach(el=>el.classList.toggle("dim",g.lean===-1));
 }
-gWrap.addEventListener("click",e=>{const b=e.target.closest(".goal");if(b)showGoal(b.dataset.id)});
+/* on a phone the goal list fills the screen, so a tap glides down to the advice for that goal */
+function glideTo(el){
+  const to=el.getBoundingClientRect().top+scrollY-document.querySelector(".viewnav").offsetHeight-12,from=scrollY,d=to-from;
+  if(Math.abs(d)<8)return;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){scrollTo(0,to);return}
+  const dur=Math.min(1100,500+Math.abs(d)*.6),t0=performance.now(),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  let stop=false;const cancel=()=>{stop=true};addEventListener("touchstart",cancel,{once:true,passive:true});addEventListener("wheel",cancel,{once:true,passive:true});
+  (function step(now){if(stop)return;const p=Math.min(1,(now-t0)/dur);scrollTo(0,from+d*ease(p));if(p<1)requestAnimationFrame(step)})(t0);
+}
+gPanel.addEventListener("click",e=>{if(e.target.closest(".chg"))glideTo(gWrap)});
+gWrap.addEventListener("click",e=>{const b=e.target.closest(".goal");if(!b)return;showGoal(b.dataset.id);if(matchMedia("(max-width:640px)").matches)setTimeout(()=>glideTo(gPanel),120)});
 
 /* Anglophone builder */
 const AC=[["ddd","Digital Design &amp; Development"],["va","Visual Arts"],["music","Music"],["theatre","Theatre"],["vid","Video &amp; Animation"],["pe","Extra PE"]];
