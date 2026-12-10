@@ -114,7 +114,7 @@ svg .sub{font-size:11.5px;font-weight:500;fill:var(--muted)}
 .dim{opacity:.22;transition:opacity .25s}
 .lineA,.lineF{transition:opacity .25s}
 
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;display:grid;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;display:grid;gap:16px;align-content:start}
 .panel-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
 .chip.a{background:var(--ang-soft);color:var(--ang)}
@@ -249,7 +249,7 @@ img{max-width:100%}
 
 <section data-view="overview" aria-label="Overview">
   <div class="thesis">
-    <div><b>One big decision this year</b><span>Which route: <span style="color:var(--ang);font-weight:600">anglophone</span> (IGCSE then IB) or <span style="color:var(--fr);font-weight:600">francophone</span> (Swiss Maturité). It sets the main teaching language and the qualification for the next four years.</span></div>
+    <div><b>One big decision in Year 9</b><span>Which route: <span style="color:var(--ang);font-weight:600">anglophone</span> (IGCSE then IB) or <span style="color:var(--fr);font-weight:600">francophone</span> (Swiss Maturité). It sets the main teaching language and the qualification for Years 10 to 13.</span></div>
     <div><b>A few small choices</b><span>Anglophone: science load, one humanity, one arts/tech slot, one free slot. Francophone: Standard or Bilingual, German or Italian, Art or Music.</span></div>
     <div><b>Most doors stay open</b><span>The school's own guidance: "the curriculum choices made in Year 9 do not significantly affect choices made later". The choices that really shape things come in Years 10 and 11.</span></div>
   </div>
@@ -803,9 +803,12 @@ function ttBlock(picks,core,h1,h2){
   return `<div class="ttg"><h4>${h1}</h4><div class="tiles">${picks.map(([blk,name,b])=>`<div class="tile${b===null?" taken":""}"><span class="blk">${blk}</span><b>${name}</b>${bdg(b)}</div>`).join("")}</div></div>
    <div class="ttg"><h4>${h2}</h4><div class="corechips">${core.map(([name,b])=>`<span class="cchip">${name}${bdg(b)}</span>`).join("")}</div></div>`;
 }
+// most important first: catches, then what stays open, then background; within a tier, form order (sort is stable)
 function notesBlock(N){
-  return `<div class="ttg"><h4>What this means</h4><div class="nkey"><span><i class="ok"></i>Keeps options open</span><span><i class="warn"></i>Closes something or has a catch</span><span><i class="info"></i>Good to know</span></div>
-   <ul class="notes">${N.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul></div>`;
+  const rank={warn:0,ok:1,info:2};
+  const sorted=[...N].sort((a,b)=>rank[a[0]]-rank[b[0]]);
+  return `<div class="ttg"><h4>What this means</h4><div class="nkey"><span><i class="warn"></i>Closes something or has a catch</span><span><i class="ok"></i>Keeps options open</span><span><i class="info"></i>Good to know</span></div>
+   <ul class="notes">${sorted.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul></div>`;
 }
 fF.addEventListener("change",()=>{renderF();saveURL()});renderF();
 
@@ -885,8 +888,8 @@ function loadSample(id){
   document.getElementById("sampleWhy").innerHTML=s.why;
 }
 
-/* shareable links: the tab is the #hash; station, goal and timetable choices are query params.
-   Only values that differ from what the goal's sample timetable sets are written, so links stay short. */
+/* shareable links: the tab is the #hash; station, goal and every timetable choice are query params.
+   Every value is written explicitly, so a link means the same thing even if a goal's sample timetable changes later. */
 var urlReady=false,curStation="y9",curGoal="undecided";
 const FA=["sci","hum","humlang","ac","va","free","maths"],FF=["mtype","l3","art","eng"];
 function formState(){
@@ -895,20 +898,12 @@ function formState(){
   o.route=tabF.getAttribute("aria-selected")==="true"?"f":"a";
   return o;
 }
-const DEFAULTS=formState();
-function baseline(goal){
-  const s=SAMPLE[goal]||{},g=GOALS.find(x=>x.id===goal);
-  return {...DEFAULTS,...(s.a||{}),...(s.f||{}),route:g&&g.lean===1?"f":"a"};
-}
 function saveURL(){
   if(!urlReady)return;
-  const q=new URLSearchParams();
-  if(curStation!=="y9")q.set("station",curStation);
-  if(curGoal!=="undecided")q.set("goal",curGoal);
-  const now=formState(),base=baseline(curGoal);
-  for(const k in now)if(now[k]!==null&&now[k]!==base[k])q.set(k,now[k]);
-  const qs=q.toString();
-  try{history.replaceState(history.state,"",(qs?"?"+qs:location.pathname)+location.hash)}catch(_){}
+  const q=new URLSearchParams({station:curStation,goal:curGoal});
+  const now=formState();
+  for(const k in now)if(now[k]!==null)q.set(k,now[k]);
+  try{history.replaceState(history.state,"","?"+q+location.hash)}catch(_){}
 }
 function loadURL(){
   const q=new URLSearchParams(location.search);
