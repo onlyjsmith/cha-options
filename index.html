@@ -248,7 +248,8 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .tm-hit{cursor:pointer;outline:none}
 .tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
 .tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
-.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start}
+.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-18px -20px 4px;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:12px 12px 0 0}
+@media (min-width:641px){.tm-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2;box-shadow:0 1px 0 var(--rule)}}
 .tm-sum>div{display:grid;gap:2px;align-content:start}
 .tm-sum .tm-num{display:flex;align-items:baseline;gap:8px}
 .tm-num b{font-size:2rem;line-height:1;font-weight:800}
@@ -1168,7 +1169,7 @@ function specsF(s){
       {name:L("English class · set by Year 9 grade","Classe d'anglais · selon la note de 9e"),cur:s.eng,x:[300,580],opts:[["6",L("First Language (6 or above)","Langue première (6 ou plus)"),{eng:"6"}],["55",L("First or Second (5.5)","Première ou seconde (5,5)"),{eng:"55"}],["5",L("Second Language (5 or below)","Langue seconde (5 ou moins)"),{eng:"5"}]]}]},
     {color:LC.hum,status:"open",term:s.mtype==="bil"?L("History & Geography in English","Histoire et géographie en anglais"):L("All in French","Tout en français"),taste:true,loops:[
       {name:L("Type of Maturité","Type de Maturité"),cur:s.mtype,x:[300,640],opts:[["std",L("Standard (all in French)","Standard (tout en français)"),{mtype:"std"}],["bil",L("Bilingual","Bilingue"),{mtype:"bil"},false,L("ask who can take it","conditions : demander")]]}]},
-    {color:LC.art,status:"open",term:L("Part 1 Maturité exams","Examens de Maturité, partie 1"),statusText:L("End of Year 12","Fin de la 12e"),stc:"var(--muted)",taste:true,loops:[
+    {color:LC.art,status:"open",term:L("Part 1 Maturité exams","Maturité, partie 1"),statusText:L("End of Year 12","Fin de la 12e"),stc:"var(--muted)",taste:true,loops:[
       {name:L("Arts","Arts"),cur:s.art,x:[300,560],opts:[["va",L("Visual Arts","Arts visuels"),{art:"va"},false,L("→ History of Art","→ histoire de l'art")],["mu",L("Music","Musique"),{art:"mu"},false,L("→ Music degree","→ études de musique")]]}]},
     {color:LC.later,status:"later",term:L("Chosen in Year 10","Choisis en 10e"),statusText:L("Not yet","Pas encore"),stc:"var(--muted)",later:true,loops:[
       {name:L("Specific Option (OS)","Option spécifique (OS)"),x:[300,620],opts:[["bio",L("Biochemistry","Biochimie"),null,false,L("→ science, medicine","→ sciences, médecine")],["eco",L("Economics & Law","Économie et droit"),null,false,L("→ economics, law","→ économie, droit")],["vis",L("Visual Arts","Arts visuels"),null,false,L("→ arts","→ arts")]]},
@@ -1181,41 +1182,52 @@ function specsF(s){
       L("Results come in August–September of Year 13: a gap year for German and Irish public universities and many US and Canadian ones.","Les résultats arrivent en août–septembre de la 13e : une année de césure pour les universités publiques allemandes et irlandaises et beaucoup d'universités américaines et canadiennes.")]};
 }
 function drawMap(specs,V,endTitle){
-  const TX=1050,GAP=28,PG=18,n=specs.length,out=[],top=[];
+  const TX=1090,GAP=28,PG=18,E=30,W=38+E,n=specs.length,out=[],top=[];
+  // desktop: each junction gets a longer, gentler S-bend at both ends
+  if(!V)specs=specs.map(l=>({...l,loops:l.loops.map((lp,k)=>({...lp,x:[lp.x[0]-60+2*E*k,lp.x[1]-60+2*E*(k+1)]}))}));
   const wrap=(txt,w)=>{const ls=[];let c="";txt.split(" ").forEach(wd=>{if((c+" "+wd).trim().length>w&&c){ls.push(c);c=wd}else c=(c+" "+wd).trim()});if(c)ls.push(c);return ls};
   const optsOf=lp=>lp.lock?[["__lock",lp.lock,null,false]].concat(lp.opts.map(o=>[o[0],o[1],null,true])):lp.opts;
   const curOf=(l,lp)=>l.later?-1:lp.lock?0:Math.max(0,lp.opts.findIndex(o=>o[0]===lp.cur));
   const CC={ok:"var(--ok)",warn:"var(--warn)",info:"var(--muted)"};
   const consW=l=>Math.floor((TX-30-(l.loops[0].x[1]+22))/6.6);
   const consD=l=>l.cons?wrap(l.cons[1],consW(l)):[];
-  const LY=[62+16*Math.max(0,consD(specs[0]).length-1)];
-  for(let i=1;i<n;i++){const rows=Math.max(...specs[i-1].loops.map(lp=>optsOf(lp).length));LY.push(LY[i-1]+Math.max(80,GAP*(rows-1)+66,16*consD(specs[i]).length+34))}
-  const dip=(x0,x1,y,yj)=>` C${x0+26} ${y} ${x0+12} ${yj} ${x0+38} ${yj} H${x1-38} C${x1-12} ${yj} ${x1-26} ${y} ${x1} ${y}`;
+  // the free slot always keeps a row for "Used by …", so nothing moves when it fills
+  const isFree=lp=>"lock" in lp;
+  const kOf=lp=>lp.opts.length+(isFree(lp)?1:0);
+  const rowOf=(lp,j)=>j+(isFree(lp)&&!lp.lock?1:0);
+  // options sit half above and half below their line, so no option is the obvious straight path
+  const offRow=(lp,r)=>{const k=kOf(lp);return GAP*(r-(k-1)/2)+(k%2?GAP/2:0)};
+  const offOf=(lp,j)=>offRow(lp,rowOf(lp,j));
+  const upOf=l=>Math.max(0,...l.loops.map(lp=>-offRow(lp,0)));
+  const downOf=l=>Math.max(0,...l.loops.map(lp=>offRow(lp,kOf(lp)-1)));
+  const consN=l=>Math.max(2,consD(l).length);
+  const LY=[62+upOf(specs[0])+16*(consN(specs[0])-1)];
+  for(let i=1;i<n;i++)LY.push(LY[i-1]+Math.max(80,downOf(specs[i-1])+upOf(specs[i])+66,downOf(specs[i-1])+16*consN(specs[i])+34));
+  const dip=(x0,x1,y,yj)=>` C${x0+W/2} ${y} ${x0+W/2} ${yj} ${x0+W} ${yj} H${x1-W} C${x1-W/2} ${yj} ${x1-W/2} ${y} ${x1} ${y}`;
   const laneX=i=>30+PG*i;
   let yc=66;const placed=[];
-  specs.forEach((l,i)=>l.loops.forEach(lp=>{const cl=(V&&l.cons)?wrap(l.cons[1],34).length:0;placed.push({i,lp,y0:yc});yc+=22+GAP*optsOf(lp).length+16+(cl?16*cl+8:0)}));
+  specs.forEach((l,i)=>l.loops.forEach(lp=>{const cl=(V&&l.cons)?wrap(l.cons[1],34).length:0;placed.push({i,lp,y0:yc});yc+=22+GAP*kOf(lp)+16+(cl?16*Math.max(cl,4)+8:0)}));
   const T0=yc+30;
-  const maxRows=Math.max(...specs[n-1].loops.map(lp=>optsOf(lp).length));
-  const vb=V?`0 0 358 ${T0+(n-1)*40+30}`:`0 0 1290 ${LY[n-1]+GAP*(maxRows-1)+30}`;
+  const vb=V?`0 0 358 ${T0+(n-1)*40+30}`:`0 0 1320 ${LY[n-1]+downOf(specs[n-1])+30}`;
   const txt=(x,y,s,a="")=>`<text x="${x}" y="${y}" ${a}>${escH(s)}</text>`;
   const halo='stroke="var(--surface)" stroke-width="4" paint-order="stroke"';
   // side tracks, stations and labels for each junction
   placed.forEach(p=>{
     const lp=p.lp,l=specs[p.i],opts=optsOf(lp),cur=curOf(l,lp),pale=tintC(l.color,30);
     let nx,ny;
-    if(!V){const y=LY[p.i];nx=lp.x[0]+36;ny=y-26}else{nx=126;ny=p.y0+4}
+    if(!V){const y=LY[p.i];nx=lp.x[0]+W-2;ny=y+offRow(lp,0)-26}else{nx=126;ny=p.y0+4}
     top.push(txt(nx,ny,lp.name,`font-size="12.5" font-weight="700" style="fill:var(--ink)" ${halo}`));
-    if(V){const y0=p.y0,last=y0+22+GAP*(opts.length-1),LX=laneX(p.i);
+    if(V){const y0=p.y0,last=y0+22+GAP*(kOf(lp)-1),LX=laneX(p.i);
       const d=(l.taste||l.later)?`M${LX} ${y0-6} C${LX} ${y0+6} 118 ${y0+2} 118 ${y0+14} V${last+6} C118 ${last+18} ${LX} ${last+14} ${LX} ${last+26}`:`M118 ${y0+12} V${last+6}`;
       out.push(`<path d="${d}" fill="none" style="stroke:${pale}" stroke-width="3"/>`)}
     opts.forEach((o,j)=>{
       const on=j===cur,off=!!o[3],dead=!!lp.lock||off||on||!o[2];
       let tx,ty,dx,dy,hx,hy,hw,hh;
       const stroke=on?l.color:off?"var(--rule)":pale;
-      if(!V){const y=LY[p.i],x0=lp.x[0],x1=lp.x[1],yj=y+GAP*j;
-        out.push(`<path d="${j?`M${x0} ${y}`+dip(x0,x1,y,yj):`M${x0} ${y} H${x1}`}" fill="none" style="stroke:${off?"var(--rule)":pale}" stroke-width="3" stroke-linecap="round"/>`);
-        tx=x0+56;ty=yj-6;dx=x0+44;dy=yj;hx=x0+30;hy=yj-18;hw=x1-x0-60;hh=24}
-      else{const yr=p.y0+22+GAP*j;
+      if(!V){const y=LY[p.i],x0=lp.x[0],x1=lp.x[1],yj=y+offOf(lp,j);
+        out.push(`<path d="${`M${x0} ${y}`+dip(x0,x1,y,yj)}" fill="none" style="stroke:${off?"var(--rule)":pale}" stroke-width="3" stroke-linecap="round"/>`);
+        tx=x0+W+18;ty=yj-6;dx=x0+W+6;dy=yj;hx=x0+W-8;hy=yj-18;hw=x1-30-hx;hh=24}
+      else{const yr=p.y0+22+GAP*rowOf(lp,j);
         out.push(`<path d="M118 ${yr} H134" fill="none" style="stroke:${stroke}" stroke-width="${on?6:3}" stroke-linecap="round"/>`);
         tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-12;hw=240;hh=24}
       top.push(`<circle cx="${dx}" cy="${dy}" r="${on?6:4}" style="fill:var(--surface);stroke:${on?l.color:off?"var(--rule)":tintC(l.color,55)}" stroke-width="${on?3:2}"/>`);
@@ -1230,10 +1242,10 @@ function drawMap(specs,V,endTitle){
     const st=STAT[l.status],col=st.grey?"var(--tm-grey)":l.color;
     let pre,post="",t,s0="";
     if(!V){const y=LY[i],b=(30+30*n)+(i-(n-1)/2)*13;
-      pre=`M40 ${b} H160 C230 ${b} 230 ${y} 300 ${y}`;
-      l.loops.forEach(lp=>{const j=curOf(l,lp);pre+=` H${lp.x[0]}`+(j>0?dip(lp.x[0],lp.x[1],y,y+GAP*j):` H${lp.x[1]}`)});
+      pre=`M40 ${b} H110 C175 ${b} 175 ${y} 240 ${y}`;
+      l.loops.forEach(lp=>{const j=curOf(l,lp);pre+=` H${lp.x[0]}`+(j>=0?dip(lp.x[0],lp.x[1],y,y+offOf(lp,j)):` H${lp.x[1]}`)});
       const xe=l.loops[l.loops.length-1].x[1];
-      if(l.taste)pre+=` H${TX}`;else if(l.later){pre=`M40 ${b} H160 C230 ${b} 230 ${y} 300 ${y}`;post=`M300 ${y} H${TX}`}else post=`M${xe} ${y} H${TX}`;
+      if(l.taste)pre+=` H${TX}`;else if(l.later){pre=`M40 ${b} H110 C175 ${b} 175 ${y} 240 ${y}`;post=`M240 ${y} H${TX}`}else post=`M${xe} ${y} H${TX}`;
       t={cx:TX,cy:y,lx:TX+20,ly1:y-2,ly2:y+14}}
     else{const x=laneX(i),ty=T0+(n-1-i)*40,tail=` V${ty-16} Q${x} ${ty} ${x+16} ${ty} H126`;
       if(l.taste)pre=`M${x} 20`+tail;
@@ -1250,7 +1262,7 @@ function drawMap(specs,V,endTitle){
     out.push(txt(t.lx,t.ly2,l.statusText||st.txt,`font-size="12" font-weight="700" style="fill:${l.stc||st.tc}"`));
     if(l.cons){const fill=CC[l.cons[0]];
       if(!V){const cl=consD(l),xe=l.loops[0].x[1];cl.forEach((s,k)=>out.push(txt(xe+22,LY[i]-11-16*(cl.length-1-k),s,`font-size="12.5" font-weight="600" style="fill:${fill}" ${halo}`)))}
-      else{const p=placed.find(pp=>pp.i===i),last=p.y0+22+GAP*(optsOf(p.lp).length-1);wrap(l.cons[1],34).forEach((s,k)=>out.push(txt(126,last+24+16*k,s,`font-size="12.5" font-weight="600" style="fill:${fill}"`)))}}
+      else{const p=placed.find(pp=>pp.i===i),last=p.y0+22+GAP*(kOf(p.lp)-1);wrap(l.cons[1],34).forEach((s,k)=>out.push(txt(126,last+24+16*k,s,`font-size="12.5" font-weight="600" style="fill:${fill}"`)))}}
   });
   const sb=V?`<rect x="20" y="14" width="${laneX(n-1)-12}" height="8" rx="3" style="fill:var(--ink)"/>`+txt(126,23,L("Year 9 choices","Choix de 9e"),`font-size="12" font-weight="800" style="fill:var(--ink)"`)
     :(()=>{const b0=30+30*n-(n-1)/2*13;return `<rect x="34" y="${b0-12}" width="8" height="${(n-1)*13+24}" rx="3" style="fill:var(--ink)"/>`+txt(28,b0+(n-1)*13+30,L("Year 9 choices","Choix de 9e"),`font-size="12" font-weight="800" style="fill:var(--ink)" ${halo}`)})();
@@ -1261,11 +1273,11 @@ function drawMap(specs,V,endTitle){
 const tmNarrow=()=>window.matchMedia("(max-width:640px)").matches;
 function tmCard(id,m,sum){
   return `<div class="tm card">
+   <div class="tm-sum" role="status">${sum}</div>
    <div class="tm-head"><h3>${m.title}</h3><p class="muted">${L("They sit on the first coloured lines. The blue and pink lines are taste: every side track rejoins. Tap any track to switch.","Ils sont sur les premières lignes de couleur. Les lignes bleue et rose sont affaire de goût : chaque voie latérale rejoint la ligne. Touchez une voie pour changer.")}</p>
    <p class="tm-legend">${L("Solid line: open · Dashed: worth checking or decided later · Grey: closed","Trait plein : ouvert · Pointillé : à vérifier ou décidé plus tard · Gris : fermé")}</p></div>
    ${drawMap(m.specs,tmNarrow(),m.end)}
-   <ul class="tm-hints">${m.hints.map(h=>`<li>${h}</li>`).join("")}</ul></div>
-  <div class="tm-sum card">${sum}</div>`;
+   <ul class="tm-hints">${m.hints.map(h=>`<li>${h}</li>`).join("")}</ul></div>`;
 }
 function tmSum(first,firstLbl,m){
   return `<div class="tm-num"><b>${first}</b><span>${firstLbl}</span></div>
