@@ -11,6 +11,7 @@
 :root{
   --bg:#f4f6f8; --surface:#ffffff; --ink:#141a22; --muted:#5a6573; --rule:#d9dfe6;
   --ang:#1d5fc4; --ang-soft:#e3ecfa; --fr:#cf2f2a; --fr-soft:#fbe6e4;
+  --rb0:#c92a4a; --rb1:#c2410c; --rb2:#9a6a00; --rb3:#2b8a3e; --rb4:#1864ab; --rb5:#6741d9;
   --ok:#1d7a4a; --ok-soft:#e2f3ea; --warn:#a35b00; --warn-soft:#fcefd9; --ask:#6b4fc2; --ask-soft:#ece7fa; --closed:#b3261e;
   --focus:#1d5fc4;
   /* system fonts only: nothing is downloaded from a font service (see the privacy note in the footer) */
@@ -21,11 +22,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e;
   --ang:#6a9ff0; --ang-soft:#1a2a42; --fr:#f0726c; --fr-soft:#3a1d1c;
+  --rb0:#ff6b81; --rb1:#ff9f40; --rb2:#ffd43b; --rb3:#51cf66; --rb4:#4dabf7; --rb5:#9775fa;
   --ok:#5cc28d; --ok-soft:#14301f; --warn:#e6a54a; --warn-soft:#352612; --ask:#a993f0; --ask-soft:#261f3d; --closed:#ff8a7f;
   --focus:#6a9ff0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1318; --surface:#171d24; --ink:#e7ecf2; --muted:#98a3b1; --rule:#2a333e;
   --ang:#6a9ff0; --ang-soft:#1a2a42; --fr:#f0726c; --fr-soft:#3a1d1c;
+  --rb0:#ff6b81; --rb1:#ff9f40; --rb2:#ffd43b; --rb3:#51cf66; --rb4:#4dabf7; --rb5:#9775fa;
   --ok:#5cc28d; --ok-soft:#14301f; --warn:#e6a54a; --warn-soft:#352612; --ask:#a993f0; --ask-soft:#261f3d; --closed:#ff8a7f;
   --focus:#6a9ff0; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55}
@@ -46,17 +49,17 @@ button,select,input{font:inherit;color:inherit}
 header{display:grid;gap:14px}
 .disclaimer{font-size:.86rem;color:var(--muted);max-width:75ch}
 .thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
-.thesis div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.thesis div{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
 .thesis b{font-family:var(--f-display);font-size:1.02rem}
 
 section{display:grid;gap:16px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .viewnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-block:-30px -26px;border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.viewnav a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid transparent;display:inline-flex;gap:8px;align-items:center}
+.viewnav a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:4px;border:1px solid transparent;display:inline-flex;gap:8px;align-items:center}
 .viewnav a b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;opacity:.7}
-.viewnav a:hover{color:var(--ink);background:var(--surface);border-color:var(--rule)}
-.viewnav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
-.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.viewnav a:hover{color:var(--ink)}
+.viewnav a[aria-current="page"]{color:var(--ink);border-radius:0;box-shadow:inset 0 -2px 0 var(--ink)}
+.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:7px 12px}
 .share:hover{border-color:var(--muted)}
 .share svg{width:15px;height:15px;flex:none}
 .langsw{margin-left:auto;flex:none;display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--muted)}
@@ -65,11 +68,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .langsw button:hover{color:var(--ink)}
 .toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .toprow .langsw{margin:-6px -6px 0 0}
-#langAsk{border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
+#langAsk{border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);padding:20px 22px;max-width:min(420px,calc(100vw - 32px))}
 #langAsk::backdrop{background:rgb(0 0 0 / .35)}
 #langAsk h2{font-size:1.1rem;margin:0 0 6px}#langAsk p{margin:0 0 16px;color:var(--muted)}
 #langAsk .row{display:flex;gap:10px;flex-wrap:wrap}
-#langAsk button{cursor:pointer;font:inherit;font-weight:700;border-radius:8px;padding:8px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+#langAsk button{cursor:pointer;font:inherit;font-weight:700;border-radius:4px;padding:8px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
 #langAsk button.yes{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .share .ok{display:none}
 .share.done{border-color:var(--ok,#2e7d4f);color:var(--ok,#2e7d4f)}
@@ -89,7 +92,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .builder .result{order:-1}
   .goal{padding:6px 11px;font-size:.86rem}
 }
-.nextlink{justify-self:start;font-family:var(--f-display);font-weight:700;text-decoration:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:8px}
+.nextlink{justify-self:start;font-family:var(--f-display);font-weight:700;text-decoration:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:4px}
 .nextlink:hover{border-color:var(--ink)}
 .sec-head{display:grid;gap:6px;max-width:72ch}
 
@@ -97,7 +100,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mapgrid{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:820px){.mapgrid{grid-template-columns:1fr}.map-box svg{max-width:440px;margin:0 auto}}
 @media (min-width:821px){.mapgrid .map-box{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - env(safe-area-inset-top,0px) - 92px);overflow-y:auto;overscroll-behavior:contain}}
-.map-box{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 6px 4px;overflow-x:auto}
+.map-box{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:10px 6px 4px;overflow-x:auto}
 .map-box svg{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);padding:4px 10px 8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -116,7 +119,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .map-box{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--navh,64px) + 12px)}
 @media (min-width:821px){.mapgrid #panel{align-self:stretch}.tomap{display:none!important}}
 .panel-bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tomap{border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:5px 11px;font-family:var(--f-display);font-weight:700;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.tomap{border:1px solid var(--rule);background:var(--bg);border-radius:4px;padding:5px 11px;font-family:var(--f-display);font-weight:700;font-size:.85rem;cursor:pointer;color:var(--ink)}
 .picked{display:flex;align-items:center;gap:8px}
 .picked i{width:12px;height:12px;border-radius:50%;background:var(--pc,var(--ink));box-shadow:0 0 0 5px color-mix(in srgb,var(--pc,var(--ink)) 22%,transparent)}
 svg text{font-family:var(--f-display);fill:var(--ink)}
@@ -126,9 +129,9 @@ svg .sub{font-size:11.5px;font-weight:500;fill:var(--muted)}
 .dim{opacity:.22;transition:opacity .25s}
 .lineA,.lineF{transition:opacity .25s}
 
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;display:grid;gap:16px;align-content:start}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;display:grid;gap:16px;align-content:start}
 .panel-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
 .chip.a{background:var(--ang-soft);color:var(--ang)}
 .chip.f{background:var(--fr-soft);color:var(--fr)}
 .chip.n{background:var(--bg);color:var(--muted);border:1px solid var(--rule)}
@@ -147,9 +150,38 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .src a{color:var(--muted)}
 
 /* goal lens */
-.goals{display:flex;flex-wrap:wrap;gap:8px}
-.goal{border:1px solid var(--rule);background:var(--surface);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.92rem}
-.goal[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.goalpick{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;display:grid;gap:9px}
+.goals{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gp-lab{width:56px;flex:none;font-family:var(--f-display);font-size:.85rem;font-weight:700;color:var(--muted)}
+.goal{border:1px solid var(--rule);background:var(--surface);padding:5px 10px;border-radius:4px;cursor:pointer;font-weight:600;font-size:.86rem;color:var(--ink)}
+.goal:hover{border-color:var(--muted)}
+.goal[aria-pressed="true"]{background:linear-gradient(90deg,#c92a4a,#c2410c,#9a6a00,#2b8a3e,#1864ab,#6741d9);border-color:transparent;color:#fff}
+.goal[aria-pressed="true"]::before{content:"◆ ";font-size:.72rem}
+.goal.none[aria-pressed="true"]{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.goal.none[aria-pressed="true"]::before{content:none}
+@media (max-width:640px){.gp-lab{width:100%}}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ghint{margin:0;font-size:.9rem;color:var(--muted);flex:1 1 260px}
+.gem{background:linear-gradient(90deg,var(--rb0),var(--rb1),var(--rb2),var(--rb3),var(--rb4),var(--rb5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.apply,.gfix{cursor:pointer;font:inherit;font-weight:700;font-size:.85rem;color:var(--ink);border:1.5px solid transparent;border-radius:4px;padding:5px 10px;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,var(--rb0),var(--rb1),var(--rb2),var(--rb3),var(--rb4),var(--rb5)) border-box}
+.gbar .apply{margin-left:auto}
+.rb0{fill:var(--rb0)}.rb1{fill:var(--rb1)}.rb2{fill:var(--rb2)}.rb3{fill:var(--rb3)}.rb4{fill:var(--rb4)}.rb5{fill:var(--rb5)}
+.gc-head{display:flex;align-items:baseline;gap:12px}
+@media (min-width:641px){.gc-head .chg{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.gcard{border:1px solid var(--rule);border-radius:6px;padding:15px 16px 12px;display:grid;gap:8px;align-content:start;
+  background:linear-gradient(90deg,var(--rb0),var(--rb1),var(--rb2),var(--rb3),var(--rb4),var(--rb5)) top/100% 4px no-repeat,var(--surface)}
+.gcard h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gst{font-family:var(--f-display);font-size:.74rem;font-weight:800;border-radius:3px;padding:2px 7px;white-space:nowrap}
+.gst.ok{background:var(--ok-soft);color:var(--ok)}.gst.ck{background:var(--warn-soft);color:var(--warn)}.gst.gap{background:var(--fr-soft);color:var(--closed)}
+.gcard ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9rem;line-height:1.45}
+.gcard li{display:flex;gap:9px}.gcard li i{flex:none;font-style:normal;font-weight:800;width:14px}
+.gcard li.ok i{color:var(--ok)}.gcard li.ck i{color:var(--warn)}.gcard li.gap i{color:var(--closed)}.gcard li.tip i{color:var(--rb4)}
+.gfixes{display:flex;flex-wrap:wrap;gap:6px}
+.glater{margin:0;border-top:1px dashed var(--rule);padding-top:7px;font-size:.86rem;color:var(--muted)}.glater b{color:var(--ink)}
+.gcard .src{margin:0;font-size:.78rem}
+.gnone{margin:0;font-size:.9rem;color:var(--muted)}
 .goalbar{display:flex;align-items:baseline;gap:12px}
 .chg{font:inherit;font-family:var(--f-display);font-weight:700;font-size:.82rem;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
 .chg:hover{color:var(--ink);text-decoration:underline}
@@ -160,7 +192,7 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .lean-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ang),var(--rule) 50%,var(--fr));position:relative}
 .lean-pin{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);transform:translate(-50%,-50%);transition:left .3s}
 .leanrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.88rem}
-.leanseg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.leanseg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .ls{padding:6px 12px;color:var(--muted);font-family:var(--f-display);font-weight:700}
 .ls+.ls{border-left:1px solid var(--rule)}
 .ls.on.a{background:var(--ang);color:#fff}
@@ -169,8 +201,8 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* builder */
-.tabs{display:inline-flex;justify-self:start;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface)}
-.tab{border:0;border-radius:0;background:transparent;color:var(--muted);padding:6px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.92rem}
+.tabs{display:inline-flex;justify-self:start;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
+.tab{border:0;border-radius:0;background:transparent;color:var(--muted);padding:5px 13px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.92rem}
 .tab+.tab{border-left:1px solid var(--rule)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"].ta{background:var(--ang);color:#fff}
@@ -179,7 +211,7 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .ttg h4{margin:0;font-family:var(--f-display);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .builder{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media (max-width:820px){.builder{grid-template-columns:1fr}}
-.form{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:16px;align-content:start}
+.form{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:grid;gap:16px;align-content:start}
 .fixed{font-size:.9rem;color:var(--muted)}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
 legend{font-family:var(--f-display);font-weight:700;padding:0;margin-bottom:2px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -187,7 +219,7 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:inline-block;border:1px solid var(--rule);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:.9rem;background:var(--bg)}
+.opt span{display:inline-block;border:1px solid var(--rule);border-radius:4px;padding:6px 11px;cursor:pointer;font-size:.9rem;background:var(--bg)}
 .opt input:checked + span{border-color:var(--ang);background:var(--ang-soft);color:var(--ang);font-weight:600}
 .fr-form .opt input:checked + span{border-color:var(--fr);background:var(--fr-soft);color:var(--fr)}
 .opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
@@ -197,7 +229,7 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .result{display:grid;gap:16px;align-content:start;min-width:0}
 /* route board: the sample timetable's result as a station-style board; follows the light/dark theme */
 .board{--bd:var(--surface);--bt:var(--ink);--bm:var(--muted);--bl:var(--rule);--go:var(--ok);--amb:var(--warn);--no:var(--closed);--line:var(--ang);
-  background:var(--bd);color:var(--bt);border-radius:12px;overflow:hidden;border-top:5px solid var(--line);box-shadow:0 0 0 1px var(--rule);font-size:.92rem}
+  background:var(--bd);color:var(--bt);border-radius:6px;overflow:hidden;border-top:5px solid var(--line);box-shadow:0 0 0 1px var(--rule);font-size:.92rem}
 .fr-res .board{--line:var(--fr)}
 .bd-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:12px 16px 10px;border-bottom:1px solid var(--bl)}
 .bd-title{font-family:var(--f-mono);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--ink)}
@@ -248,20 +280,20 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .tm-hit{cursor:pointer;outline:none}
 .tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
 .tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
-.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-18px -20px 4px;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:12px 12px 0 0}
+.tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-18px -20px 4px;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0}
 @media (min-width:641px){.tm-sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2;box-shadow:0 1px 0 var(--rule)}}
 .tm-sum>div{display:grid;gap:2px;align-content:start}
 .tm-sum .tm-num{display:flex;align-items:baseline;gap:8px}
 .tm-num b{font-size:2rem;line-height:1;font-weight:800}
 .tm-num span{font-size:.85rem;color:var(--muted)}
 .tm-k{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px}
+.tm-more{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 18px}
 .tm-more h3{font-size:1rem;margin:0 0 10px}
 .tm-more .src{margin-top:12px}
 
 /* reference */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -398,29 +430,34 @@ img{max-width:100%}
   </div>
 </section>
 
-<!-- GOAL LENS -->
+<!-- GOALS (step 1) -->
 <section data-view="goals" aria-labelledby="goal-h">
   <div class="sec-head">
-    <span class="eyebrow">What to optimise for</span>
-    <h2 id="goal-h">Pick what matters most to your family</h2>
-    <p class="muted">The school's guidance says to choose by interest and strength first. Where a destination or subject area does change the advice, it is listed here. The map above highlights the route that suits it.</p>
+    <span class="eyebrow">Step 1</span>
+    <h2 id="goal-h">What are you aiming for?</h2>
+    <p class="muted">Pick a place and a subject area, or neither. Goals never change the timetable: they mark the tracks that suit them and check where the lines lead.</p>
   </div>
-  <div class="goals" id="goals" role="group" aria-label="Goals"></div>
-  <div class="panel" id="goalPanel" aria-live="polite"></div>
+  <div class="goalpick" id="goalPick">
+    <div class="goals" id="gWhere" role="group"></div>
+    <div class="goals" id="gWhat" role="group"></div>
+  </div>
 </section>
 
 <!-- BUILDER -->
 <section data-view="goals" aria-labelledby="b-h">
   <div class="sec-head">
-    <span class="eyebrow" id="sampleFor">Sample timetable</span>
-    <h2 id="b-h">A sample Year 10–11 timetable for this goal</h2>
-    <p id="sampleWhy"></p>
-    <p class="muted">Slots not mentioned above are placeholders: choose what your child enjoys. Tap any track on the map to see what it keeps open or closes.</p>
+    <span class="eyebrow">Step 2</span>
+    <h2 id="b-h">Your timetable, and whether it gets there</h2>
+    <p class="muted">Tap any track on the map to switch it. The goal cards under the map check every change.</p>
     <p class="linknote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>The page link keeps every choice you make here. Use <b>Copy link</b> in the tab bar to send someone this exact timetable.</span></p>
   </div>
+  <div class="gbar">
   <div class="tabs" role="tablist">
     <button class="tab ta" role="tab" id="tabA" aria-selected="true" aria-controls="bA">Anglophone</button>
     <button class="tab tf" role="tab" id="tabF" aria-selected="false" aria-controls="bF">Francophone</button>
+  </div>
+  <p class="ghint" id="gHint" hidden></p>
+  <button type="button" class="apply" id="gApply"></button>
   </div>
 
   <div class="builder" id="bA" role="tabpanel" aria-labelledby="tabA">
@@ -678,7 +715,10 @@ const FRS=[
  ["Matu 10","Matu 10e"],["+ choose OS, coef-3","+ choix OS, coef. 3"],["Matu 11","Matu 11e"],["+ essay topic","+ sujet du travail"],["First exams","1ers examens"],["Aug–Sep","août–sept."],["Final Matu","Matu finale"],
  ["AFTER SCHOOL","APRÈS L'ÉCOLE"],["University or apprenticeship","Université ou apprentissage"],
  ["IGCSE → IB Swiss Maturité Ask the school","<span><i class=\"sw\" style=\"background:var(--ang)\"></i>IGCSE → IB</span> <span><i class=\"sw\" style=\"background:var(--fr)\"></i>Maturité suisse</span> <span><i class=\"sw\" style=\"background:repeating-linear-gradient(90deg,var(--ask) 0 5px,transparent 5px 9px)\"></i>À demander à l'école</span>"],
- ["What to optimise for","Ce qui compte pour vous"],["Pick what matters most to your family","Choisissez ce qui compte le plus pour votre famille"],
+ ["Step 1","Étape 1"],["Step 2","Étape 2"],["What are you aiming for?","Quel est votre objectif ?"],
+ ["Pick a place and a subject area, or neither","Choisissez un lieu et un domaine, ou aucun des deux. Les objectifs ne changent jamais l'horaire : ils marquent les voies qui leur conviennent et vérifient où mènent les lignes."],
+ ["Your timetable, and whether it gets there","Votre horaire, et s'il y mène"],
+ ["Tap any track on the map to switch it","Touchez une voie sur le plan pour la changer. Les cartes d'objectifs sous le plan vérifient chaque changement."],
  ["The school's guidance says to choose by interest and strength first","Selon l'orientation de l'école, il faut d'abord choisir selon les intérêts et les points forts. Quand une destination ou un domaine d'études change le conseil, c'est indiqué ici. Le plan des filières met en avant la filière qui convient."],
  ["A sample Year 10–11 timetable for this goal","Un exemple d'horaire de 10e–11e pour cet objectif"],
  ["Slots not mentioned above are placeholders","Les créneaux non mentionnés ci-dessus sont des exemples : choisissez ce que votre enfant aime. Touchez une voie sur le plan pour voir ce qu'elle garde ouvert ou ferme."],
@@ -852,7 +892,7 @@ const goalOf=g=>LANG==="fr"?{...g,...GOALS_FR[g.id]}:g;
 /* static text: each text block is looked up by its English wording, without spaces */
 const nospace=s=>s.replace(/\s+/g,"");
 const FRMAP=new Map(FRS.map(([k,v])=>[nospace(k),v]));
-const I18N_SKIP="script,style,form,#panel,#goalPanel,#resA,#resF,#goals,#sampleWhy,#sampleFor,#shareBox,#langAsk";
+const I18N_SKIP="script,style,form,#panel,#resA,#resF,#goalPick,#gHint,#gApply,#shareBox,#langAsk";
 const I18N_INLINE=new Set(["B","I","A","SPAN","SMALL","BR","EM","STRONG","CODE"]);
 const i18nBlocks=(()=>{const isB=el=>!el.closest(I18N_SKIP)&&el.textContent.trim()&&!["svg","g"].includes(el.tagName)&&[...el.children].every(c=>I18N_INLINE.has(c.tagName)&&!c.querySelector("svg"));
   return [...document.querySelectorAll("body *")].filter(el=>{if(!isB(el))return false;for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement)if(isB(p))return false;return true})})();
@@ -973,23 +1013,7 @@ const GOALS=[
   pts:["Double Science prepares well.","Second humanity or Extra PE (which becomes a full IGCSE) suit the free slot."],
   src:["pres9"]}
 ];
-const gWrap=document.getElementById("goals"),gPanel=document.getElementById("goalPanel");
-const paintGoals=()=>{gWrap.innerHTML=GOALS.map(g=>`<button class="goal" id="g-${g.id}" data-id="${g.id}" aria-pressed="false">${goalOf(g).label}</button>`).join("")};
-paintGoals();
-function showGoal(id){paintGoal(id);curGoal=id;loadSample(id);saveURL()}
-function paintGoal(id){
-  const g=goalOf(GOALS.find(x=>x.id===id));
-  gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
-  const leanTxt=g.lean===-1?L("Leans anglophone","Plutôt anglophone"):g.lean===1?L("Leans francophone","Plutôt francophone"):L("Either route works","Les deux filières conviennent");
-  gPanel.innerHTML=`<div class="panel-top"><div class="goalbar"><span class="eyebrow">${g.label}</span><button type="button" class="chg">${L("↑ Change","↑ Changer")}</button></div><h2>${g.head}</h2></div>
-   <div class="leanrow"><span class="muted">${L("Which route suits this goal?","Quelle filière pour cet objectif ?")}</span>
-    <div class="leanseg" role="img" aria-label="${leanTxt}"><span class="ls a${g.lean!==1?" on":""}">Anglophone</span><span class="ls f${g.lean!==-1?" on":""}">Francophone</span></div>
-    <span class="muted">${g.lean?L("a preference, not a requirement","une préférence, pas une obligation"):L("either works","les deux conviennent")}</span></div>
-   <ul class="items">${g.pts.map(p=>`<li>${p}</li>`).join("")}</ul>${srcLine(g.src)}`;
-  document.querySelectorAll(".lineA").forEach(el=>el.classList.toggle("dim",g.lean===1));
-  document.querySelectorAll(".lineF").forEach(el=>el.classList.toggle("dim",g.lean===-1));
-}
-/* on a phone the goal list fills the screen, so a tap glides down to the advice for that goal */
+/* on a phone, a goal tap glides down to the goal cards, and "↑ Change" glides back up */
 function glideTo(el){
   const to=el.getBoundingClientRect().top+scrollY-document.querySelector(".viewnav").offsetHeight-12,from=scrollY,d=to-from;
   if(Math.abs(d)<8)return;
@@ -998,8 +1022,201 @@ function glideTo(el){
   let stop=false;const cancel=()=>{stop=true};addEventListener("touchstart",cancel,{once:true,passive:true});addEventListener("wheel",cancel,{once:true,passive:true});
   (function step(now){if(stop)return;const p=Math.min(1,(now-t0)/dur);scrollTo(0,from+d*ease(p));if(p<1)requestAnimationFrame(step)})(t0);
 }
-gPanel.addEventListener("click",e=>{if(e.target.closest(".chg"))glideTo(gWrap)});
-gWrap.addEventListener("click",e=>{const b=e.target.closest(".goal");if(!b)return;showGoal(b.dataset.id);if(matchMedia("(max-width:640px)").matches)setTimeout(()=>glideTo(gPanel),120)});
+/* Goals (design E). A place and a subject area, each optional. Goals never change the timetable:
+   they mark the stations that suit them (◆) and each gets a card that checks the current choices.
+   Every check is drawn from the goal advice, sample reasons and timetable notes already on this page. */
+const WHERE=["ch","uk","na","eu"],WHAT=["med","sci","eng","arts","law","lang","biz","psy"];
+let curWhere="none",curWhat="none";
+const curGoals=()=>[curWhere,curWhat].filter(g=>g!=="none");
+const gName=id=>goalOf(GOALS.find(g=>g.id===id)).label;
+const SHORT={ch:["Swiss","Suisse"],uk:["UK","R.-U."],na:["US/CA","US/CA"],eu:["DE/IE/NL","DE/IE/NL"],med:["Med","Méd."],sci:["Science","Sciences"],
+  eng:["Eng","Ingé."],arts:["Arts","Arts"],law:["Law","Droit"],lang:["Lang","Langues"],biz:["Econ","Éco."],psy:["Psy","Psy"]};
+const rainbow=s=>{const a=[...s];return a.map((c,i)=>c===" "?" ":`<tspan class="rb${Math.round(i*5/Math.max(1,a.length-1))}">${escH(c)}</tspan>`).join("")};
+/* which stations each goal marks, as loop:option (see the loop keys in specsA/specsF) */
+const MARKS={ch:{a:["hl:fr","lang:de"],f:["l3:de"]},uk:{a:["hl:en"],f:["mtype:bil"]},na:{a:["hum:hist","free:other-hum"],f:["eng:6"]},
+  eu:{a:["lang:de"],f:["l3:de","mtype:bil"]},med:{a:["sci:double","maths:higher"]},sci:{a:["sci:triple","maths:higher"]},
+  eng:{a:["maths:higher","ac:ddd","free:ddd"]},arts:{a:["ac:art","ac:vap","ac:music","ac:theatre","ac:vid"],f:["art:va","art:mu"]},
+  law:{a:["hum:hist","free:other-hum"]},lang:{a:["lang:de","lang:es"]},biz:{a:["free:other-hum","lang:de","lang:es"]},psy:{a:["sci:double","free:pe","free:other-hum"]}};
+function marksFor(r,s){
+  const m=new Map();
+  curGoals().forEach(g=>((MARKS[g]||{})[r]||[]).forEach(k=>{
+    if(k==="free:other-hum"&&(g==="na"||g==="law")&&s.hum!=="geo")return; // the 2nd humanity is History only when Geography is the first
+    if(!m.has(k))m.set(k,[]);m.get(k).push(L(...SHORT[g]))}));
+  return m;
+}
+/* the checks: items are [kind,text]; ok ✓, tip ◆ (a suggestion), ck ! (worth checking), gap ✕ (door closed) */
+function goalCheck(id,r,s,x){
+  const it=[],fix=[];let later="";
+  const ok=t=>it.push(["ok",t]),tip=t=>it.push(["tip",t]),ck=t=>it.push(["ck",t]),gap=t=>it.push(["gap",t]);
+  const KEEP_DE=[L("Keep German","Garder l'allemand"),{lang:"de"}],KEEP_ES=[L("Keep Spanish","Garder l'espagnol"),{lang:"es"}],
+    DOUBLE=[L("Switch to Double Science","Passer aux sciences doubles"),{sci:"double"}],TAKE_DE=[L("Take German","Prendre l'allemand"),{l3:"de"}];
+  const Y10=L("the Specific Option and the coefficient-3 subject (middle of Year 10).","l'option spécifique et la matière à coefficient 3 (milieu de la 10e).");
+  if(r==="a"){
+    const acK=s.ac==="va"?(s.va==="igcse"?"art":"vap"):s.ac,frK=s.free==="va"?(s.va==="igcse"?"art":"vap"):s.free;
+    const hasHist=s.hum==="hist"||(s.hum==="geo"&&s.free==="other-hum"),kept=(x.lang==="de"||x.lang==="es")&&!x.noRoom,freeOpen=s.sci!=="triple"&&!kept;
+    const lName=x.lang==="es"?L("Spanish","L'espagnol"):L("German","L'allemand");
+    const noRoom=()=>{gap(L("<b>No room:</b> Triple Science uses the free slot the language needs.","<b>Pas de place :</b> la triple science prend le créneau libre dont la langue a besoin."));fix.push(DOUBLE)};
+    const single=()=>{gap(L("<b>Single Science</b> closes IB HL sciences.","<b>Les sciences simples</b> ferment les sciences HL à l'IB."));fix.push(DOUBLE)};
+    const maths=()=>s.maths==="foundation"
+      ?ck(L("<b>Foundation maths</b> normally leads to IB SL Maths AI only. Teachers place the tier: ask whether Higher is possible.","<b>Les maths Foundation</b> mènent en général seulement aux Maths AI SL à l'IB. Ce sont les profs qui placent : demandez si Higher est possible."))
+      :ok(L("<b>Higher or Further maths</b> keeps every IB maths level open.","<b>Maths Higher ou Further :</b> tous les niveaux de maths IB restent ouverts."));
+    const med=()=>s.sci==="single"?single():s.sci==="triple"
+      ?ok(L("<b>Triple Science</b> is fine if they love science. Universities don't see it as elite, and it is not required.","<b>La triple science</b> convient si la science le ou la passionne. Les universités ne la voient pas comme un plus, et elle n'est pas obligatoire."))
+      :ok(L("<b>Double Science</b> prepares for any HL science and for UCAT, ESAT and HPAT.","<b>Les sciences doubles</b> préparent à toutes les sciences HL et aux tests UCAT, ESAT et HPAT."));
+    const german=(why)=>{if(x.lang==="de"&&x.noRoom)noRoom();else if(x.lang==="de")ok(why);
+      else if(s.prior){ck(L("To study in German, or Swiss vet medicine, take <b>German</b> in Years 10–11 and on.","Pour étudier en allemand, ou la médecine vétérinaire en Suisse, poursuivre <b>l'allemand</b> en 10e–11e et après."));fix.push(KEEP_DE)}};
+    switch(id){
+      case "ch":
+        ck(L("The Maturité is the simplest route into Swiss universities. The IB works too, but only with the right subject, level and points mix.","La Maturité est la voie la plus simple vers les universités suisses. L'IB fonctionne aussi, mais seulement avec la bonne combinaison de matières, de niveaux et de points."));
+        if(s.hl==="fr")ok(L("<b>Humanity in French</b> builds French for Swiss universities.","<b>La science humaine en français</b> renforce le français pour les universités suisses."));
+        german(L("<b>German kept:</b> German-speaking Swiss universities and Swiss vet medicine stay open.","<b>Allemand poursuivi :</b> les universités alémaniques et la médecine vétérinaire en Suisse restent ouvertes."));
+        later=L("the IB subject, level and points mix (Year 11); those rules can change each January. Stay in the highest French group and take the DELF.","la combinaison de matières, niveaux et points IB (11e) ; ces règles peuvent changer chaque janvier. Rester dans le groupe de français le plus avancé et passer le DELF.");break;
+      case "uk":
+        ok(L("Both routes work. The IB is a little smoother.","Les deux filières fonctionnent. L'IB est un peu plus simple."));
+        ok(L(`<b>${x.n} IGCSEs available.</b> UK universities use IGCSE grades actively.`,`<b>${x.n} IGCSE possibles.</b> Les universités britanniques utilisent activement les notes d'IGCSE.`));
+        if(s.hl==="fr"){ck(L("<b>Humanity in French</b> has no IGCSE.","<b>La science humaine en français</b> n'a pas d'IGCSE."));fix.push([L("Take it in English","La suivre en anglais"),{humlang:"en"}])}
+        later=L("which IGCSEs to sit externally (Year 11). Plan to sit them.","les IGCSE à passer en externe (11e). Prévoyez de les passer.");break;
+      case "na":
+        ok(L("The IB fits US and Canadian timelines.","L'IB s'accorde avec le calendrier américain et canadien."));
+        if(hasHist)ok(L("<b>History</b> is in: some US state universities require it.","<b>L'histoire</b> est prise : certaines universités d'État américaines l'exigent."));
+        else{ck(L("<b>No History:</b> some US state universities require it.","<b>Pas d'histoire :</b> certaines universités d'État américaines l'exigent."));fix.push([L("Take History","Prendre l'histoire"),{hum:"hist"}])}
+        later=L("which IGCSEs to sit externally (Year 11). Canada values IGCSE grades highly: sit as many as possible.","les IGCSE à passer en externe (11e). Le Canada valorise beaucoup les notes d'IGCSE : en passer le plus possible.");break;
+      case "eu":
+        ok(L("IB results arrive in time for German and Irish public universities.","Les résultats de l'IB arrivent à temps pour les universités publiques allemandes et irlandaises."));
+        german(L("<b>German kept:</b> studying in German stays open.","<b>Allemand poursuivi :</b> étudier en allemand reste possible."));
+        if(s.sci==="single")single();
+        else ok(s.sci==="triple"?L("<b>Triple Science</b> is a strong base for Dutch medicine or natural sciences, which need three IB sciences.","<b>La triple science</b> est une bonne base pour la médecine ou les sciences naturelles aux Pays-Bas, qui demandent trois sciences IB.")
+          :L("<b>Double Science</b> is fine for Dutch medicine or natural sciences (three IB sciences, chosen later).","<b>Les sciences doubles</b> suffisent pour la médecine ou les sciences naturelles aux Pays-Bas (trois sciences IB, choisies plus tard)."));
+        later=L("Germany's strict IB subject rules (Year 11).","les règles strictes de l'Allemagne sur les matières IB (11e).");break;
+      case "med":med();maths();later=L("IB HL Biology + HL Chemistry + SL Maths AA (Year 11).","Biologie HL + Chimie HL + Maths AA SL à l'IB (11e).");break;
+      case "sci":
+        if(s.sci==="single")single();
+        else if(s.sci==="triple")ok(L("<b>Triple Science:</b> 9 hours a week and three separate IGCSEs. It uses up the free slot.","<b>Triple science :</b> 9 heures par semaine et trois IGCSE séparées. Elle prend le créneau libre."));
+        else{tip(L("<b>Triple Science</b> gives three separate IGCSEs. It suits a real interest, but isn't required for any IB subject or degree.","<b>La triple science</b> donne trois IGCSE séparées. Elle convient à un vrai intérêt, mais n'est requise pour aucune matière IB ni aucun diplôme."));fix.push([L("Switch to Triple","Passer en triple"),{sci:"triple"}])}
+        maths();later=L("IB HL sciences (Year 11).","les sciences HL à l'IB (11e).");break;
+      case "eng":
+        maths();
+        if(acK==="ddd"||frK==="ddd")ok(L("<b>Digital Design &amp; Development</b> is in: the counsellors' pick for computer science.","<b>Design et développement numérique</b> est pris : le choix des conseillers pour l'informatique."));
+        else{tip(L("For computer science, take <b>Digital Design &amp; Development</b> (unless they already code outside school).","Pour l'informatique, prendre <b>Design et développement numérique</b> (sauf s'il ou elle code déjà en dehors de l'école)."));
+          fix.push([L("Take Digital Design","Prendre Design numérique"),freeOpen?{free:"ddd"}:{ac:"ddd"}])}
+        later=L("IB HL Maths + HL Physics (Year 11).","Maths HL + Physique HL à l'IB (11e).");break;
+      case "arts":{const C=["art","vap","music","theatre","vid"];
+        if(C.includes(acK)||C.includes(frK))ok(L("<b>A creative subject</b> is in. Match it to the goal: Visual Arts for architecture, art or design; Music; Theatre for acting; Video &amp; Animation for film.","<b>Une matière créative</b> est prise. À accorder avec l'objectif : arts visuels pour l'architecture, l'art ou le design ; musique ; théâtre pour le jeu ; vidéo et animation pour le cinéma."));
+        else{tip(L("Take the creative subject that matches the goal: <b>Visual Arts, Music, Theatre or Video &amp; Animation</b>.","Prendre la matière créative qui correspond à l'objectif : <b>arts visuels, musique, théâtre ou vidéo et animation</b>."));fix.push([L("Take Visual Arts","Prendre arts visuels"),{ac:"va",va:"igcse"}])}
+        later=L("a portfolio. Swiss art schools want one, often with work experience. Swiss universities don't accept IB Arts subjects.","un portfolio. Les écoles d'art suisses en demandent un, souvent avec une expérience pratique. Les universités suisses n'acceptent pas les matières artistiques de l'IB.");break}
+      case "law":
+        if(hasHist)ok(L("<b>History</b> is in: the History department calls it 'essential' for law.","<b>L'histoire</b> est prise : le département d'histoire la dit « essentielle » pour le droit."));
+        else{tip(L("Take <b>History</b>: the History department calls it 'essential' for law.","Prendre <b>l'histoire</b> : le département d'histoire la dit « essentielle » pour le droit."));fix.push([L("Take History","Prendre l'histoire"),{hum:"hist"}])}
+        if(s.free==="other-hum"||kept)ok(L("<b>Both humanities, or an extra language:</b> the counsellors' suggestion.","<b>Les deux sciences humaines, ou une langue en plus :</b> la suggestion des conseillers."));
+        else if(freeOpen){tip(L("Use the free slot for the <b>second humanity</b>, or an extra language.","Utiliser le créneau libre pour la <b>deuxième science humaine</b>, ou une langue en plus."));fix.push([L("Add the second humanity","Ajouter la 2e science humaine"),{free:"other-hum"}])}
+        later=L("IB HL History and/or HL Language A in the language of the law degree (Year 11).","Histoire HL et/ou Langue A HL dans la langue des études de droit (11e).");break;
+      case "lang":
+        if(x.noRoom)noRoom();
+        else if(kept)ok(L(`<b>${lName} kept:</b> it allows an early SL exam at the end of Year 12.`,`<b>${lName} poursuivi :</b> un examen SL anticipé devient possible en fin de 12e.`));
+        else if(x.lang==="drop"){gap(L("<b>Dropping it:</b> they can't restart it as an IB beginner (ab initio), and would join Language B classes with students who have five years of it.","<b>L'arrêter :</b> impossible de la reprendre en débutant (ab initio) à l'IB ; il faudrait rejoindre des élèves de Langue B qui l'étudient depuis cinq ans."));fix.push(KEEP_DE,KEEP_ES)}
+        else ok(L("No German or Spanish since Year 7, so nothing to keep here.","Ni allemand ni espagnol depuis la 7e : rien à garder ici."));
+        later=L("Language A and B placement (Year 11).","le placement en Langue A et B (11e).");break;
+      case "biz":
+        ok(L("Nothing specific is needed in Year 9. Both humanities, or an extra language, suit economics.","Rien de particulier en 9e. Les deux sciences humaines, ou une langue en plus, conviennent à l'économie."));
+        if(s.maths==="foundation")maths();
+        later=L("Business and Economics start in Year 12. Top UK economics courses want HL Maths.","business et économie commencent en 12e. Les meilleurs cursus d'économie britanniques demandent les maths HL.");break;
+      case "psy":
+        if(s.sci==="single"){ck(L("<b>Single Science</b> closes IB HL sciences. Double Science prepares well.","<b>Les sciences simples</b> ferment les sciences HL à l'IB. Les sciences doubles préparent bien."));fix.push(DOUBLE)}
+        else ok(L("<b>Double or Triple Science</b> prepares well.","<b>Les sciences doubles ou triples</b> préparent bien."));
+        if(s.free==="other-hum"||s.free==="pe"||acK==="pe")ok(L("<b>A second humanity or Extra PE</b>: both suit.","<b>Deuxième science humaine ou sport en option :</b> les deux conviennent."));
+        else if(freeOpen){tip(L("A <b>second humanity or Extra PE</b> (a full IGCSE) suits the free slot.","Une <b>deuxième science humaine ou le sport en option</b> (une IGCSE complète) conviennent au créneau libre."));fix.push([L("Take Extra PE","Prendre le sport en option"),{free:"pe"}])}
+        later=L("IB subjects (Year 11).","les matières IB (11e).");break;
+    }
+  }else{
+    const de=s.l3==="de";
+    const german=(okT)=>{if(de)ok(okT);else{ck(L("<b>Italian:</b> check German isn't needed. It is for German-speaking Swiss universities and Swiss vet medicine.","<b>Italien :</b> vérifier que l'allemand n'est pas nécessaire. Il l'est pour les universités alémaniques et la médecine vétérinaire en Suisse."));fix.push(TAKE_DE)}};
+    const none=()=>ok(L("No Year 9 choice on this route closes it.","Aucun choix de 9e sur cette filière ne la ferme."));
+    switch(id){
+      case "ch":
+        ok(L("The Maturité guarantees a place at any Swiss university or polytechnic (medicine has extra residency and permit rules).","La Maturité garantit une place dans toute université ou école polytechnique suisse (la médecine a des règles de résidence et de permis en plus)."));
+        german(L("<b>German:</b> German-speaking Swiss universities and Swiss vet medicine stay open.","<b>Allemand :</b> les universités alémaniques et la médecine vétérinaire en Suisse restent ouvertes."));later=Y10;break;
+      case "uk":
+        ck(L("Both routes work, but UK offers for Maturité students are a bit higher than IB offers.","Les deux filières fonctionnent, mais les offres britanniques sont un peu plus exigeantes pour la Maturité que pour l'IB."));
+        ok(L("Year 12 exam grades do the job IGCSEs do for UK applications.","Les notes des examens de 12e jouent le rôle des IGCSE pour les candidatures britanniques."));
+        if(s.eng==="5")ck(L("<b>English as a Second Language:</b> English-speaking universities will need B2 English.","<b>Anglais langue seconde :</b> les universités anglophones demanderont un niveau B2."));
+        later=Y10;break;
+      case "na":
+        ck(L("Maturité results arrive too late for many US and Canadian universities, which means a gap year.","Les résultats de la Maturité arrivent trop tard pour beaucoup d'universités américaines et canadiennes : cela veut dire une année de césure."));
+        if(s.eng==="6")ok(L("<b>Top English group.</b>","<b>Groupe d'anglais le plus avancé.</b>"));else ck(L("Stay in the <b>top English group</b> if possible (placed by the Year 9 grade).","Rester si possible dans le <b>groupe d'anglais le plus avancé</b> (placement selon la note de 9e)."));
+        later=Y10;break;
+      case "eu":
+        ck(L("German and Irish public universities need results earlier than the Maturité provides, which means a gap year.","Les universités publiques allemandes et irlandaises demandent les résultats plus tôt que la Maturité ne les donne : cela veut dire une année de césure."));
+        german(L("<b>German:</b> studying in German stays open.","<b>Allemand :</b> étudier en allemand reste possible."));
+        later=L("the Specific Option and coefficient-3 subject (Year 10). Germany requires coefficient-3 Maths plus OS Biochemistry for science, engineering and medicine.","l'option spécifique et la matière à coefficient 3 (10e). L'Allemagne exige les maths en coefficient 3 et l'OS biochimie pour les sciences, l'ingénierie et la médecine.");break;
+      case "med":case "sci":
+        ok(L("Every Maturité student takes all three sciences.","Tous les élèves de Maturité suivent les trois sciences."));
+        later=L("OS Biochemistry and coefficient-3 Maths (Year 10). Germany wants both.","l'OS biochimie et les maths en coefficient 3 (10e). L'Allemagne demande les deux.");break;
+      case "eng":none();later=L("coefficient-3 Maths (Year 10).","les maths en coefficient 3 (10e).");break;
+      case "arts":
+        ok(s.art==="va"?L("<b>Visual Arts:</b> the one for History of Art degrees.","<b>Arts visuels :</b> le choix pour l'histoire de l'art.")
+          :L("<b>Music:</b> the one for Music degrees. It needs an instrument and private lessons.","<b>Musique :</b> le choix pour des études de musique. Il faut un instrument et des cours privés."));
+        later=L("a portfolio. Swiss art schools want one, often with work experience.","un portfolio. Les écoles d'art suisses en demandent un, souvent avec une expérience pratique.");break;
+      case "law":none();later=L("the Specific Option (Year 10); Economics &amp; Law is one of them.","l'option spécifique (10e) ; économie et droit en fait partie.");break;
+      case "lang":none();later=L("the coefficient-3 subject (Year 10): English, or German or Italian, are options.","la matière à coefficient 3 (10e) : l'anglais, ou l'allemand ou l'italien, en font partie.");break;
+      case "biz":ok(L("Nothing specific is needed in Year 9.","Rien de particulier en 9e."));later=L("OS Economics &amp; Law, chosen in Year 10.","l'OS économie et droit, choisie en 10e.");break;
+      case "psy":none();later=L("the Specific Option (Year 10).","l'option spécifique (10e).");break;
+    }
+  }
+  return {it,fix,later};
+}
+const G_RANK={tip:0,ok:1,ck:2,gap:3};
+function goalStatus(c){const w=Math.max(0,...c.it.map(([k])=>G_RANK[k]));
+  return w===3?["gap",L("Door closed","Porte fermée")]:w===2?["ck",L("Worth checking","À vérifier")]:["ok",L("On track","En bonne voie")]}
+function goalCards(r,s,x){
+  const gs=curGoals();
+  if(!gs.length)return `<p class="gnone">${L("Pick a place or a subject area above, and each gets a card here that checks this timetable against it.","Choisissez un lieu ou un domaine ci-dessus : chacun aura ici une carte qui vérifie cet horaire.")}</p>`;
+  return `<div class="gc-head"><span class="tm-k">${L("Your goals","Vos objectifs")}</span><button type="button" class="chg">${L("↑ Change","↑ Changer")}</button></div><div class="gcards">${gs.map(id=>{
+    const c=goalCheck(id,r,s,x),st=goalStatus(c),g=GOALS.find(z=>z.id===id);
+    return `<div class="gcard"><h3><span><span class="gem">◆</span> ${gName(id)}</span><span class="gst ${st[0]}">${st[1]}</span></h3>
+     <ul>${c.it.map(([k,t])=>`<li class="${k}"><i aria-hidden="true">${{ok:"✓",tip:"◆",ck:"!",gap:"✕"}[k]}</i><span>${t}</span></li>`).join("")}</ul>
+     ${c.fix.length?`<div class="gfixes">${c.fix.map(([l,o])=>`<button type="button" class="gfix" data-set="${escH(JSON.stringify(o))}">${l}</button>`).join("")}</div>`:""}
+     ${c.later?`<p class="glater"><b>${L("Decided later:","Décidé plus tard :")}</b> ${c.later}</p>`:""}${srcLine(g.src)}</div>`}).join("")}</div>`;
+}
+/* step 1: the two rows of goal chips; step 2's bar: the route hint and the suggested-timetable button */
+const gWhere=document.getElementById("gWhere"),gWhat=document.getElementById("gWhat"),gHint=document.getElementById("gHint"),gApply=document.getElementById("gApply");
+function paintGoals(){
+  const chip=(grp,id,label)=>`<button type="button" class="goal${id==="none"?" none":""}" data-grp="${grp}" data-id="${id}" aria-pressed="${(grp==="where"?curWhere:curWhat)===id}">${label}</button>`;
+  gWhere.innerHTML=`<span class="gp-lab">${L("Where","Où")}</span>`+chip("where","none",L("Not sure yet","Pas encore sûr"))+WHERE.map(id=>chip("where",id,gName(id))).join("");
+  gWhat.innerHTML=`<span class="gp-lab">${L("What","Quoi")}</span>`+chip("what","none",gName("undecided"))+WHAT.map(id=>chip("what",id,gName(id))).join("");
+  gWhere.setAttribute("aria-label",L("Where","Où"));gWhat.setAttribute("aria-label",L("What","Quoi"));
+  const w=curWhere!=="none"?goalOf(GOALS.find(g=>g.id===curWhere)):null;
+  gHint.innerHTML=w?`<b class="gem">◆ ${w.label}:</b> ${w.head}`:"";gHint.hidden=!w;
+  const gs=curGoals();
+  gApply.textContent=gs.length?L("Use the suggested timetable for ","Utiliser l'horaire suggéré pour ")+gs.map(gName).join(" + "):L("Use the suggested starting timetable","Utiliser l'horaire de départ suggéré");
+  // the overview map dims the route a place leans away from
+  document.querySelectorAll(".lineA").forEach(el=>el.classList.toggle("dim",!!w&&w.lean===1));
+  document.querySelectorAll(".lineF").forEach(el=>el.classList.toggle("dim",!!w&&w.lean===-1));
+}
+function setGoal(grp,id){if(grp==="where")curWhere=id;else curWhat=id;paintGoals();renderA();renderF();saveURL()}
+/* the suggested timetable: the subject's sample, plus what the place needs where the subject doesn't care */
+const G_NEEDS={med:["sci"],sci:["sci","free"],eng:["free","ac","va"],arts:["ac","va","free"],law:["hum","free"],lang:["free","humlang","ac"],biz:[],psy:["free","ac","va"]};
+const G_PLACE={ch:{humlang:"fr",free:"german"},uk:{humlang:"en"},na:{hum:"hist"},eu:{free:"german"}};
+function suggestion(){
+  const w=curWhere!=="none"?curWhere:null,t=curWhat!=="none"?curWhat:null;
+  const a={...SAMPLE[t||w||"undecided"].a};
+  if(t&&w)Object.entries(G_PLACE[w]).forEach(([k,v])=>{if(!G_NEEDS[t].includes(k))a[k]=v});
+  if(/german|spanish/.test(a.free)&&(!document.getElementById("priorLang").checked||a.sci==="triple"))a.free="other-hum"; // only a language they already take
+  const f={...SAMPLE[w||t||"undecided"].f};if(t&&w)f.art=SAMPLE[t].f.art;
+  return {a,f};
+}
+function applySuggestion(){
+  const {a,f}=suggestion();
+  const set=(fm,n,v)=>{const el=fm.querySelector(`input[name="${n}"][value="${v}"]`);if(el){el.disabled=false;el.checked=true}};
+  ["sci","hum","humlang","ac"].forEach(k=>set(fA,k,a[k]));if(a.va)set(fA,"va",a.va);set(fA,"free",a.free);
+  wantLang=a.free==="german"?"de":a.free==="spanish"?"es":null;
+  renderA();set(fF,"mtype",f.mtype);set(fF,"l3",f.l3);set(fF,"art",f.art);renderF();saveURL();
+}
+gApply.addEventListener("click",applySuggestion);
+document.getElementById("goalPick").addEventListener("click",e=>{const b=e.target.closest(".goal");if(!b)return;
+  const grp=b.dataset.grp;setGoal(grp,b.dataset.id);
+  // phone: once a subject is picked (or a place after one), glide down to the goal cards
+  if(matchMedia("(max-width:640px)").matches&&b.dataset.id!=="none"&&(grp==="what"||curWhat!=="none")){
+    const gc=document.querySelector(`#${tabF.getAttribute("aria-selected")==="true"?"resF":"resA"} .gc-head`);if(gc)setTimeout(()=>glideTo(gc),120)}});
 
 /* Anglophone builder */
 const AC=[["ddd","Digital Design &amp; Development"],["va","Visual Arts"],["music","Music"],["theatre","Theatre"],["vid","Video &amp; Animation"],["pe","Extra PE"]];
@@ -1134,24 +1351,24 @@ function specsA(s){
     :["info",L("Nothing to decide here.","Rien à décider ici.")];
   const specs=[
     {color:LC.sci,status:s.sci==="single"?"closed":"open",term:L("HL sciences","Sciences HL"),cons:sciC,loops:[
-      {name:L("Science","Sciences"),cur:s.sci,x:[300,500],opts:[["double",L("Double award","Double (2 IGCSE)"),{sci:"double"}],["triple",L("Triple award","Triple (3 IGCSE)"),{sci:"triple"}],["single",L("Single + support","Simple + soutien"),{sci:"single"}]]}]},
+      {key:"sci",name:L("Science","Sciences"),cur:s.sci,x:[300,500],opts:[["double",L("Double award","Double (2 IGCSE)"),{sci:"double"}],["triple",L("Triple award","Triple (3 IGCSE)"),{sci:"triple"}],["single",L("Single + support","Simple + soutien"),{sci:"single"}]]}]},
     {color:LC.maths,status:s.maths==="foundation"?"closed":"open",term:s.maths==="foundation"?L("HL Maths","Maths HL"):L("Every IB maths level","Tous les niveaux de maths IB"),cons:mC,loops:[
-      {name:L("Maths tier · teachers place","Niveau de maths · choix des profs"),cur:s.maths,x:[300,500],opts:[["higher",L("Higher","Higher"),{maths:"higher"}],["further",L("Further","Further"),{maths:"further"}],["foundation",L("Foundation","Foundation"),{maths:"foundation"}]]}]},
+      {key:"maths",name:L("Maths tier · teachers place","Niveau de maths · choix des profs"),cur:s.maths,x:[300,500],opts:[["higher",L("Higher","Higher"),{maths:"higher"}],["further",L("Further","Further"),{maths:"further"}],["foundation",L("Foundation","Foundation"),{maths:"foundation"}]]}]},
     {color:LC.lang,status:lang==="none"?"none":carry&&!noRoom?"open":"closed",term:lang==="drop"?L("Restart as IB beginner","Reprendre en débutant à l'IB"):L("IB Language B","Langue B IB"),statusText:noRoom?L("Closed: no room","Fermé : pas de place"):"",cons:lC,loops:[
-      {name:L("German or Spanish since Year 7?","Allemand ou espagnol depuis la 7e ?"),cur:lang,x:[300,500],opts:[["none",L("Neither","Ni l'un ni l'autre"),{lang:"none"}],["de",L("Keep German","Garder l'allemand"),{lang:"de"}],["es",L("Keep Spanish","Garder l'espagnol"),{lang:"es"}],["drop",L("Drop it","L'arrêter"),{lang:"drop"}]]}]},
+      {key:"lang",name:L("German or Spanish since Year 7?","Allemand ou espagnol depuis la 7e ?"),cur:lang,x:[300,500],opts:[["none",L("Neither","Ni l'un ni l'autre"),{lang:"none"}],["de",L("Keep German","Garder l'allemand"),{lang:"de"}],["es",L("Keep Spanish","Garder l'espagnol"),{lang:"es"}],["drop",L("Drop it","L'arrêter"),{lang:"drop"}]]}]},
     {color:LC.hum,status:"open",term:L("IB Geography and History","Géographie et histoire IB"),taste:true,loops:[
-      {name:L("Humanity","Sciences humaines"),cur:s.hum,x:[300,530],opts:[["geo",L("Geography","Géographie"),{hum:"geo"}],["hist",L("History","Histoire"),{hum:"hist"},false,L("→ US state unis","→ univ. d'État US")]]},
-      {name:L("Taught in","Enseignée en"),cur:s.hl,x:[560,740],opts:[["en",L("English","anglais"),{humlang:"en"},false,"IGCSE"],["fr",L("French","français"),{humlang:"fr"},false,L("no IGCSE","sans IGCSE")]]}]},
+      {key:"hum",name:L("Humanity","Sciences humaines"),cur:s.hum,x:[300,530],opts:[["geo",L("Geography","Géographie"),{hum:"geo"}],["hist",L("History","Histoire"),{hum:"hist"},false,L("→ US state unis","→ univ. d'État US")]]},
+      {key:"hl",name:L("Taught in","Enseignée en"),cur:s.hl,x:[560,740],opts:[["en",L("English","anglais"),{humlang:"en"},false,"IGCSE"],["fr",L("French","français"),{humlang:"fr"},false,L("no IGCSE","sans IGCSE")]]}]},
     {color:LC.art,status:"open",term:L("Every other IB subject","Toutes les autres matières IB"),taste:true,loops:[
-      {name:L("Activity & Creativity","Activité et créativité"),cur:acK,x:[300,620],opts:SH.map(([k,l,t])=>[k,l,setAC(k),false,t])},
-      {name:L("Free slot","Créneau libre"),cur:frK,x:[650,1000],lock:freeLock,opts:[["other-hum",`${other} ${L("(2nd humanity)","(2e science humaine)")}`,{free:"other-hum"}],["mt",L("Mother tongue","Langue maternelle"),{free:"mt"},false,L("private, paid","privé, payant")]]
+      {key:"ac",name:L("Activity & Creativity","Activité et créativité"),cur:acK,x:[300,620],opts:SH.map(([k,l,t])=>[k,l,setAC(k),false,t])},
+      {key:"free",name:L("Free slot","Créneau libre"),cur:frK,x:[650,1000],lock:freeLock,opts:[["other-hum",`${other} ${L("(2nd humanity)","(2e science humaine)")}`,{free:"other-hum"}],["mt",L("Mother tongue","Langue maternelle"),{free:"mt"},false,L("private, paid","privé, payant")]]
         .concat(SH.map(([k,l,t])=>{const off=k===acK||vaTaken(k);return[k,k===acK?`${l} ${L("(in the arts slot)","(déjà en arts)")}`:l,setFree(k),off,t]}))}]}
   ];
   const closed=[];if(s.sci==="single")closed.push(L("IB HL sciences","sciences HL à l'IB"));if(s.maths==="foundation")closed.push(L("IB HL Maths","maths HL à l'IB"));
   if(lang==="drop")closed.push(L("restarting the language as an IB beginner","reprendre la langue en débutant à l'IB"));if(noRoom)closed.push(L("IB Language B","Langue B IB"));
   const check=[L("Swiss universities: IB subject rules, decided at IB","Universités suisses : règles de matières IB, décidées à l'IB")];
   if(s.hum!=="hist"&&s.free!=="other-hum")check.push(L("no History, for US state universities that want it","pas d'histoire, pour les universités d'État US qui l'exigent"));
-  return {specs,title:L("Three choices that keep doors open","Trois choix qui gardent des portes ouvertes"),closed,check,end:L("AT IB, YEARS 12–13","À L'IB, 12e–13e"),
+  return {specs,lang,noRoom,title:L("Three choices that keep doors open","Trois choix qui gardent des portes ouvertes"),closed,check,end:L("AT IB, YEARS 12–13","À L'IB, 12e–13e"),
     hints:[L("History is the humanity counsellors suggest for US state universities that require it.","L'histoire est la science humaine conseillée pour les universités d'État américaines qui l'exigent."),
       L("Digital Design & Development is the counsellors' pick for computer science.","Le design et développement numérique est le choix des conseillers pour l'informatique."),
       L("Music is fine now, but IB Music (chosen later) isn't accepted by Swiss universities.","La musique convient maintenant, mais la musique IB (choisie plus tard) n'est pas acceptée par les universités suisses.")]};
@@ -1164,13 +1381,13 @@ function specsF(s){
     "5":["warn",L("English as a Second Language. English-speaking universities will need B2 English.","Anglais langue seconde. Les universités anglophones demanderont un niveau B2.")]}[s.eng];
   const specs=[
     {color:LC.sci,status:s.l3==="de"?"open":"check",term:L("German-speaking Swiss unis","Universités alémaniques"),cons:lC,loops:[
-      {name:L("2nd national language","2e langue nationale"),cur:s.l3,x:[300,560],opts:[["de",L("German","Allemand"),{l3:"de"}],["it",L("Italian","Italien"),{l3:"it"},false,L("→ Ticino, Italian unis","→ Tessin, universités italiennes")]]}]},
+      {key:"l3",name:L("2nd national language","2e langue nationale"),cur:s.l3,x:[300,560],opts:[["de",L("German","Allemand"),{l3:"de"}],["it",L("Italian","Italien"),{l3:"it"},false,L("→ Ticino, Italian unis","→ Tessin, universités italiennes")]]}]},
     {color:LC.maths,status:s.eng==="5"?"check":"open",term:L("English-speaking unis","Universités anglophones"),cons:eC,loops:[
-      {name:L("English class · set by Year 9 grade","Classe d'anglais · selon la note de 9e"),cur:s.eng,x:[300,580],opts:[["6",L("First Language (6 or above)","Langue première (6 ou plus)"),{eng:"6"}],["55",L("First or Second (5.5)","Première ou seconde (5,5)"),{eng:"55"}],["5",L("Second Language (5 or below)","Langue seconde (5 ou moins)"),{eng:"5"}]]}]},
+      {key:"eng",name:L("English class · set by Year 9 grade","Classe d'anglais · selon la note de 9e"),cur:s.eng,x:[300,580],opts:[["6",L("First Language (6 or above)","Langue première (6 ou plus)"),{eng:"6"}],["55",L("First or Second (5.5)","Première ou seconde (5,5)"),{eng:"55"}],["5",L("Second Language (5 or below)","Langue seconde (5 ou moins)"),{eng:"5"}]]}]},
     {color:LC.hum,status:"open",term:s.mtype==="bil"?L("History & Geography in English","Histoire et géographie en anglais"):L("All in French","Tout en français"),taste:true,loops:[
-      {name:L("Type of Maturité","Type de Maturité"),cur:s.mtype,x:[300,640],opts:[["std",L("Standard (all in French)","Standard (tout en français)"),{mtype:"std"}],["bil",L("Bilingual","Bilingue"),{mtype:"bil"},false,L("ask who can take it","conditions : demander")]]}]},
+      {key:"mtype",name:L("Type of Maturité","Type de Maturité"),cur:s.mtype,x:[300,640],opts:[["std",L("Standard (all in French)","Standard (tout en français)"),{mtype:"std"}],["bil",L("Bilingual","Bilingue"),{mtype:"bil"},false,L("ask who can take it","conditions : demander")]]}]},
     {color:LC.art,status:"open",term:L("Part 1 Maturité exams","Maturité, partie 1"),statusText:L("End of Year 12","Fin de la 12e"),stc:"var(--muted)",taste:true,loops:[
-      {name:L("Arts","Arts"),cur:s.art,x:[300,560],opts:[["va",L("Visual Arts","Arts visuels"),{art:"va"},false,L("→ History of Art","→ histoire de l'art")],["mu",L("Music","Musique"),{art:"mu"},false,L("→ Music degree","→ études de musique")]]}]},
+      {key:"art",name:L("Arts","Arts"),cur:s.art,x:[300,560],opts:[["va",L("Visual Arts","Arts visuels"),{art:"va"},false,L("→ History of Art","→ histoire de l'art")],["mu",L("Music","Musique"),{art:"mu"},false,L("→ Music degree","→ études de musique")]]}]},
     {color:LC.later,status:"later",term:L("Chosen in Year 10","Choisis en 10e"),statusText:L("Not yet","Pas encore"),stc:"var(--muted)",later:true,loops:[
       {name:L("Specific Option (OS)","Option spécifique (OS)"),x:[300,620],opts:[["bio",L("Biochemistry","Biochimie"),null,false,L("→ science, medicine","→ sciences, médecine")],["eco",L("Economics & Law","Économie et droit"),null,false,L("→ economics, law","→ économie, droit")],["vis",L("Visual Arts","Arts visuels"),null,false,L("→ arts","→ arts")]]},
       {name:L("Coefficient 3","Coefficient 3"),x:[650,930],opts:[["m",L("Maths","Maths"),null,false,L("→ maths, sciences, CS","→ maths, sciences, info")],["e",L("English","Anglais"),null],["l",L("German or Italian","Allemand ou italien"),null]]}]}
@@ -1181,7 +1398,7 @@ function specsF(s){
       L("Bilingual means History and Geography in English. Who can take it isn't published: ask the school.","Bilingue veut dire histoire et géographie en anglais. Les conditions d'accès ne sont pas publiées : demandez à l'école."),
       L("Results come in August–September of Year 13: a gap year for German and Irish public universities and many US and Canadian ones.","Les résultats arrivent en août–septembre de la 13e : une année de césure pour les universités publiques allemandes et irlandaises et beaucoup d'universités américaines et canadiennes.")]};
 }
-function drawMap(specs,V,endTitle){
+function drawMap(specs,V,endTitle,marks){
   const TX=1090,GAP=28,PG=18,E=30,W=38+E,n=specs.length,out=[],top=[];
   // desktop: each junction gets a longer, gentler S-bend at both ends
   if(!V)specs=specs.map(l=>({...l,loops:l.loops.map((lp,k)=>({...lp,x:[lp.x[0]-60+2*E*k,lp.x[1]-60+2*E*(k+1)]}))}));
@@ -1232,7 +1449,9 @@ function drawMap(specs,V,endTitle){
         tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-12;hw=240;hh=24}
       top.push(`<circle cx="${dx}" cy="${dy}" r="${on?6:4}" style="fill:var(--surface);stroke:${on?l.color:off?"var(--rule)":tintC(l.color,55)}" stroke-width="${on?3:2}"/>`);
       const tg=!off&&o[4]?`<tspan dx="6" font-size="11" font-weight="600" style="fill:${l.color}">${escH(o[4])}</tspan>`:"";
-      top.push(`<text x="${tx}" y="${ty}" font-size="11.5" font-weight="${on?800:500}" style="fill:${on?"var(--ink)":"var(--muted)"}${off?";opacity:.55":""}" ${halo}>${escH(o[1])}${tg}</text>`);
+      const gm=!off&&marks&&lp.key?marks.get(lp.key+":"+o[0]):null;
+      const gt=gm?`<tspan dx="8" font-size="11" font-weight="800">${rainbow("◆ "+gm.join(" ◆ "))}</tspan>`:"";
+      top.push(`<text x="${tx}" y="${ty}" font-size="11.5" font-weight="${on?800:500}" style="fill:${on?"var(--ink)":"var(--muted)"}${off?";opacity:.55":""}" ${halo}>${escH(o[1])}${tg}${gt}</text>`);
       if(!dead)top.push(`<rect class="tm-hit" x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" tabindex="0" role="button" aria-label="${escH(lp.name+": "+o[1])}" data-set="${escH(JSON.stringify(o[2]))}"/>`);
     });
   });
@@ -1276,7 +1495,7 @@ function tmCard(id,m,sum){
    <div class="tm-sum" role="status">${sum}</div>
    <div class="tm-head"><h3>${m.title}</h3><p class="muted">${L("They sit on the first coloured lines. The blue and pink lines are taste: every side track rejoins. Tap any track to switch.","Ils sont sur les premières lignes de couleur. Les lignes bleue et rose sont affaire de goût : chaque voie latérale rejoint la ligne. Touchez une voie pour changer.")}</p>
    <p class="tm-legend">${L("Solid line: open · Dashed: worth checking or decided later · Grey: closed","Trait plein : ouvert · Pointillé : à vérifier ou décidé plus tard · Gris : fermé")}</p></div>
-   ${drawMap(m.specs,tmNarrow(),m.end)}
+   ${drawMap(m.specs,tmNarrow(),m.end,m.marks)}
    <ul class="tm-hints">${m.hints.map(h=>`<li>${h}</li>`).join("")}</ul></div>`;
 }
 function tmSum(first,firstLbl,m){
@@ -1288,13 +1507,13 @@ function tmDetails(N,src){
   return `<div class="tm-more"><h3>${L("Every note on this timetable","Toutes les notes sur cet horaire")} (${N.length})</h3><ul class="gtk">${N.map(([,t])=>`<li>${t}</li>`).join("")}</ul>${src}</div>`;
 }
 function viewA(s,n,N,src){
-  const m=specsA(s);
-  document.getElementById("resA").innerHTML=tmCard("resA",m,tmSum(n,L("IGCSEs available","IGCSE possibles"),m))+tmDetails(N,src);
+  const m=specsA(s);m.marks=marksFor("a",s);
+  document.getElementById("resA").innerHTML=tmCard("resA",m,tmSum(n,L("IGCSEs available","IGCSE possibles"),m))+goalCards("a",s,{lang:m.lang,noRoom:m.noRoom,n})+tmDetails(N,src);
 }
 function viewF(s,N,src){
-  const m=specsF(s);
+  const m=specsF(s);m.marks=marksFor("f",s);
   const cls={"6":L("English First Language","Anglais langue première"),"55":L("English First or Second Language","Anglais langue première ou seconde"),"5":L("English as a Second Language","Anglais langue seconde")}[s.eng];
-  document.getElementById("resF").innerHTML=tmCard("resF",m,tmSum(4,L("years, one programme","ans, un seul programme"),m)+`<div><span class="tm-k">${L("English class","Classe d'anglais")}</span><span>${cls}</span></div>`)+tmDetails(N,src);
+  document.getElementById("resF").innerHTML=tmCard("resF",m,tmSum(4,L("years, one programme","ans, un seul programme"),m)+`<div><span class="tm-k">${L("English class","Classe d'anglais")}</span><span>${cls}</span></div>`)+goalCards("f",s,{})+tmDetails(N,src);
 }
 /* taps on the map set the hidden form */
 function tmApply(id,o){
@@ -1314,7 +1533,9 @@ function tmApply(id,o){
   saveURL();
 }
 ["resA","resF"].forEach(id=>{const el=document.getElementById(id);
-  const fire=t=>{const r=t.closest(".tm-hit");if(!r)return;tmApply(id,JSON.parse(r.dataset.set));
+  const fire=t=>{const gf=t.closest(".gfix");if(gf){tmApply(id,JSON.parse(gf.dataset.set));return}
+    if(t.closest(".chg")){glideTo(document.getElementById("goalPick"));return}
+    const r=t.closest(".tm-hit");if(!r)return;tmApply(id,JSON.parse(r.dataset.set));
     const again=el.querySelector(`.tm-hit[aria-label="${CSS.escape(r.getAttribute("aria-label"))}"]`);if(again)again.focus({preventScroll:true})};
   el.addEventListener("click",e=>fire(e.target));
   el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".tm-hit")){e.preventDefault();fire(e.target)}});
@@ -1341,8 +1562,7 @@ function askLang(want){
 }
 tabA.onclick=()=>{setTab("a");askLang("en")};tabF.onclick=()=>{setTab("f");askLang("fr")};
 function setLang(l){
-  LANG=l;applyStatic();paintGoals();paintGoal(curGoal);gWrap.querySelectorAll(".goal").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===curGoal));
-  paintSample(curGoal);showStation(curStation,false);renderA();renderF();saveURL();setNavH();
+  LANG=l;applyStatic();paintGoals();showStation(curStation,false);renderA();renderF();saveURL();setNavH();
 }
 document.getElementById("langSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});
 
@@ -1413,12 +1633,6 @@ function loadSample(id){
   set(fA,"free",s.a.free);renderA();
   set(fF,"mtype",s.f.mtype);set(fF,"l3",s.f.l3);set(fF,"art",s.f.art);renderF();
   setTab(g.lean===1?"f":"a");
-  paintSample(id);
-}
-function paintSample(id){
-  const s=SAMPLE[id],g=goalOf(GOALS.find(x=>x.id===id));if(!s)return;
-  document.getElementById("sampleFor").textContent=L("Sample timetable · ","Exemple d'horaire · ")+g.label;
-  document.getElementById("sampleWhy").innerHTML=L(s.why,SAMPLE_FR[id]);
 }
 
 /* shareable links: the tab is the #hash; the station, goal and every timetable choice are packed into ?s=.
@@ -1437,11 +1651,13 @@ const CODEC={"1":[
   ["mtype",["std","bil"]],["l3",["de","it"]],["art",["va","mu"]],["eng",["6","55","5"]],
   ["prior",["0","1"]],["route",["a","f"]]
 ]};
+/* version 2 (design E): "goal" becomes two fields, a place and a subject. Frozen from here on too. */
+CODEC["2"]=CODEC["1"].flatMap(([k,o])=>k==="goal"?[["where",["none","ch","uk","na","eu"]],["what",["none","med","sci","eng","arts","law","lang","biz","psy"]]]:[[k,o]]);
 const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",CODE_LEN=5;
 function encodeState(o){
-  let n=0;for(const [k,opts] of CODEC["1"])n=n*opts.length+Math.max(0,opts.indexOf(o[k]));
+  let n=0;for(const [k,opts] of CODEC["2"])n=n*opts.length+Math.max(0,opts.indexOf(o[k]));
   let s="";for(let i=0;i<CODE_LEN;i++){s=B64[n%64]+s;n=Math.floor(n/64)}
-  return "1"+s;
+  return "2"+s;
 }
 function decodeState(str){
   const fields=str&&CODEC[str[0]];
@@ -1451,7 +1667,7 @@ function decodeState(str){
   for(let i=fields.length-1;i>=0;i--){const [k,opts]=fields[i];o[k]=opts[n%opts.length];n=Math.floor(n/opts.length)}
   return n===0?o:null; // leftover means the code is out of range
 }
-var urlReady=false,curStation="y9",curGoal="undecided";
+var urlReady=false,curStation="y9";
 const FA=["sci","hum","humlang","ac","va","free","maths"],FF=["mtype","l3","art","eng"];
 function formState(){
   const o={};FA.forEach(n=>o[n]=val(fA,n));FF.forEach(n=>o[n]=val(fF,n));
@@ -1461,14 +1677,20 @@ function formState(){
 }
 function saveURL(){
   if(!urlReady)return;
-  const code=encodeState({...formState(),station:curStation,goal:curGoal});
+  const code=encodeState({...formState(),station:curStation,where:curWhere,what:curWhat});
   try{const th=document.documentElement.dataset.theme;history.replaceState(history.state,"","?s="+code+"&lang="+LANG+(th?"&theme="+th:"")+location.hash)}catch(_){}
 }
 function loadURL(){
   const q=new URLSearchParams(location.search);
   // ?s=<code>; older links spelled each choice out (?station=…&goal=…&sci=…), so those still load too
   const p=decodeState(q.get("s"))||Object.fromEntries(q);
-  const goal=p.goal;showGoal(GOALS.some(g=>g.id===goal)?goal:"undecided");
+  // a v1 or older link has one goal: a place becomes the Where, a subject the What
+  const goal=GOALS.some(g=>g.id===p.goal)?p.goal:"undecided";
+  curWhere=WHERE.includes(p.where)?p.where:WHERE.includes(goal)?goal:"none";
+  curWhat=WHAT.includes(p.what)?p.what:WHAT.includes(goal)?goal:"none";
+  paintGoals();
+  // older links start from their goal's sample (a bare link from "No idea yet"); every value the link carries then overrides it
+  loadSample(p.where||p.what?"undecided":goal);
   const set=(f,n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${CSS.escape(v)}"]`);if(el){el.disabled=false;el.checked=true}};
   FA.forEach(n=>p[n]!=null&&set(fA,n,p[n]));FF.forEach(n=>p[n]!=null&&set(fF,n,p[n]));
   if(p.prior!=null)document.getElementById("priorLang").checked=p.prior==="1";
