@@ -1,6 +1,6 @@
-# La Châtaigneraie Year 9 route map
+# La Châtaigneraie route map: Years 10 to 13
 
-An unofficial, parent-made guide to the Year 9 options choice at La Châtaigneraie (Ecolint). It replaces the school's [options site](https://sites.google.com/ecolint.ch/cha-sec-options/home), which spreads the same information across 55 pages and about 60 documents, with one interactive page.
+An unofficial, parent-made guide to the options choice made in Year 9, and where it leads through Years 10–11 and 12–13, at La Châtaigneraie (Ecolint). It replaces the school's [options site](https://sites.google.com/ecolint.ch/cha-sec-options/home), which spreads the same information across 55 pages and about 60 documents, with one interactive page.
 
 Live page: https://onlyjsmith.github.io/cha-options/
 
