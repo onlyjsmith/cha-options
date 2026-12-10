@@ -37,11 +37,13 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 h1{font-size:clamp(1.6rem,3.2vw,1.95rem);font-weight:800;letter-spacing:-.015em}
 h2{font-size:1.35rem;font-weight:800}
 h3{font-size:1.02rem;font-weight:700}
+h1.h2{font-size:1.35rem;letter-spacing:0}
 p{margin:0}
 a{color:var(--ang)}
 .eyebrow{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.74rem;color:var(--muted)}
 .lede{max-width:66ch;font-size:1.03rem}
 .muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .mono{font-family:var(--f-mono);font-size:.82em}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
@@ -311,7 +313,7 @@ legend small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-s
 .tm-legend{font-size:.8rem;color:var(--muted)}
 .tm-svg{display:block;width:100%;height:auto}
 .tm-svg text{font-family:var(--f-body)}
-.tm-hit{cursor:pointer;outline:none}
+.tm-hit{cursor:pointer;outline:none}.tm-hit.tm-still{cursor:default}
 .tm-hit:focus-visible{stroke:var(--focus);stroke-width:2}
 .tm-hints{margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--rule);display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
 .tm-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 28px;align-items:start;margin:-16px -18px 4px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0}
@@ -362,6 +364,7 @@ img{max-width:100%}
   <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
 
+<main id="main" style="display:contents">
 <section data-view="overview" aria-labelledby="ov-h">
   <div class="sec-head hero">
     <span class="eyebrow">Options chosen in Year 9 · Years 10–11, then 12–13 · from September 2027</span>
@@ -390,7 +393,7 @@ img{max-width:100%}
 <section data-view="map" aria-labelledby="map-h">
   <div class="sec-head">
     <span class="eyebrow">2 · The years ahead</span>
-    <h2 id="map-h">Tap any station to see what is decided there</h2>
+    <h1 id="map-h" class="h2">Tap any station to see what is decided there</h1>
   </div>
   <div class="mapgrid">
   <div class="map-box">
@@ -483,7 +486,7 @@ img{max-width:100%}
 <section data-view="goals" aria-labelledby="goal-h">
   <div class="sec-head">
     <span class="eyebrow">3 · Your timetable</span>
-    <h2 id="goal-h">What are you aiming for?</h2>
+    <h1 id="goal-h" class="h2">What are you aiming for?</h1>
     <p class="muted">Pick a place and a subject area, or neither. Goals never change the timetable: they mark the tracks that suit them and check where the lines lead.</p>
   </div>
   <div class="goalpick" id="goalPick">
@@ -543,7 +546,7 @@ img{max-width:100%}
         <label class="check"><input type="checkbox" id="priorLang"> Has studied German or Spanish in Years 7–9</label>
       </fieldset>
     </form>
-    <div class="result" id="resA" aria-live="polite"></div>
+    <div class="result" id="resA"></div><p class="sr-only" id="resAsay" role="status"></p>
   </div>
 
   <div class="builder" id="bF" role="tabpanel" aria-labelledby="tabF" hidden>
@@ -571,7 +574,7 @@ img{max-width:100%}
           <label class="opt"><input type="radio" name="eng" id="en-5" value="5"><span>5 or below</span></label>
         </div></fieldset>
     </form>
-    <div class="result fr-res" id="resF" aria-live="polite"></div>
+    <div class="result fr-res" id="resF"></div><p class="sr-only" id="resFsay" role="status"></p>
   </div>
   <div class="nexts"><a class="nextlink pri" href="#questions">Next: ask the school →</a></div>
 </section>
@@ -579,7 +582,7 @@ img{max-width:100%}
 <section data-view="questions" aria-labelledby="q-h">
   <div class="sec-head">
     <span class="eyebrow">4 · Ask the school</span>
-    <h2 id="q-h">What the site doesn't answer, and who to ask</h2>
+    <h1 id="q-h" class="h2">What the site doesn't answer, and who to ask</h1>
   </div>
   <div class="grid2">
     <div class="card" style="border-color:var(--ask)">
@@ -622,6 +625,7 @@ img{max-width:100%}
   </div>
 </section>
 
+</main>
 <footer>
   <p>Unofficial parent summary, compiled 10 December 2026 from the La Châtaigneraie 2026/27 options site and the documents linked from it: the Y10–11 brochures, the Maturité brochure, the Tertiary Guidance Booklet, the Y9 and Y11 guidance FAQs and slides, the IB options brochure, and the subject FAQs. Promotional videos were not reviewed.</p>
   <p>Original site: <a href="https://sites.google.com/ecolint.ch/cha-sec-options/home" target="_blank" rel="noopener">sites.google.com/ecolint.ch/cha-sec-options</a></p>
@@ -1501,21 +1505,22 @@ function drawMap(specs,V,endTitle,marks){
       const d=(l.taste||l.later)?`M${LX} ${y0-6} C${LX} ${y0+6} 118 ${y0+2} 118 ${y0+14} V${last+6} C118 ${last+18} ${LX} ${last+14} ${LX} ${last+26}`:`M118 ${y0+12} V${last+6}`;
       out.push(`<path d="${d}" fill="none" style="stroke:${pale}" stroke-width="3"/>`)}
     opts.forEach((o,j)=>{
-      const on=j===cur,off=!!o[3],dead=!!lp.lock||off||on||!o[2];
+      const on=j===cur,off=!!o[3],dead=!!lp.lock||(!on&&!off&&!o[2]);
       let tx,ty,dx,dy,hx,hy,hw,hh;
       const stroke=on?l.color:off?"var(--rule)":pale;
       if(!V){const y=LY[p.i],x0=lp.x[0],x1=lp.x[1],yj=y+offOf(lp,j);
         out.push(`<path d="${`M${x0} ${y}`+dip(x0,x1,y,yj)}" fill="none" style="stroke:${off?"var(--rule)":pale}" stroke-width="3" stroke-linecap="round"/>`);
-        tx=x0+W+18;ty=yj-6;dx=x0+W+6;dy=yj;hx=x0+W-8;hy=yj-18;hw=x1-30-hx;hh=24}
+        tx=x0+W+18;ty=yj-6;dx=x0+W+6;dy=yj;hx=x0+W-8;hy=yj-20;hw=x1-30-hx;hh=28}
       else{const yr=p.y0+22+GAP*rowOf(lp,j);
         out.push(`<path d="M118 ${yr} H134" fill="none" style="stroke:${stroke}" stroke-width="${on?6:3}" stroke-linecap="round"/>`);
-        tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-12;hw=240;hh=24}
+        tx=146;ty=yr+4;dx=134;dy=yr;hx=112;hy=yr-14;hw=240;hh=28}
       top.push(`<circle cx="${dx}" cy="${dy}" r="${on?6:4}" style="fill:var(--surface);stroke:${on?l.color:off?"var(--rule)":tintC(l.color,55)}" stroke-width="${on?3:2}"/>`);
       const tg=!off&&o[4]?`<tspan dx="6" font-size="11" font-weight="600" style="fill:${l.color}">${escH(o[4])}</tspan>`:"";
       const gm=!off&&marks&&lp.key?marks.get(lp.key+":"+o[0]):null;
       const gt=gm?`<tspan dx="8" font-size="11" font-weight="800">${rainbow("◆ "+gm.join(" ◆ "))}</tspan>`:"";
-      top.push(`<text x="${tx}" y="${ty}" font-size="11.5" font-weight="${on?800:500}" style="fill:${on?"var(--ink)":"var(--muted)"}${off?";opacity:.55":""}" ${halo}>${escH(o[1])}${tg}${gt}</text>`);
-      if(!dead)top.push(`<rect class="tm-hit" x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" tabindex="0" role="button" aria-label="${escH(lp.name+": "+o[1])}" data-set="${escH(JSON.stringify(o[2]))}"/>`);
+      top.push(`<text x="${tx}" y="${ty}" font-size="11.5" font-weight="${on?800:500}" style="fill:${on?"var(--ink)":"var(--muted)"}${off?";opacity:.9;font-style:italic":""}" ${halo}>${escH(o[1])}${tg}${gt}</text>`);
+      if(!dead){const st=on?` aria-pressed="true"`:off?` aria-disabled="true"`:` aria-pressed="false" data-set="${escH(JSON.stringify(o[2]))}"`;
+        top.push(`<rect class="tm-hit${on||off?" tm-still":""}" x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" tabindex="0" role="button" aria-label="${escH(lp.name+": "+o[1]+(off?L(", not available with this timetable",", impossible avec cet horaire"):""))}"${st}/>`)}
     });
   });
   // the lines themselves, drawn over the side tracks
@@ -1555,7 +1560,7 @@ function drawMap(specs,V,endTitle,marks){
 const tmNarrow=()=>window.matchMedia("(max-width:640px)").matches;
 function tmCard(id,m,sum){
   return `<div class="tm card">
-   <div class="tm-sum" role="status">${sum}</div>
+   <div class="tm-sum">${sum}</div>
    <div class="tm-head"><h3>${m.title}</h3><p class="muted">${L("They sit on the first coloured lines. The blue and pink lines are taste: every side track rejoins. Tap any track to switch.","Ils sont sur les premières lignes de couleur. Les lignes bleue et rose sont affaire de goût : chaque voie latérale rejoint la ligne. Touchez une voie pour changer.")}</p>
    <p class="tm-legend">${L("Solid line: open · Dashed: worth checking or decided later · Grey: closed","Trait plein : ouvert · Pointillé : à vérifier ou décidé plus tard · Gris : fermé")}</p></div>
    ${drawMap(m.specs,tmNarrow(),m.end,m.marks)}
@@ -1595,10 +1600,12 @@ function tmApply(id,o){
   }else{Object.entries(o).forEach(([k,v])=>set(k,v));renderF()}
   saveURL();
 }
+// say the new summary once a choice has been made (not on first load, and not the whole timetable)
+function tmSay(id){const s=document.querySelector("#"+id+" .tm-sum");if(s)document.getElementById(id+"say").textContent=[...s.children].map(d=>[...d.children].map(c=>c.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join(": ")).join(". ")}
 ["resA","resF"].forEach(id=>{const el=document.getElementById(id);
-  const fire=t=>{const gf=t.closest(".gfix");if(gf){tmApply(id,JSON.parse(gf.dataset.set));return}
+  const fire=t=>{const gf=t.closest(".gfix");if(gf){tmApply(id,JSON.parse(gf.dataset.set));tmSay(id);return}
     if(t.closest(".chg")){glideTo(document.getElementById("goalPick"));return}
-    const r=t.closest(".tm-hit");if(!r)return;tmApply(id,JSON.parse(r.dataset.set));
+    const r=t.closest(".tm-hit");if(!r||!r.dataset.set)return;tmApply(id,JSON.parse(r.dataset.set));tmSay(id);
     const again=el.querySelector(`.tm-hit[aria-label="${CSS.escape(r.getAttribute("aria-label"))}"]`);if(again)again.focus({preventScroll:true})};
   el.addEventListener("click",e=>fire(e.target));
   el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".tm-hit")){e.preventDefault();fire(e.target)}});
