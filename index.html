@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Châtaigneraie Year 9 Route Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,18 +50,27 @@ header{display:grid;gap:14px}
 .thesis b{font-family:var(--f-display);font-size:1.02rem}
 
 section{display:grid;gap:16px}
-/* tall enough that the tab bar can pin to the top even on a short tab */
-section[data-view]{min-height:calc(100dvh - var(--navh,64px) - 40px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .viewnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-block:-30px -26px;border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .viewnav a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid transparent;display:inline-flex;gap:8px;align-items:center}
 .viewnav a b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;opacity:.7}
 .viewnav a:hover{color:var(--ink);background:var(--surface);border-color:var(--rule)}
 .viewnav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.share{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+.share:hover{border-color:var(--muted)}
+.share svg{width:15px;height:15px;flex:none}
+.share .ok{display:none}
+.share.done{border-color:var(--ok,#2e7d4f);color:var(--ok,#2e7d4f)}
+.share.done .ok{display:inline}.share.done .idle{display:none}
+.sharebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;font-size:.85rem;color:var(--muted)}
+.sharebox input{flex:1;min-width:0;font-family:var(--f-mono);font-size:.78rem;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.linknote{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.linknote svg{width:15px;height:15px;flex:none;margin-top:3px}
 @media (max-width:600px){
   .viewnav{flex-wrap:wrap;gap:4px;overflow:visible}
   .viewnav a{padding:6px 10px;font-size:.88rem}
   .viewnav a b{display:none}
+  .share{padding:6px 10px;font-size:.85rem}
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
   svg .yr{font-size:14px}
@@ -206,7 +220,14 @@ th{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter
 .email{font-family:var(--f-mono);font-size:.78rem;user-select:all;word-break:break-all;color:var(--muted)}
 ol.asks{margin:0;padding-left:20px;display:grid;gap:8px}
 footer{font-size:.85rem;color:var(--muted);display:grid;gap:6px;border-top:1px solid var(--rule);padding-top:18px}
+/* base (standalone document) */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
@@ -222,6 +243,8 @@ footer{font-size:.85rem;color:var(--muted);display:grid;gap:6px;border-top:1px s
   <a href="#map" data-go="map"><b>2</b>Route map</a>
   <a href="#goals" data-go="goals"><b>3</b>Goals &amp; timetables</a>
   <a href="#questions" data-go="questions"><b>4</b>Questions &amp; contacts</a>
+  <button type="button" class="share" id="shareBtn" title="Copies a link that opens this page on the same tab, with the same station, goal and timetable choices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="idle">Copy link</span><span class="ok">Link copied</span></button>
+  <div class="sharebox" id="shareBox" hidden><span>Copy this link:</span><input id="shareUrl" readonly aria-label="Link to this view"></div>
 </nav>
 
 <section data-view="overview" aria-label="Overview">
@@ -342,6 +365,7 @@ footer{font-size:.85rem;color:var(--muted);display:grid;gap:6px;border-top:1px s
     <h2 id="b-h">A sample Year 10–11 timetable for this goal</h2>
     <p id="sampleWhy"></p>
     <p class="muted">Slots not mentioned above are placeholders: choose what your child enjoys. Change any choice in the form to see what it keeps open or closes.</p>
+    <p class="linknote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>The page link keeps every choice you make here. Use <b>Copy link</b> in the tab bar to send someone this exact timetable.</span></p>
   </div>
   <div class="tabs" role="tablist">
     <button class="tab ta" role="tab" id="tabA" aria-selected="true" aria-controls="bA">Anglophone</button>
@@ -595,6 +619,7 @@ function showStation(id,fromClick){
     // phone: bring the details into view below the tab bar; desktop: only if the top of the details is scrolled out of view
     if(narrow||panel.getBoundingClientRect().top<nb)panel.scrollIntoView({behavior:smooth,block:"start"});
   }
+  curStation=id;saveURL();
 }
 panel.addEventListener("click",e=>{if(e.target.closest(".tomap"))document.querySelector(".map-box").scrollIntoView({behavior:"smooth",block:"start"})});
 function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector(".viewnav").offsetHeight+"px")}
@@ -698,7 +723,7 @@ function showGoal(id){
    <ul class="items">${g.pts.map(p=>`<li>${p}</li>`).join("")}</ul>${srcLine(g.src)}`;
   document.querySelectorAll(".lineA").forEach(el=>el.classList.toggle("dim",g.lean===1));
   document.querySelectorAll(".lineF").forEach(el=>el.classList.toggle("dim",g.lean===-1));
-  loadSample(id);
+  curGoal=id;loadSample(id);saveURL();
 }
 gWrap.addEventListener("click",e=>{const b=e.target.closest(".goal");if(b)showGoal(b.dataset.id)});
 
@@ -751,7 +776,7 @@ function renderA(){
    ${ttBlock(picks,core,"Your four choices","Everyone takes")}
    ${notesBlock(N)}${srcLine(["ybro","faq9","pres9","sci","maths","lang","cs"])}`;
 }
-fA.addEventListener("change",renderA);renderA();
+fA.addEventListener("change",()=>{renderA();saveURL()});renderA();
 
 /* Francophone builder */
 const fF=document.getElementById("formF");
@@ -782,11 +807,11 @@ function notesBlock(N){
   return `<div class="ttg"><h4>What this means</h4><div class="nkey"><span><i class="ok"></i>Keeps options open</span><span><i class="warn"></i>Closes something or has a catch</span><span><i class="info"></i>Good to know</span></div>
    <ul class="notes">${N.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul></div>`;
 }
-fF.addEventListener("change",renderF);renderF();
+fF.addEventListener("change",()=>{renderF();saveURL()});renderF();
 
 /* tabs */
 const tabA=document.getElementById("tabA"),tabF=document.getElementById("tabF");
-function setTab(which){const a=which==="a";tabA.setAttribute("aria-selected",a);tabF.setAttribute("aria-selected",!a);document.getElementById("bA").hidden=!a;document.getElementById("bF").hidden=a}
+function setTab(which){const a=which==="a";tabA.setAttribute("aria-selected",a);tabF.setAttribute("aria-selected",!a);document.getElementById("bA").hidden=!a;document.getElementById("bF").hidden=a;saveURL()}
 tabA.onclick=()=>setTab("a");tabF.onclick=()=>setTab("f");
 
 /* page views */
@@ -811,12 +836,25 @@ function go(v,scroll){
   nav.querySelectorAll("a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(scroll){
     // selecting a tab pins the tab bar to the top; the tab's content returns to where it was left (or its top on first visit)
-    const saved=viewPos[v];
-    window.scrollTo({top:navStick()+(saved?saved.y:0),behavior:"instant"});
+    const saved=viewPos[v],stick=navStick();
+    // a short tab needs a little room below the footer so the bar can still reach the top
+    document.body.style.minHeight=(stick+window.innerHeight)+"px";
+    window.scrollTo({top:stick+(saved?saved.y:0),behavior:"instant"});
     if(saved&&v==="map")mb.scrollTop=saved.map;
   }
   curView=v;
 }
+// switch tabs ourselves: letting the browser follow #map / #goals would first jump to the element with that id,
+// so the position saved for the tab being left would be wrong
+history.scrollRestoration="manual";
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'),v=a&&a.getAttribute("href").slice(1);
+  if(!v||!(VIEWS.includes(v)||v==="timetable")||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  try{if(location.hash!=="#"+v)history.pushState(null,"","#"+v)}catch(_){}
+  go(v,true);
+});
+window.addEventListener("popstate",()=>go(location.hash.slice(1),true));
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),true));
 
 /* sample timetables per goal */
@@ -846,6 +884,55 @@ function loadSample(id){
   document.getElementById("sampleFor").textContent="Sample timetable · "+g.label;
   document.getElementById("sampleWhy").innerHTML=s.why;
 }
-showGoal("undecided");
+
+/* shareable links: the tab is the #hash; station, goal and timetable choices are query params.
+   Only values that differ from what the goal's sample timetable sets are written, so links stay short. */
+var urlReady=false,curStation="y9",curGoal="undecided";
+const FA=["sci","hum","humlang","ac","va","free","maths"],FF=["mtype","l3","art","eng"];
+function formState(){
+  const o={};FA.forEach(n=>o[n]=val(fA,n));FF.forEach(n=>o[n]=val(fF,n));
+  o.prior=document.getElementById("priorLang").checked?"1":"0";
+  o.route=tabF.getAttribute("aria-selected")==="true"?"f":"a";
+  return o;
+}
+const DEFAULTS=formState();
+function baseline(goal){
+  const s=SAMPLE[goal]||{},g=GOALS.find(x=>x.id===goal);
+  return {...DEFAULTS,...(s.a||{}),...(s.f||{}),route:g&&g.lean===1?"f":"a"};
+}
+function saveURL(){
+  if(!urlReady)return;
+  const q=new URLSearchParams();
+  if(curStation!=="y9")q.set("station",curStation);
+  if(curGoal!=="undecided")q.set("goal",curGoal);
+  const now=formState(),base=baseline(curGoal);
+  for(const k in now)if(now[k]!==null&&now[k]!==base[k])q.set(k,now[k]);
+  const qs=q.toString();
+  try{history.replaceState(history.state,"",(qs?"?"+qs:location.pathname)+location.hash)}catch(_){}
+}
+function loadURL(){
+  const q=new URLSearchParams(location.search);
+  const goal=q.get("goal");showGoal(GOALS.some(g=>g.id===goal)?goal:"undecided");
+  const set=(f,n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${CSS.escape(v)}"]`);if(el){el.disabled=false;el.checked=true}};
+  FA.forEach(n=>q.has(n)&&set(fA,n,q.get(n)));FF.forEach(n=>q.has(n)&&set(fF,n,q.get(n)));
+  if(q.has("prior"))document.getElementById("priorLang").checked=q.get("prior")==="1";
+  renderA();renderF();
+  if(q.get("route")==="a"||q.get("route")==="f")setTab(q.get("route"));
+  const st=q.get("station");if(st&&ST[st])showStation(st,false);
+}
+loadURL();
+urlReady=true;saveURL();
+
+/* copy link */
+const shareBtn=document.getElementById("shareBtn"),shareBox=document.getElementById("shareBox"),shareUrl=document.getElementById("shareUrl");
+let shareT;
+shareBtn.addEventListener("click",async()=>{
+  saveURL();const url=location.href;
+  try{await navigator.clipboard.writeText(url);shareBox.hidden=true;shareBtn.classList.add("done");clearTimeout(shareT);shareT=setTimeout(()=>shareBtn.classList.remove("done"),2200)}
+  catch(_){shareUrl.value=url;shareBox.hidden=false;setNavH();shareUrl.focus();shareUrl.select()}
+});
+shareUrl.addEventListener("blur",()=>{shareBox.hidden=true;setNavH()});
 go(location.hash.slice(1),false);
 </script>
+</body>
+</html>

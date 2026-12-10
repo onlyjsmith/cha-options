@@ -13,7 +13,7 @@ Live page: https://claude.ai/artifact/SNRofg7Q6mnr9pL8bMfzGH (private until shar
 
 ## Files
 
-- `cha-options-map.html`: the page. It is a body fragment (no `<!doctype>` or `<head>`); the artifact publish step adds those.
+- `index.html`: the page, a complete standalone HTML document. Open it directly in a browser, or publish it as is.
 - `scratch/` (git-ignored): the downloaded school pages and documents, extracted text, and test copies. Useful text files: `guide.txt` (Tertiary Guidance Booklet), `y9ang.txt` (anglophone brochure), `1a6Slw3el1lcKFjOtmyTLNdUmUFtyVAdY.txt` (Maturité brochure), `ibbro.txt` (IB options brochure), `y9faqs.txt` and `fr.txt` (subject FAQs). `idmap.txt` maps each document ID to the site page it came from.
 
 ## Caveats
@@ -21,3 +21,13 @@ Live page: https://claude.ai/artifact/SNRofg7Q6mnr9pL8bMfzGH (private until shar
 - Compiled in December 2026 from the 2026/27 options site. Where the page and the school disagree, the school is right.
 - The sample timetables are examples built from the school's guidance, not school-published timetables.
 - Open questions not answered anywhere on the site: the Year 9 form deadline; whether students can switch between the Maturité and the IB later; who can take the Bilingual Maturité; whether a beginner can start German or Italian on the Maturité.
+
+## Hosting
+
+Published with GitHub Pages from the `main` branch root: https://onlyjsmith.github.io/cha-options/ . Every push to `main` updates the live page within a minute or two.
+
+## Future
+
+- **Year 11 guide (IB / Maturité choices).** Same approach as Year 9: download the school's Y11 options pages and brochures into `scratch/`, then build one standalone page. Decide between a sibling repo (e.g. `cha-options-y11`) and a subfolder here (`/y11/index.html`, with this page moving to `/y9/` and a small landing page at the root). A subfolder keeps one URL and shared styling; prefer it if the two pages end up sharing a lot.
+- **University guidance.** Too open-ended for a fixed page: the questions depend on the student (country, course, grades, finances). Better as an AI chat interface grounded in the school's Tertiary Guidance Booklet (`scratch/guide.txt`) and official admissions sources, with answers that cite their source and point back to the school's university counsellors. GitHub Pages only serves static files, so this needs a backend to hold the API key (e.g. a small serverless function), or a hosted artifact with a built-in model, rather than a key in the page.
+- **Keeping it current.** Each school year, re-download the options site, diff the extracted text against last year's, and update dates, subjects and contacts.
