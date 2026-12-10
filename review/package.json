@@ -1,0 +1,7 @@
+{
+  "name": "cha-options-tools",
+  "private": true,
+  "description": "Builds the Word review pack of the guide's content for school sign-off",
+  "scripts": { "build": "node build-review-docx.js" },
+  "dependencies": { "docx": "^9.0.0" }
+}
