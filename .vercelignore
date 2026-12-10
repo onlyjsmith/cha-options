@@ -1,0 +1,4 @@
+# Publish only the page itself: the review pack, notes and tooling stay out of the site
+*
+!index.html
+!vercel.json
