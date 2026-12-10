@@ -45,6 +45,8 @@ header{display:grid;gap:14px}
 .thesis b{font-family:var(--f-display);font-size:1.02rem}
 
 section{display:grid;gap:16px}
+/* tall enough that the tab bar can pin to the top even on a short tab */
+section[data-view]{min-height:calc(100dvh - var(--navh,64px) - 40px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .viewnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-block:-30px -26px;border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .viewnav a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:8px;border:1px solid transparent;display:inline-flex;gap:8px;align-items:center}
@@ -791,19 +793,26 @@ tabA.onclick=()=>setTab("a");tabF.onclick=()=>setTab("f");
 const VIEWS=["overview","map","goals","questions"];
 const nav=document.querySelector(".viewnav");
 const viewPos={};let curView=null;
+// window scrollY at which the tab bar becomes stuck to the top (measured from its un-stuck position)
+function navStick(){
+  const p=nav.style.position;nav.style.position="static";
+  const natural=nav.getBoundingClientRect().top+window.scrollY;
+  nav.style.position=p;
+  return Math.max(0,Math.round(natural-(parseFloat(getComputedStyle(nav).top)||0)));
+}
 function go(v,scroll){
   if(v==="timetable")v="goals";
   if(!VIEWS.includes(v))v="overview";
   if(v===curView)return;
   const mb=document.querySelector(".map-box");
-  if(curView)viewPos[curView]={y:window.scrollY,map:mb.scrollTop};
+  // each tab remembers how far its content is scrolled below the tab bar (never above it)
+  if(curView)viewPos[curView]={y:Math.max(0,window.scrollY-navStick()),map:mb.scrollTop};
   document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
   nav.querySelectorAll("a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(scroll){
-    // each tab keeps its own scroll position; a tab not yet visited opens at its top, just under the tab bar
-    const stick=document.querySelector("header").getBoundingClientRect().bottom+window.scrollY;
+    // selecting a tab pins the tab bar to the top; the tab's content returns to where it was left (or its top on first visit)
     const saved=viewPos[v];
-    window.scrollTo({top:saved?saved.y:Math.min(window.scrollY,stick),behavior:"instant"});
+    window.scrollTo({top:navStick()+(saved?saved.y:0),behavior:"instant"});
     if(saved&&v==="map")mb.scrollTop=saved.map;
   }
   curView=v;
