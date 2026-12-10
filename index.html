@@ -82,15 +82,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .linknote{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
 .linknote svg{width:15px;height:15px;flex:none;margin-top:3px}
 @media (max-width:600px){
-  .viewnav{flex-wrap:wrap;gap:4px;overflow:visible}
+  .viewnav{flex-wrap:nowrap;gap:2px;overflow-x:auto}
+  .viewnav:has(.sharebox:not([hidden])){flex-wrap:wrap}
+  .share{padding:6px 8px}.share .idle,.share .ok{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .share{position:sticky;right:0;z-index:1;box-shadow:-12px 0 10px var(--bg)}
   .viewnav a{padding:6px 10px;font-size:.88rem}
   .viewnav a b{display:none}
-  .share{padding:6px 10px;font-size:.85rem}
   svg .lab{font-size:16px}
   svg .sub{font-size:13px}
   svg .yr{font-size:14px}
   .builder .result{order:-1}
-  .goal{padding:6px 11px;font-size:.86rem}
+  .goal{padding:4px 9px;font-size:.84rem}
 }
 .nextlink{justify-self:start;font-family:var(--f-display);font-weight:700;text-decoration:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:4px}
 .nextlink:hover{border-color:var(--ink)}
@@ -181,12 +183,17 @@ ul.items li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 .gfixes{display:flex;flex-wrap:wrap;gap:6px}
 .glater{margin:0;border-top:1px dashed var(--rule);padding-top:7px;font-size:.86rem;color:var(--muted)}.glater b{color:var(--ink)}
 .gcard .src{margin:0;font-size:.78rem}
-.gnone{margin:0;font-size:.9rem;color:var(--muted)}
+.gcard.gidle{background:var(--surface)}
+.ghead{margin:0;font-weight:600}
+.gmore{font-size:.86rem;color:var(--muted)}
+.gmore summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:.84rem}
+.gmore p{margin:8px 0 4px;color:var(--ink)}.gmore ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.gcard li.tip span{color:var(--ink)}
 .goalbar{display:flex;align-items:baseline;gap:12px}
 .chg{font:inherit;font-family:var(--f-display);font-weight:700;font-size:.82rem;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
 .chg:hover{color:var(--ink);text-decoration:underline}
 @media (min-width:641px){.goalbar .chg{display:none}}
-@media (max-width:640px){.goals{gap:6px}.goal{padding:6px 11px;font-size:.86rem}}
+@media (max-width:640px){.goals{gap:6px}.goal{padding:4px 9px;font-size:.84rem}}
 .lean{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
 .lean-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;max-width:520px;font-size:.85rem}
 .lean-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ang),var(--rule) 50%,var(--fr));position:relative}
@@ -918,13 +925,12 @@ function showStation(id,fromClick){
   if(fromClick){
     const nb=document.querySelector(".viewnav").getBoundingClientRect().bottom;
     const narrow=window.matchMedia("(max-width:820px)").matches;
-    const smooth=window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
-    // phone: bring the details into view below the tab bar; desktop: only if the top of the details is scrolled out of view
-    if(narrow||panel.getBoundingClientRect().top<nb)panel.scrollIntoView({behavior:smooth,block:"start"});
+    // phone: glide the details into view below the tab bar; desktop: only if the top of the details is scrolled out of view
+    if(narrow||panel.getBoundingClientRect().top<nb)glideTo(panel);
   }
   curStation=id;saveURL();
 }
-panel.addEventListener("click",e=>{if(e.target.closest(".tomap"))document.querySelector(".map-box").scrollIntoView({behavior:"smooth",block:"start"})});
+panel.addEventListener("click",e=>{if(e.target.closest(".tomap"))glideTo(document.querySelector(".map-box"))});
 function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector(".viewnav").offsetHeight+"px")}
 setNavH();window.addEventListener("resize",setNavH);
 document.querySelectorAll(".st").forEach(g=>{
@@ -1092,7 +1098,8 @@ function goalCheck(id,r,s,x){
       case "sci":
         if(s.sci==="single")single();
         else if(s.sci==="triple")ok(L("<b>Triple Science:</b> 9 hours a week and three separate IGCSEs. It uses up the free slot.","<b>Triple science :</b> 9 heures par semaine et trois IGCSE séparées. Elle prend le créneau libre."));
-        else{tip(L("<b>Triple Science</b> gives three separate IGCSEs. It suits a real interest, but isn't required for any IB subject or degree.","<b>La triple science</b> donne trois IGCSE séparées. Elle convient à un vrai intérêt, mais n'est requise pour aucune matière IB ni aucun diplôme."));fix.push([L("Switch to Triple","Passer en triple"),{sci:"triple"}])}
+        else{tip(L("<b>Triple Science</b> gives three separate IGCSEs. It suits a real interest, but isn't required for any IB subject or degree.","<b>La triple science</b> donne trois IGCSE séparées. Elle convient à un vrai intérêt, mais n'est requise pour aucune matière IB ni aucun diplôme."));
+          if(kept)tip(L(`Triple Science would take the free slot that keeps ${lName} going.`,`La triple science prendrait le créneau libre qui garde ${lName.toLowerCase()}.`));fix.push([L("Switch to Triple","Passer en triple"),{sci:"triple"}])}
         maths();later=L("IB HL sciences (Year 11).","les sciences HL à l'IB (11e).");break;
       case "eng":
         maths();
@@ -1168,14 +1175,17 @@ const G_RANK={tip:0,ok:1,ck:2,gap:3};
 function goalStatus(c){const w=Math.max(0,...c.it.map(([k])=>G_RANK[k]));
   return w===3?["gap",L("Door closed","Porte fermée")]:w===2?["ck",L("Worth checking","À vérifier")]:["ok",L("On track","En bonne voie")]}
 function goalCards(r,s,x){
-  const gs=curGoals();
-  if(!gs.length)return `<p class="gnone">${L("Pick a place or a subject area above, and each gets a card here that checks this timetable against it.","Choisissez un lieu ou un domaine ci-dessus : chacun aura ici une carte qui vérifie cet horaire.")}</p>`;
-  return `<div class="gc-head"><span class="tm-k">${L("Your goals","Vos objectifs")}</span><button type="button" class="chg">${L("↑ Change","↑ Changer")}</button></div><div class="gcards">${gs.map(id=>{
+  const gs=curGoals(),u=goalOf(GOALS.find(z=>z.id==="undecided"));
+  const more=g=>`<details class="gmore"><summary>${L("Everything the school says for this goal","Tout ce que dit l'école pour cet objectif")}</summary><p><b>${g.head}</b></p><ul>${g.pts.map(p=>`<li>${p}</li>`).join("")}</ul></details>`;
+  // no subject picked: the advice for students who don't know yet
+  const idle=curWhat!=="none"?"":`<div class="gcard gidle"><h3><span>${u.label}</span></h3><p class="ghead">${u.head}</p>
+     <ul>${u.pts.map(p=>`<li class="tip"><i aria-hidden="true">◆</i><span>${p}</span></li>`).join("")}</ul>${srcLine(u.src)}</div>`;
+  return `<div class="gc-head"><span class="tm-k">${L("Your goals","Vos objectifs")}</span><button type="button" class="chg">${gs.length?L("↑ Change","↑ Changer"):L("↑ Pick a goal","↑ Choisir un objectif")}</button></div><div class="gcards">${gs.map(id=>{
     const c=goalCheck(id,r,s,x),st=goalStatus(c),g=GOALS.find(z=>z.id===id);
     return `<div class="gcard"><h3><span><span class="gem">◆</span> ${gName(id)}</span><span class="gst ${st[0]}">${st[1]}</span></h3>
      <ul>${c.it.map(([k,t])=>`<li class="${k}"><i aria-hidden="true">${{ok:"✓",tip:"◆",ck:"!",gap:"✕"}[k]}</i><span>${t}</span></li>`).join("")}</ul>
      ${c.fix.length?`<div class="gfixes">${c.fix.map(([l,o])=>`<button type="button" class="gfix" data-set="${escH(JSON.stringify(o))}">${l}</button>`).join("")}</div>`:""}
-     ${c.later?`<p class="glater"><b>${L("Decided later:","Décidé plus tard :")}</b> ${c.later}</p>`:""}${srcLine(g.src)}</div>`}).join("")}</div>`;
+     ${c.later?`<p class="glater"><b>${L("Decided later:","Décidé plus tard :")}</b> ${c.later}</p>`:""}${more(goalOf(g))}${srcLine(g.src)}</div>`}).join("")}${idle}</div>`;
 }
 /* step 1: the two rows of goal chips; step 2's bar: the route hint and the suggested-timetable button */
 const gWhere=document.getElementById("gWhere"),gWhat=document.getElementById("gWhat"),gHint=document.getElementById("gHint"),gApply=document.getElementById("gApply");
@@ -1200,7 +1210,10 @@ function suggestion(){
   const w=curWhere!=="none"?curWhere:null,t=curWhat!=="none"?curWhat:null;
   const a={...SAMPLE[t||w||"undecided"].a};
   if(t&&w)Object.entries(G_PLACE[w]).forEach(([k,v])=>{if(!G_NEEDS[t].includes(k))a[k]=v});
-  if(/german|spanish/.test(a.free)&&(!document.getElementById("priorLang").checked||a.sci==="triple"))a.free="other-hum"; // only a language they already take
+  const prior=document.getElementById("priorLang").checked,nowFree=val(fA,"free");
+  // a language they already keep stays: closing that door is never a suggestion. The subject moves to the arts slot instead
+  if(prior&&/german|spanish/.test(nowFree||"")){a.free=nowFree;if(a.sci==="triple")a.sci="double";if(t==="eng")a.ac="ddd";if(t==="psy")a.ac="pe"}
+  if(/german|spanish/.test(a.free)&&(!prior||a.sci==="triple"))a.free="other-hum"; // only a language they already take
   const f={...SAMPLE[w||t||"undecided"].f};if(t&&w)f.art=SAMPLE[t].f.art;
   return {a,f};
 }
