@@ -888,8 +888,36 @@ function loadSample(id){
   document.getElementById("sampleWhy").innerHTML=s.why;
 }
 
-/* shareable links: the tab is the #hash; station, goal and every timetable choice are query params.
-   Every value is written explicitly, so a link means the same thing even if a goal's sample timetable changes later. */
+/* shareable links: the tab is the #hash; the station, goal and every timetable choice are packed into ?s=.
+   Each choice is an index into a fixed list below; the indices are combined into one number (mixed radix,
+   ~32 million states) and written as a version digit plus 5 base64url characters, e.g. ?s=1Gk3xZ.
+   Every value is stored explicitly, so a link never depends on a goal's sample timetable.
+   The lists are frozen for version 1: to add or reorder an option, add a version 2 instead of editing these,
+   or old links will decode to the wrong choices. */
+const CODEC={"1":[
+  ["station",["y9","a10","a11","a12","a13","f10","f11","f12","f13","after","switch"]],
+  ["goal",["undecided","ch","uk","na","eu","med","sci","eng","arts","law","lang","biz","psy"]],
+  ["sci",["double","triple","single"]],["hum",["geo","hist"]],["humlang",["en","fr"]],
+  ["ac",["ddd","va","music","theatre","vid","pe"]],["va",["igcse","pathway"]],
+  ["free",["other-hum","german","spanish","mt","ddd","va","music","theatre","vid","pe"]],
+  ["maths",["higher","further","foundation"]],
+  ["mtype",["std","bil"]],["l3",["de","it"]],["art",["va","mu"]],["eng",["6","55","5"]],
+  ["prior",["0","1"]],["route",["a","f"]]
+]};
+const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",CODE_LEN=5;
+function encodeState(o){
+  let n=0;for(const [k,opts] of CODEC["1"])n=n*opts.length+Math.max(0,opts.indexOf(o[k]));
+  let s="";for(let i=0;i<CODE_LEN;i++){s=B64[n%64]+s;n=Math.floor(n/64)}
+  return "1"+s;
+}
+function decodeState(str){
+  const fields=str&&CODEC[str[0]];
+  if(!fields||str.length!==CODE_LEN+1)return null;
+  let n=0;for(const ch of str.slice(1)){const d=B64.indexOf(ch);if(d<0)return null;n=n*64+d}
+  const o={};
+  for(let i=fields.length-1;i>=0;i--){const [k,opts]=fields[i];o[k]=opts[n%opts.length];n=Math.floor(n/opts.length)}
+  return n===0?o:null; // leftover means the code is out of range
+}
 var urlReady=false,curStation="y9",curGoal="undecided";
 const FA=["sci","hum","humlang","ac","va","free","maths"],FF=["mtype","l3","art","eng"];
 function formState(){
@@ -900,20 +928,20 @@ function formState(){
 }
 function saveURL(){
   if(!urlReady)return;
-  const q=new URLSearchParams({station:curStation,goal:curGoal});
-  const now=formState();
-  for(const k in now)if(now[k]!==null)q.set(k,now[k]);
-  try{history.replaceState(history.state,"","?"+q+location.hash)}catch(_){}
+  const code=encodeState({...formState(),station:curStation,goal:curGoal});
+  try{history.replaceState(history.state,"","?s="+code+location.hash)}catch(_){}
 }
 function loadURL(){
   const q=new URLSearchParams(location.search);
-  const goal=q.get("goal");showGoal(GOALS.some(g=>g.id===goal)?goal:"undecided");
+  // ?s=<code>; older links spelled each choice out (?station=…&goal=…&sci=…), so those still load too
+  const p=decodeState(q.get("s"))||Object.fromEntries(q);
+  const goal=p.goal;showGoal(GOALS.some(g=>g.id===goal)?goal:"undecided");
   const set=(f,n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${CSS.escape(v)}"]`);if(el){el.disabled=false;el.checked=true}};
-  FA.forEach(n=>q.has(n)&&set(fA,n,q.get(n)));FF.forEach(n=>q.has(n)&&set(fF,n,q.get(n)));
-  if(q.has("prior"))document.getElementById("priorLang").checked=q.get("prior")==="1";
+  FA.forEach(n=>p[n]!=null&&set(fA,n,p[n]));FF.forEach(n=>p[n]!=null&&set(fF,n,p[n]));
+  if(p.prior!=null)document.getElementById("priorLang").checked=p.prior==="1";
   renderA();renderF();
-  if(q.get("route")==="a"||q.get("route")==="f")setTab(q.get("route"));
-  const st=q.get("station");if(st&&ST[st])showStation(st,false);
+  if(p.route==="a"||p.route==="f")setTab(p.route);
+  const st=p.station;if(st&&ST[st])showStation(st,false);
 }
 loadURL();
 urlReady=true;saveURL();
